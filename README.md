@@ -135,3 +135,14 @@ Siguiendo el modelo de **Zonas y Conductos de ISA/IEC 62443-3-2**, el contenedor
 | **C-05** | **Nivel 2–3 — SCADA/HMI**<br>`purdue_l2` (`n2-hmi-estacion1`) | **Nivel 0–1 — Campo/PLC**<br>`purdue_l1` (`n1-plc-linea1`) | `TCP 502`<br>(Modbus/TCP) | `ACCEPT` | Sondeo operativo HMI → PLC (`FC 01–04`) y envío autorizado de consignas (`FC 06, 16`) bajo inspección pasiva. |
 | **C-06** | **Nivel 0–1 — Campo/PLC**<br>`purdue_l1` (`10.10.1.0/24`) | **Niveles 3.5 y 4**<br>`purdue_dmz` / `purdue_it` | `ANY` | `LOG + DROP` | Bloquea conexiones salientes iniciadas desde controladores de campo hacia niveles superiores o redes externas. |
 | **C-99** | `ANY` | `ANY` | `ANY` | `LOG + DROP` | Política residual de cierre por defecto conforme a **ISA/IEC 62443-3-3 (SR 5.1 — Segmentación de red)**. |
+
+---
+
+## 6. Registro de Actividad Diaria
+
+Resumen actualizado automáticamente al finalizar cada jornada con cambios en el laboratorio (historial completo en [`CHANGELOG.md`](CHANGELOG.md)):
+
+**2026-12-16 (08:42):**
+- **Modificado:** `.gitignore`
+- **Modificado:** `1.sh`
+- **Nuevo:** `scripts/`
