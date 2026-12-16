@@ -146,3 +146,28 @@ Resumen actualizado automáticamente al finalizar cada jornada con cambios en el
 - **Modificado:** `.gitignore`
 - **Modificado:** `1.sh`
 - **Nuevo:** `scripts/`
+
+---
+
+## Ampliación Fase 1: Segmentación Avanzada y Protocolos Industriales
+
+Para alinear la base de red con los estándares industriales actuales (**ISA/IEC 62443-3-2 / 3-3**), se incorpora el despliegue modular `docker-compose.fase1-pro.yml` junto con políticas L7 en `firewall/apply_fase1_pro_rules.sh`:
+
+* **Zona SIS (`purdue_sis` — `10.10.0.0/24`):** Aislamiento estricto del Sistema Instrumentado de Seguridad (`n1-sis-seguridad`), autorizando únicamente lectura de estado (`FC 03`) y bloqueando cualquier comando de escritura (`C-08`).
+* **Filtrado DPI L7 en Modbus/TCP (`iptables -m u32`):** Separación granular entre códigos de función de **lectura** (`FC 01–04`, permitidos desde supervisión `purdue_l2`) y **escritura** (`FC 05, 06, 15, 16`, restringidos exclusivamente a `n2-hmi-estacion1` en `10.10.2.10`).
+* **Soporte Multiprotocolo (`n1-plc-multiprotocolo` — `10.10.1.20`):** Conductos específicos y auditables para **OPC UA (`TCP 4840`)** y **Siemens S7comm / ISO-on-TCP (`TCP 102`)**.
+* **Bastión SRA en IDMZ (`z0-bastion-sra` — `10.10.35.10`):** Servidor de salto en Nivel 3.5 como único punto autorizado para administrar nodos de Nivel 2 desde la red corporativa.
+
+### Puesta en marcha y validación de la Fase 1 Reforzada
+
+```bash
+# Levantar los nuevos servicios de Fase 1 junto con la infraestructura base
+docker compose -f docker-compose.yml -f docker-compose.fase1-pro.yml up -d
+
+# Aplicar políticas DPI L7, aislamiento SIS y reglas SRA en gw-purdue-fw
+bash firewall/apply_fase1_pro_rules.sh
+
+# Ejecutar pruebas desde la estación HMI autorizada (n2-hmi-estacion1)
+docker cp scripts/validate_fase1_pro.py n2-hmi-estacion1:/tmp/validate_fase1_pro.py
+docker exec n2-hmi-estacion1 python3 /tmp/validate_fase1_pro.py
+```
