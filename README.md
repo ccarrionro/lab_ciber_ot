@@ -94,3 +94,27 @@ El laboratorio se construye de forma incremental en **cuatro fases**, documentan
 * **NIST SP 800-82 Rev. 3:** *Guide to Operational Technology (OT) Security*.
 * **MITRE ATT&CK for ICS:** Matriz de tácticas y técnicas aplicadas a entornos de control industrial.
 * **Directiva NIS2:** Requisitos de gestión de riesgos, segmentación y resiliencia en infraestructuras críticas.
+
+---
+
+## 4. Lecciones Aprendidas y Troubleshooting Técnico
+
+Durante la construcción y validación de las distintas fases del laboratorio se resolvieron retos habituales en entornos virtuales híbridos (WSL2 + Docker) y redes industriales. Esta sección documenta los problemas detectados y las soluciones implementadas.
+
+### 4.1. Persistencia de Configuración en WSL2
+* **Síntoma:** Tras reiniciar el equipo anfitrión o detener la instancia mediante `wsl --shutdown`, se pierden las rutas estáticas, las reglas volátiles de `iptables` y el reenvío de paquetes en el kernel (`net.ipv4.ip_forward`), dejando incomunicadas las zonas Purdue. Adicionalmente, alojar el proyecto en rutas montadas de Windows (`/mnt/c/...`) provoca que Git detecte cambios falsos en los permisos de ejecución de los archivos.
+* **Resolución:**
+  * Encapsular la activación de `net.ipv4.ip_forward=1`, el ajuste de rutas y la carga de políticas de firewall dentro del script de inicialización del contenedor **`gw-purdue-fw`** (desplegado con privilegios `NET_ADMIN`), asegurando su restauración automática en cada arranque con `docker compose up -d`.
+  * Configurar `git config core.fileMode false` en el repositorio local para evitar ruido en el control de versiones entre Windows y Linux.
+
+### 4.2. Enrutamiento Inter-Zona y Cadena `DOCKER-USER`
+* **Síntoma:** Por diseño, Docker asigna la primera IP de cada subred (`.1`) como puerta de enlace predeterminada hacia el host e inserta reglas dinámicas en la cadena `FORWARD` de `iptables`. Si los nodos de planta (`purdue_l1`) o supervisión (`purdue_l2`) utilizan ese gateway por defecto en lugar de **`gw-purdue-fw` (`.254`)**, el tráfico entre subredes no atraviesa el firewall central o sufre enrutamiento asimétrico.
+* **Resolución:**
+  * Definir rutas estáticas explícitas en los contenedores de cada nivel apuntando a las interfaces `.254` correspondientes de `gw-purdue-fw` para el tráfico dirigido al resto de segmentos Purdue (`10.10.0.0/16`).
+  * Aplicar las reglas de filtrado y la política restrictiva en la cadena **`DOCKER-USER`** (evaluada por el kernel antes que las reglas autogeneradas por Docker) e incluir reglas con objetivo `LOG` previo al `DROP` para auditar intentos de conexión bloqueados.
+
+### 4.3. Filtrado Stateful y Granular de Modbus/TCP (Puerto 502)
+* **Síntoma:** Habilitar únicamente el paso hacia el puerto `TCP 502` de forma genérica resulta insuficiente en entornos OT por dos motivos: una regla unidireccional sin seguimiento de estado bloquea las tramas de respuesta del PLC hacia el HMI, y un filtrado basado solo en puerto permite tanto lecturas de telemetría como escrituras críticas en registros.
+* **Resolución:**
+  * Incorporar seguimiento de estado (`-m conntrack --ctstate ESTABLISHED,RELATED`) en `gw-purdue-fw` para autorizar de forma automática el tráfico de retorno de sesiones legítimas ya establecidas.
+  * Segmentar las operaciones a nivel de aplicación (inspección de cabecera MBAP y código de función Modbus) para distinguir consultas de solo lectura (`FC 01`, `FC 02`, `FC 03`, `FC 04`) frente a comandos de escritura o diagnóstico (`FC 05`, `FC 06`, `FC 08`, `FC 15`, `FC 16`), restringiendo las operaciones de escritura exclusivamente a la estación de supervisión autorizada en `purdue_l2`.
