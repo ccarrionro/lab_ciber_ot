@@ -171,3 +171,19 @@ bash firewall/apply_fase1_pro_rules.sh
 docker cp scripts/validate_fase1_pro.py n2-hmi-estacion1:/tmp/validate_fase1_pro.py
 docker exec n2-hmi-estacion1 python3 /tmp/validate_fase1_pro.py
 ```
+
+---
+
+## Estudio de Campo Zona 0/1 (`zona0-analisis`)
+
+Entorno aislado con los 6 servicios esenciales para analizar protocolos industriales (`Modbus/TCP`, `OPC UA`, `S7comm`) mediante TAP virtual, **Wireshark Web** (`:3000`) y detección pasiva **Suricata + EveBox** (`:5636`):
+
+```bash
+# Activar exclusivamente Zona 0/1 (apaga zonas superiores)
+bash scripts/switch_zone.sh zona0
+
+# Simular escenarios de incidente sobre el PLC (10.10.10.10)
+docker exec z0-atacante-ot python3 /opt/simulador_ataques.py recon
+docker exec z0-atacante-ot python3 /opt/simulador_ataques.py tamper
+docker exec z0-atacante-ot python3 /opt/simulador_ataques.py fc08
+docker exec z0-atacante-ot python3 /opt/simulador_ataques.py s7opcua

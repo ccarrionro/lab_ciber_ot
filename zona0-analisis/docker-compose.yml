@@ -1,0 +1,110 @@
+services:
+  z0-plc-proceso:
+    image: python:3.11-alpine
+    container_name: z0-plc-proceso
+    restart: unless-stopped
+    volumes:
+      - ./plc_proceso_fisico.py:/opt/plc_proceso_fisico.py:ro
+    command: ["python3", "/opt/plc_proceso_fisico.py"]
+    ports:
+      - "3000:3000"   # Wireshark Web
+      - "5636:5636"   # EveBox Web (Suricata)
+    networks:
+      zona0_campo:
+        ipv4_address: 10.10.10.10
+
+  z0-maestro-normal:
+    image: python:3.11-alpine
+    container_name: z0-maestro-normal
+    restart: unless-stopped
+    depends_on:
+      - z0-plc-proceso
+    volumes:
+      - ./trafico_normal.py:/opt/trafico_normal.py:ro
+    command: ["python3", "/opt/trafico_normal.py"]
+    networks:
+      zona0_campo:
+        ipv4_address: 10.10.10.15
+
+  z0-fuxa-hmi:
+    image: frangoteam/fuxa:latest
+    container_name: z0-fuxa-hmi
+    restart: unless-stopped
+    depends_on:
+      - z0-plc-proceso
+    ports:
+      - "1881:1881"   # Interfaz Web SCADA / HMI FUXA
+    volumes:
+      - fuxa_appdata:/usr/src/app/FUXA/server/_appdata
+      - fuxa_db:/usr/src/app/FUXA/server/_db
+    networks:
+      zona0_campo:
+        ipv4_address: 10.10.10.20
+
+  z0-atacante-ot:
+    image: python:3.11-alpine
+    container_name: z0-atacante-ot
+    restart: unless-stopped
+    depends_on:
+      - z0-plc-proceso
+    volumes:
+      - ./simulador_ataques.py:/opt/simulador_ataques.py:ro
+    command: ["tail", "-f", "/dev/null"]
+    networks:
+      zona0_campo:
+        ipv4_address: 10.10.10.99
+
+  z0-wireshark-web:
+    image: lscr.io/linuxserver/wireshark:latest
+    container_name: z0-wireshark-web
+    restart: unless-stopped
+    network_mode: "service:z0-plc-proceso"
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Atlantic/Canary
+
+  z0-suricata:
+    image: jasonish/suricata:latest
+    container_name: z0-suricata
+    user: "0:0"
+    restart: unless-stopped
+    network_mode: "service:z0-plc-proceso"
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - SYS_NICE
+    volumes:
+      - ./suricata/suricata.yaml:/etc/suricata/suricata.yaml:ro
+      - ./suricata/rules:/var/lib/suricata/rules:ro
+      - suricata_logs:/var/log/suricata
+    command: ["-c", "/etc/suricata/suricata.yaml", "-i", "eth0"]
+
+  z0-evebox-web:
+    image: jasonish/evebox:latest
+    container_name: z0-evebox-web
+    user: "0:0"
+    restart: unless-stopped
+    network_mode: "service:z0-plc-proceso"
+    depends_on:
+      - z0-suricata
+    volumes:
+      - suricata_logs:/var/log/suricata:ro
+      - evebox_db:/var/lib/evebox
+    command: ["evebox", "server", "--no-auth", "--datastore", "sqlite", "-D", "/var/lib/evebox", "--input", "/var/log/suricata/eve.json"]
+
+volumes:
+  suricata_logs:
+  evebox_db:
+  fuxa_appdata:
+  fuxa_db:
+
+networks:
+  zona0_campo:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.10.0/24
