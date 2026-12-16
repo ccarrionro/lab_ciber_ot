@@ -1,0 +1,115 @@
+{
+  "device": {
+    "id": "plc_n1_sim",
+    "name": "N1 PLC Sim (Purdue L1)",
+    "type": "ModbusTCP",
+    "address": "host.docker.internal",
+    "port": 502,
+    "slaveId": 1,
+    "pollRateMs": 1000
+  },
+  "tags": [
+    {
+      "id": "HR0_FT101_CAUDAL",
+      "name": "Caudal FT101",
+      "group": "HoldingRegisters",
+      "registerType": "HoldingRegister",
+      "address": 0,
+      "dataType": "uint16",
+      "scale": 1,
+      "unit": "m3/h",
+      "access": "RO"
+    },
+    {
+      "id": "HR1_PT102_PRESION_X10",
+      "name": "Presion PT102 (x10)",
+      "group": "HoldingRegisters",
+      "registerType": "HoldingRegister",
+      "address": 1,
+      "dataType": "uint16",
+      "scale": 0.1,
+      "unit": "bar",
+      "access": "RO"
+    },
+    {
+      "id": "HR2_LT103_NIVEL_PCT",
+      "name": "Nivel LT103 (%)",
+      "group": "HoldingRegisters",
+      "registerType": "HoldingRegister",
+      "address": 2,
+      "dataType": "uint16",
+      "scale": 1,
+      "unit": "%",
+      "access": "RO"
+    },
+    {
+      "id": "HR3_M101_VEL_PCT",
+      "name": "Velocidad Bomba M101 (%)",
+      "group": "HoldingRegisters",
+      "registerType": "HoldingRegister",
+      "address": 3,
+      "dataType": "uint16",
+      "scale": 1,
+      "unit": "%",
+      "access": "RO"
+    },
+    {
+      "id": "HR4_SP_LT103_CONSIGNA_PCT",
+      "name": "Consigna Nivel LT103 (%)",
+      "group": "HoldingRegisters",
+      "registerType": "HoldingRegister",
+      "address": 4,
+      "dataType": "uint16",
+      "scale": 1,
+      "unit": "%",
+      "access": "RW"
+    },
+    {
+      "id": "HR5_RESERVADO",
+      "name": "Registro Reservado HR5",
+      "group": "HoldingRegisters",
+      "registerType": "HoldingRegister",
+      "address": 5,
+      "dataType": "uint16",
+      "scale": 1,
+      "unit": "",
+      "access": "RW"
+    },
+    {
+      "id": "CO0_M101_MARCHA",
+      "name": "Marcha Bomba M101",
+      "group": "Coils",
+      "registerType": "Coil",
+      "address": 0,
+      "dataType": "bool",
+      "access": "RW"
+    },
+    {
+      "id": "CO1_XV104_VALVULA_ABIERTA",
+      "name": "Valvula XV104 Abierta",
+      "group": "Coils",
+      "registerType": "Coil",
+      "address": 1,
+      "dataType": "bool",
+      "access": "RW"
+    },
+    {
+      "id": "CO2_AL105_ALARMA_NIVEL_ALTO",
+      "name": "Alarma Nivel Alto AL105",
+      "group": "Coils",
+      "registerType": "Coil",
+      "address": 2,
+      "dataType": "bool",
+      "access": "RO"
+    },
+    {
+      "id": "CO3_ESTOP_PARADA_SEGURA",
+      "name": "Parada de Emergencia ESTOP",
+      "group": "Coils",
+      "registerType": "Coil",
+      "address": 3,
+      "dataType": "bool",
+      "access": "RW"
+    }
+  ]
+}

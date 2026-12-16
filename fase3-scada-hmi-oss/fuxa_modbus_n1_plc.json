@@ -1,0 +1,25 @@
+{
+  "connection": {
+    "id": "n1_plc_sim_modbus",
+    "name": "N1 PLC Sim (Purdue L1)",
+    "type": "ModbusTCP",
+    "address": "host.docker.internal",
+    "port": 502,
+    "slaveid": 1,
+    "polling": 1000
+  },
+  "holding_registers": [
+    { "id": "HR0_FT101", "name": "Caudal FT101", "address": "0", "memaddress": "40001", "type": "uint16", "scale": 1, "unit": "m3/h" },
+    { "id": "HR1_PT102", "name": "Presion PT102 (x10)", "address": "1", "memaddress": "40002", "type": "uint16", "scale": 0.1, "unit": "bar" },
+    { "id": "HR2_LT103", "name": "Nivel LT103 (%)", "address": "2", "memaddress": "40003", "type": "uint16", "scale": 1, "unit": "%" },
+    { "id": "HR3_M101_VEL", "name": "Velocidad M101 (%)", "address": "3", "memaddress": "40004", "type": "uint16", "scale": 1, "unit": "%" },
+    { "id": "HR4_SP_LT103", "name": "Consigna LT103 (%)", "address": "4", "memaddress": "40005", "type": "uint16", "scale": 1, "unit": "%" },
+    { "id": "HR5_RSV", "name": "Reservado HR5", "address": "5", "memaddress": "40006", "type": "uint16", "scale": 1, "unit": "" }
+  ],
+  "coils": [
+    { "id": "CO0_M101_RUN", "name": "Marcha M101", "address": "0", "memaddress": "00001", "type": "boolean" },
+    { "id": "CO1_XV104_OPEN", "name": "Valvula XV104 Abierta", "address": "1", "memaddress": "00002", "type": "boolean" },
+    { "id": "CO2_AL105_HI", "name": "Alarma Nivel Alto AL105", "address": "2", "memaddress": "00003", "type": "boolean" },
+    { "id": "CO3_ESTOP", "name": "Parada Emergencia ESTOP", "address": "3", "memaddress": "00004", "type": "boolean" }
+  ]
+}

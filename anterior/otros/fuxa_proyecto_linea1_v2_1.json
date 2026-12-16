@@ -1,0 +1,173 @@
+{
+  "version": "1.0.0",
+  "hmi": {
+    "id": "scada-ot-lab-l2-v21",
+    "name": "SCADA OT LAB L2 - PLC-LINEA1-L1 (v2.1)",
+    "devices": {
+      "PLC-LINEA1-L1": {
+        "id": "PLC-LINEA1-L1",
+        "name": "PLC-LINEA1-L1",
+        "type": "ModbusTCP",
+        "enabled": true,
+        "polling": 1000,
+        "property": {
+          "address": "10.10.20.254",
+          "port": "502",
+          "slaveId": 1,
+          "timeout": 2000
+        },
+        "tags": {
+          "HR0_Temp_PT100": {
+            "id": "HR0_Temp_PT100",
+            "name": "HR0_Temp_PT100",
+            "type": "number",
+            "address": "0",
+            "memaddress": "0",
+            "divisor": 1,
+            "options": {
+              "function": "3",
+              "slaveId": 1,
+              "type": "HoldingRegister"
+            }
+          },
+          "HR1_Presion": {
+            "id": "HR1_Presion",
+            "name": "HR1_Presion",
+            "type": "number",
+            "address": "1",
+            "memaddress": "1",
+            "divisor": 1,
+            "options": {
+              "function": "3",
+              "slaveId": 1,
+              "type": "HoldingRegister"
+            }
+          },
+          "HR2_Caudal": {
+            "id": "HR2_Caudal",
+            "name": "HR2_Caudal",
+            "type": "number",
+            "address": "2",
+            "memaddress": "2",
+            "divisor": 1,
+            "options": {
+              "function": "3",
+              "slaveId": 1,
+              "type": "HoldingRegister"
+            }
+          },
+          "HR3_Motor_RPM": {
+            "id": "HR3_Motor_RPM",
+            "name": "HR3_Motor_RPM",
+            "type": "number",
+            "address": "3",
+            "memaddress": "3",
+            "divisor": 1,
+            "options": {
+              "function": "3",
+              "slaveId": 1,
+              "type": "HoldingRegister"
+            }
+          },
+          "HR4_Piezas": {
+            "id": "HR4_Piezas",
+            "name": "HR4_Piezas",
+            "type": "number",
+            "address": "4",
+            "memaddress": "4",
+            "divisor": 1,
+            "options": {
+              "function": "3",
+              "slaveId": 1,
+              "type": "HoldingRegister"
+            }
+          },
+          "CO0_Motor_Principal": {
+            "id": "CO0_Motor_Principal",
+            "name": "CO0_Motor_Principal",
+            "type": "boolean",
+            "address": "0",
+            "memaddress": "0",
+            "options": {
+              "function": "1",
+              "slaveId": 1,
+              "type": "Coil"
+            }
+          },
+          "CO1_Bomba_Refrig": {
+            "id": "CO1_Bomba_Refrig",
+            "name": "CO1_Bomba_Refrig",
+            "type": "boolean",
+            "address": "1",
+            "memaddress": "1",
+            "options": {
+              "function": "1",
+              "slaveId": 1,
+              "type": "Coil"
+            }
+          },
+          "CO2_Sensor_Inductivo": {
+            "id": "CO2_Sensor_Inductivo",
+            "name": "CO2_Sensor_Inductivo",
+            "type": "boolean",
+            "address": "2",
+            "memaddress": "2",
+            "options": {
+              "function": "1",
+              "slaveId": 1,
+              "type": "Coil"
+            }
+          },
+          "CO3_Alarma_Temp": {
+            "id": "CO3_Alarma_Temp",
+            "name": "CO3_Alarma_Temp",
+            "type": "boolean",
+            "address": "3",
+            "memaddress": "3",
+            "options": {
+              "function": "1",
+              "slaveId": 1,
+              "type": "Coil"
+            }
+          }
+        }
+      }
+    },
+    "views": [
+      {
+        "id": "view-linea1-v21",
+        "name": "Linea 1 SCADA v2.1",
+        "svgcontent": "<svg viewBox=\"0 0 1200 760\" xmlns=\"http://www.w3.org/2000/svg\"><rect width=\"1200\" height=\"760\" fill=\"#0f172a\"/><rect x=\"24\" y=\"16\" width=\"1152\" height=\"54\" rx=\"8\" fill=\"#1e293b\" stroke=\"#334155\"/><text x=\"40\" y=\"49\" fill=\"#f8fafc\" font-size=\"22\" font-weight=\"bold\" font-family=\"sans-serif\">SCADA OT LAB (Nivel 2) - Control y Sensores PLC-LINEA1-L1</text><rect x=\"850\" y=\"25\" width=\"310\" height=\"36\" rx=\"6\" fill=\"#0284c7\"/><text x=\"864\" y=\"48\" fill=\"#ffffff\" font-size=\"14\" font-weight=\"bold\" font-family=\"monospace\">VERSION: v2.1 (2026-12-12)</text><text x=\"32\" y=\"742\" fill=\"#94a3b8\" font-size=\"13\" font-family=\"monospace\">Version v2.1 | fuxa-l2 (10.10.20.30) -> ot-firewall (10.10.20.254:502) -> plc-linea1-l1 (10.10.10.10:502)</text></svg>",
+        "items": {}
+      }
+    ],
+    "charts": [
+      {
+        "id": "chart-linea1-v21",
+        "name": "Graficas Proceso Linea 1 v2.1",
+        "lines": [
+          {
+            "device": "PLC-LINEA1-L1",
+            "variable": "HR0_Temp_PT100"
+          },
+          {
+            "device": "PLC-LINEA1-L1",
+            "variable": "HR1_Presion"
+          },
+          {
+            "device": "PLC-LINEA1-L1",
+            "variable": "HR2_Caudal"
+          },
+          {
+            "device": "PLC-LINEA1-L1",
+            "variable": "HR3_Motor_RPM"
+          },
+          {
+            "device": "PLC-LINEA1-L1",
+            "variable": "HR4_Piezas"
+          }
+        ]
+      }
+    ]
+  }
+}

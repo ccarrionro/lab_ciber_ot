@@ -1,0 +1,172 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1100 945" width="100%" role="img" aria-label="Diagrama visual del Gemelo Digital OT en arquitectura Purdue con zonas, equipos, interconexiones y reglas de segmentación">
+  <defs>
+    <marker id="arrow-ok" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="#10b981" />
+    </marker>
+    <marker id="arrow-link" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1 L 10 5 L 0 9 z" fill="currentColor" />
+    </marker>
+  </defs>
+
+  
+  <text x="550" y="30" text-anchor="middle" fill="currentColor" font-family="system-ui, -apple-system, sans-serif" font-size="18" font-weight="700">GEMELO DIGITAL OT — ARQUITECTURA PURDUE Y SEGMENTACIÓN DE RED</text>
+  <text x="550" y="52" text-anchor="middle" fill="currentColor" fill-opacity="0.75" font-family="system-ui, -apple-system, sans-serif" font-size="13">Subred Global: 10.10.0.0/16 | Host WSL2/Docker (raw + DOCKER-USER) | Enrutador/Firewall: gw-purdue-fw</text>
+
+  
+  <rect x="25" y="72" width="705" height="135" rx="10" fill="#8b5cf6" fill-opacity="0.10" stroke="#8b5cf6" stroke-width="2" />
+  <text x="42" y="96" fill="#8b5cf6" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">NIVEL 4 — ZONA IT CORPORATIVA (purdue_it: 10.10.40.0/24)</text>
+
+  <rect x="42" y="112" width="325" height="78" rx="8" fill="#8b5cf6" fill-opacity="0.12" stroke="#8b5cf6" stroke-width="1.5" />
+  <text x="204" y="138" text-anchor="middle" fill="currentColor" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">n4-erp-mes</text>
+  <text x="204" y="160" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="13">IP: 10.10.40.10</text>
+  <text x="204" y="180" text-anchor="middle" fill="currentColor" fill-opacity="0.8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Servidor ERP / MES</text>
+
+  <rect x="387" y="112" width="325" height="78" rx="8" fill="#8b5cf6" fill-opacity="0.12" stroke="#8b5cf6" stroke-width="1.5" />
+  <text x="549" y="138" text-anchor="middle" fill="currentColor" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">n4-admin-it</text>
+  <text x="549" y="160" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="13">IP: 10.10.40.20</text>
+  <text x="549" y="180" text-anchor="middle" fill="currentColor" fill-opacity="0.8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Administración Corporativa</text>
+
+  
+  <line x1="730" y1="140" x2="788" y2="140" stroke="#8b5cf6" stroke-width="2.5" marker-start="url(#arrow-link)" marker-end="url(#arrow-link)" />
+
+  
+  <rect x="25" y="227" width="705" height="205" rx="10" fill="#3b82f6" fill-opacity="0.10" stroke="#3b82f6" stroke-width="2" />
+  <text x="42" y="251" fill="#3b82f6" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">NIVEL 3 — DMZ OT / OPERACIONES (purdue_dmz: 10.10.30.0/24)</text>
+
+  
+  <rect x="42" y="266" width="215" height="70" rx="8" fill="#3b82f6" fill-opacity="0.12" stroke="#3b82f6" stroke-width="1.5" />
+  <text x="149" y="290" text-anchor="middle" fill="currentColor" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">n3-nodered-scada</text>
+  <text x="149" y="310" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="13">10.10.30.12</text>
+  <text x="149" y="328" text-anchor="middle" fill="#3b82f6" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">HTTP :1880 (SCADA)</text>
+
+  <rect x="270" y="266" width="215" height="70" rx="8" fill="#3b82f6" fill-opacity="0.12" stroke="#3b82f6" stroke-width="1.5" />
+  <text x="377" y="290" text-anchor="middle" fill="currentColor" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">n3-historian-sim</text>
+  <text x="377" y="310" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="13">10.10.30.11</text>
+  <text x="377" y="328" text-anchor="middle" fill="#3b82f6" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">HTTP :8082 (API/Web)</text>
+
+  <rect x="498" y="266" width="214" height="70" rx="8" fill="#3b82f6" fill-opacity="0.12" stroke="#3b82f6" stroke-width="1.5" />
+  <text x="605" y="290" text-anchor="middle" fill="currentColor" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">n3-uptime-kuma</text>
+  <text x="605" y="310" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="13">10.10.30.30</text>
+  <text x="605" y="328" text-anchor="middle" fill="#10b981" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">HTTP :3001 (Monitor)</text>
+
+  
+  <rect x="42" y="348" width="325" height="68" rx="8" fill="#3b82f6" fill-opacity="0.12" stroke="#3b82f6" stroke-width="1.5" />
+  <text x="204" y="372" text-anchor="middle" fill="currentColor" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">n3-historian</text>
+  <text x="204" y="392" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="13">IP: 10.10.30.10</text>
+  <text x="204" y="409" text-anchor="middle" fill="currentColor" fill-opacity="0.8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Nodo Base Historiador OT</text>
+
+  <rect x="387" y="348" width="325" height="68" rx="8" fill="#3b82f6" fill-opacity="0.12" stroke="#3b82f6" stroke-width="1.5" />
+  <text x="549" y="372" text-anchor="middle" fill="currentColor" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">n3-jump-host</text>
+  <text x="549" y="392" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="13">IP: 10.10.30.20</text>
+  <text x="549" y="409" text-anchor="middle" fill="currentColor" fill-opacity="0.8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Bastión Acceso Remoto</text>
+
+  
+  <line x1="730" y1="330" x2="788" y2="330" stroke="#3b82f6" stroke-width="2.5" marker-start="url(#arrow-link)" marker-end="url(#arrow-link)" />
+
+  
+  <rect x="25" y="452" width="705" height="175" rx="10" fill="#10b981" fill-opacity="0.10" stroke="#10b981" stroke-width="2" />
+  <text x="42" y="476" fill="#10b981" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">NIVEL 2 — SUPERVISIÓN Y CONTROL LOCAL (purdue_l2: 10.10.20.0/24)</text>
+
+  <rect x="42" y="490" width="325" height="56" rx="8" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-width="1.5" />
+  <text x="204" y="513" text-anchor="middle" fill="currentColor" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">n2-fuxa-hmi</text>
+  <text x="204" y="534" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="13">10.10.20.12 | HTTP :1881</text>
+
+  <rect x="387" y="490" width="325" height="56" rx="8" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-width="1.5" />
+  <text x="549" y="513" text-anchor="middle" fill="currentColor" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">n2-hmi-sim</text>
+  <text x="549" y="534" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="13">10.10.20.11 | HTTP :8081</text>
+
+  <rect x="42" y="556" width="325" height="56" rx="8" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-width="1.5" />
+  <text x="204" y="579" text-anchor="middle" fill="currentColor" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">n2-hmi-estacion1</text>
+  <text x="204" y="600" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="13">10.10.20.10 | Operador</text>
+
+  <rect x="387" y="556" width="325" height="56" rx="8" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-width="1.5" />
+  <text x="549" y="579" text-anchor="middle" fill="currentColor" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">n2-eng-workstation</text>
+  <text x="549" y="600" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="13">10.10.20.20 | Ingeniería</text>
+
+  
+  <line x1="730" y1="540" x2="788" y2="540" stroke="#10b981" stroke-width="2.5" marker-start="url(#arrow-link)" marker-end="url(#arrow-link)" />
+
+  
+  <rect x="25" y="647" width="705" height="185" rx="10" fill="#f59e0b" fill-opacity="0.10" stroke="#f59e0b" stroke-width="2" />
+  <text x="42" y="671" fill="#f59e0b" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">NIVEL 1 Y ZONA 0 — CONTROL Y CAMPO (purdue_l1: 10.10.10.0/24)</text>
+
+  <rect x="42" y="685" width="325" height="62" rx="8" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="1.5" />
+  <text x="204" y="709" text-anchor="middle" fill="currentColor" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">n1-plc-sim (PLC Proceso)</text>
+  <text x="204" y="732" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="13">10.10.10.11 | Modbus TCP :502</text>
+
+  <rect x="387" y="685" width="325" height="62" rx="8" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="1.5" />
+  <text x="549" y="709" text-anchor="middle" fill="currentColor" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">n1-plc-linea1</text>
+  <text x="549" y="732" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="13">10.10.10.10 | Controlador Línea</text>
+
+  <rect x="42" y="757" width="325" height="62" rx="8" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="1.5" />
+  <text x="204" y="781" text-anchor="middle" fill="currentColor" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">n1-sw-industrial</text>
+  <text x="204" y="804" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="13">10.10.10.2 | Switch Nivel 1</text>
+
+  <rect x="387" y="757" width="325" height="62" rx="8" fill="#f59e0b" fill-opacity="0.12" stroke="#f59e0b" stroke-width="1.5" />
+  <text x="549" y="781" text-anchor="middle" fill="currentColor" font-family="system-ui, -apple-system, sans-serif" font-size="14" font-weight="700">Z0: z0-celda-proceso</text>
+  <text x="549" y="804" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="13">10.10.10.5 (+sensores/actuadores)</text>
+
+  
+  <line x1="730" y1="740" x2="788" y2="740" stroke="#f59e0b" stroke-width="2.5" marker-start="url(#arrow-link)" marker-end="url(#arrow-link)" />
+
+  
+  <rect x="790" y="72" width="285" height="760" rx="10" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-width="2" />
+  <text x="932" y="96" text-anchor="middle" fill="currentColor" font-family="system-ui, -apple-system, sans-serif" font-size="15" font-weight="700">gw-purdue-fw</text>
+  <text x="932" y="114" text-anchor="middle" fill="currentColor" fill-opacity="0.8" font-family="system-ui, -apple-system, sans-serif" font-size="13">Router L3 + Firewall (iptables-nft)</text>
+
+  
+  <rect x="805" y="124" width="255" height="32" rx="6" fill="#8b5cf6" fill-opacity="0.18" stroke="#8b5cf6" stroke-width="1.5" />
+  <text x="932" y="145" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="13" font-weight="700">eth3: 10.10.40.254 (N4)</text>
+
+  
+  <rect x="805" y="168" width="255" height="134" rx="8" fill="#10b981" fill-opacity="0.12" stroke="#10b981" stroke-width="1.5" />
+  <text x="932" y="188" text-anchor="middle" fill="#10b981" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">CONDUCTOS PERMITIDOS (ACCEPT)</text>
+  <text x="815" y="208" fill="currentColor" font-family="monospace" font-size="13">N3 Kuma (.30.30) -&gt; Todas: ICMP</text>
+  <text x="815" y="227" fill="currentColor" font-family="monospace" font-size="13">N3 Kuma -&gt; .10.11:502 / :1881</text>
+  <text x="815" y="246" fill="currentColor" font-family="monospace" font-size="13">N3 Node-RED -&gt; .10.11:502</text>
+  <text x="815" y="265" fill="currentColor" font-family="monospace" font-size="13">N2 FUXA/EWS -&gt; .10.11:502</text>
+  <text x="815" y="284" fill="currentColor" font-family="monospace" font-size="13">N4 IT -&gt; DMZ (.30.11:8082/.20)</text>
+
+  
+  <rect x="805" y="314" width="255" height="32" rx="6" fill="#3b82f6" fill-opacity="0.18" stroke="#3b82f6" stroke-width="1.5" />
+  <text x="932" y="335" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="13" font-weight="700">eth2: 10.10.30.254 (N3)</text>
+
+  
+  <rect x="805" y="362" width="255" height="145" rx="8" fill="#ef4444" fill-opacity="0.12" stroke="#ef4444" stroke-width="1.5" />
+  <text x="932" y="384" text-anchor="middle" fill="#ef4444" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">SEGMENTACIÓN IEC 62443 (DROP)</text>
+  <text x="815" y="406" fill="currentColor" font-family="monospace" font-size="13">N4 (.40.0/24) X N1 (.10.0/24)</text>
+  <text x="815" y="427" fill="currentColor" font-family="monospace" font-size="13">N4 (.40.0/24) X N2 (.20.0/24)</text>
+  <text x="815" y="448" fill="currentColor" font-family="monospace" font-size="13">N1 (.10.0/24) X N4 (.40.0/24)</text>
+  <text x="815" y="469" fill="currentColor" font-family="monospace" font-size="13">Estado: ESTABLISHED,RELATED</text>
+  <text x="815" y="490" fill="currentColor" font-family="monospace" font-size="13">No autorizado -&gt; DROP</text>
+
+  
+  <rect x="805" y="524" width="255" height="32" rx="6" fill="#10b981" fill-opacity="0.18" stroke="#10b981" stroke-width="1.5" />
+  <text x="932" y="545" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="13" font-weight="700">eth1: 10.10.20.254 (N2)</text>
+
+  
+  <rect x="805" y="572" width="255" height="136" rx="8" fill="currentColor" fill-opacity="0.06" stroke="currentColor" stroke-opacity="0.45" stroke-width="1.5" />
+  <text x="932" y="593" text-anchor="middle" fill="currentColor" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">CAPA HOST WSL2 / DOCKER</text>
+  <text x="815" y="614" fill="currentColor" font-family="monospace" font-size="13">ip_forward = 1 (Kernel)</text>
+  <text x="815" y="635" fill="currentColor" font-family="monospace" font-size="13">raw PREROUTING: 10.10/16 OK</text>
+  <text x="815" y="656" fill="currentColor" font-family="monospace" font-size="13">DOCKER-USER: 10.10/16 OK</text>
+  <text x="815" y="677" fill="currentColor" font-family="monospace" font-size="13">Rutas nodos: via 10.10.x.254</text>
+  <text x="815" y="698" fill="currentColor" font-family="monospace" font-size="13">DNAT: 3001,1880,8082,1881,8081</text>
+
+  
+  <rect x="805" y="724" width="255" height="32" rx="6" fill="#f59e0b" fill-opacity="0.18" stroke="#f59e0b" stroke-width="1.5" />
+  <text x="932" y="745" text-anchor="middle" fill="currentColor" font-family="monospace" font-size="13" font-weight="700">eth0: 10.10.10.254 (N1/Z0)</text>
+
+  <text x="932" y="788" text-anchor="middle" fill="currentColor" fill-opacity="0.85" font-family="system-ui, -apple-system, sans-serif" font-size="13">Política reinicio: unless-stopped</text>
+  <text x="932" y="810" text-anchor="middle" fill="currentColor" fill-opacity="0.85" font-family="system-ui, -apple-system, sans-serif" font-size="13">Script: ~/restaurar_red_purdue.sh</text>
+
+  
+  <rect x="25" y="850" width="1050" height="72" rx="8" fill="currentColor" fill-opacity="0.05" stroke="currentColor" stroke-opacity="0.3" stroke-width="1.5" />
+  <text x="42" y="876" fill="currentColor" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="700">LEYENDA Y FLUJOS DE DATOS:</text>
+  <text x="255" y="876" fill="#f59e0b" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">■ Z0/N1 Campo y PLC (.10.0/24)</text>
+  <text x="495" y="876" fill="#10b981" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">■ N2 Supervisión HMI (.20.0/24)</text>
+  <text x="735" y="876" fill="#3b82f6" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">■ N3 DMZ SCADA (.30.0/24)</text>
+  <text x="935" y="876" fill="#8b5cf6" font-family="system-ui, -apple-system, sans-serif" font-size="13" font-weight="600">■ N4 IT (.40.0/24)</text>
+
+  <text x="42" y="904" fill="currentColor" font-family="system-ui, -apple-system, sans-serif" font-size="13">Acceso Windows (localhost): Uptime Kuma :3001 | Node-RED :1880 | Historian :8082 | FUXA :1881 | HMI Sim :8081 — Enrutamiento interno: via 10.10.x.254</text>
+</svg>

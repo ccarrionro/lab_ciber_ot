@@ -1,0 +1,142 @@
+{
+  "id": "gemelo_digital_purdue",
+  "name": "Gemelo Digital Purdue",
+  "views": [],
+  "devices": {},
+  "hmi": {
+    "views": [],
+    "devices": {
+      "n1_plc_sim": {
+        "id": "n1_plc_sim",
+        "name": "N1 PLC Sim (Purdue L1)",
+        "type": "ModbusTCP",
+        "enabled": true,
+        "property": {
+          "address": "host.docker.internal",
+          "port": 502,
+          "slaveid": 1,
+          "options": {}
+        },
+        "polling": 1000,
+        "tags": {
+          "HR0_FT101": {
+            "id": "HR0_FT101",
+            "name": "Caudal FT101",
+            "type": "HoldingRegister",
+            "address": "0",
+            "divisor": 1,
+            "daq": {
+              "enabled": true,
+              "interval": 1,
+              "changed": false
+            }
+          },
+          "HR1_PT102": {
+            "id": "HR1_PT102",
+            "name": "Presion PT102 (x10)",
+            "type": "HoldingRegister",
+            "address": "1",
+            "divisor": 10,
+            "daq": {
+              "enabled": true,
+              "interval": 1,
+              "changed": false
+            }
+          },
+          "HR2_LT103": {
+            "id": "HR2_LT103",
+            "name": "Nivel LT103 (%)",
+            "type": "HoldingRegister",
+            "address": "2",
+            "divisor": 1,
+            "daq": {
+              "enabled": true,
+              "interval": 1,
+              "changed": false
+            }
+          },
+          "HR3_M101_VEL": {
+            "id": "HR3_M101_VEL",
+            "name": "Velocidad M101 (%)",
+            "type": "HoldingRegister",
+            "address": "3",
+            "divisor": 1,
+            "daq": {
+              "enabled": true,
+              "interval": 1,
+              "changed": false
+            }
+          },
+          "HR4_SP_LT103": {
+            "id": "HR4_SP_LT103",
+            "name": "Consigna LT103 (%)",
+            "type": "HoldingRegister",
+            "address": "4",
+            "divisor": 1,
+            "daq": {
+              "enabled": true,
+              "interval": 1,
+              "changed": false
+            }
+          },
+          "HR5_RSV": {
+            "id": "HR5_RSV",
+            "name": "Reservado HR5",
+            "type": "HoldingRegister",
+            "address": "5",
+            "divisor": 1,
+            "daq": {
+              "enabled": true,
+              "interval": 1,
+              "changed": false
+            }
+          },
+          "CO0_M101_RUN": {
+            "id": "CO0_M101_RUN",
+            "name": "Marcha M101",
+            "type": "Coil",
+            "address": "0",
+            "daq": {
+              "enabled": true,
+              "interval": 1,
+              "changed": false
+            }
+          },
+          "CO1_XV104_OPEN": {
+            "id": "CO1_XV104_OPEN",
+            "name": "Valvula XV104 Abierta",
+            "type": "Coil",
+            "address": "1",
+            "daq": {
+              "enabled": true,
+              "interval": 1,
+              "changed": false
+            }
+          },
+          "CO2_AL105_HI": {
+            "id": "CO2_AL105_HI",
+            "name": "Alarma Nivel Alto AL105",
+            "type": "Coil",
+            "address": "2",
+            "daq": {
+              "enabled": true,
+              "interval": 1,
+              "changed": false
+            }
+          },
+          "CO3_ESTOP": {
+            "id": "CO3_ESTOP",
+            "name": "Parada Emergencia ESTOP",
+            "type": "Coil",
+            "address": "3",
+            "daq": {
+              "enabled": true,
+              "interval": 1,
+              "changed": false
+            }
+          }
+        }
+      }
+    }
+  }
+}

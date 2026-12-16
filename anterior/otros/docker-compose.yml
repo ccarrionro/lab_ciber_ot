@@ -1,0 +1,153 @@
+services:
+  plc-linea1-l1:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM python:3.12-slim
+        WORKDIR /app
+        RUN pip install --no-cache-dir pymodbus
+        COPY plc_linea1.py /app/plc_linea1.py
+        CMD ["python3", "/app/plc_linea1.py"]
+    container_name: plc-linea1-l1
+    restart: unless-stopped
+    networks:
+      ot_l1_net:
+        ipv4_address: 10.10.20.254
+
+  hmi-operador-l2:
+    image: python:3.12-slim
+    container_name: hmi-operador-l2
+    restart: unless-stopped
+    command: ["sh", "-c", "pip install --no-cache-dir pymodbus paho-mqtt && tail -f /dev/null"]
+    ports:
+      - "8085:8085"
+    depends_on:
+      - plc-linea1-l1
+    networks:
+      ot_l1_net:
+        ipv4_address: 10.10.20.10
+      ot_l2_net:
+        ipv4_address: 10.10.30.10
+
+  # M - MQTT Broker (Eclipse Mosquitto)
+  mqtt-broker-l2:
+    image: eclipse-mosquitto:2
+    container_name: mqtt-broker-l2
+    restart: unless-stopped
+    ports:
+      - "1883:1883"
+    volumes:
+      - ./mosquitto/config/mosquitto.conf:/mosquitto/config/mosquitto.conf:ro
+      - mosquitto_data:/mosquitto/data
+    networks:
+      ot_l2_net:
+        ipv4_address: 10.10.30.21
+
+  # I - InfluxDB v2 (Base de datos de series temporales)
+  influxdb-l2:
+    image: influxdb:2
+    container_name: influxdb-l2
+    restart: unless-stopped
+    ports:
+      - "8086:8086"
+    environment:
+      DOCKER_INFLUXDB_INIT_MODE: setup
+      DOCKER_INFLUXDB_INIT_USERNAME: admin
+      DOCKER_INFLUXDB_INIT_PASSWORD: password123
+      DOCKER_INFLUXDB_INIT_ORG: taller-ot
+      DOCKER_INFLUXDB_INIT_BUCKET: linea1
+      DOCKER_INFLUXDB_INIT_ADMIN_TOKEN: token-super-secreto-ot-2026
+    volumes:
+      - influxdb_data:/var/lib/influxdb2
+    networks:
+      ot_l2_net:
+        ipv4_address: 10.10.30.22
+
+  # N - Node-RED (Pasarela Modbus TCP -> MQTT / InfluxDB + Control)
+  nodered-l2:
+    image: nodered/node-red:latest
+    container_name: nodered-l2
+    restart: unless-stopped
+    ports:
+      - "1880:1880"
+    volumes:
+      - nodered_data:/data
+    depends_on:
+      - plc-linea1-l1
+      - mqtt-broker-l2
+      - influxdb-l2
+    networks:
+      ot_l1_net:
+        ipv4_address: 10.10.20.20
+      ot_l2_net:
+        ipv4_address: 10.10.30.20
+
+  # G - Grafana (Visualización SCADA/HMI y paneles en tiempo real)
+  grafana-l2:
+    image: grafana/grafana:latest
+    container_name: grafana-l2
+    restart: unless-stopped
+    ports:
+      - "3000:3000"
+    environment:
+      GF_SECURITY_ADMIN_USER: admin
+      GF_SECURITY_ADMIN_PASSWORD: password123
+    volumes:
+      - grafana_data:/var/lib/grafana
+    depends_on:
+      - influxdb-l2
+    networks:
+      ot_l2_net:
+        ipv4_address: 10.10.30.23
+
+  #IDS / Monitorización de red OT
+  suricata-ot:
+    image: jasonish/suricata:latest
+    container_name: suricata-ot
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+      - SYS_NICE
+    command: ["-i", "eth0", "-l", "/var/log/suricata"]
+    volumes:
+      - ./suricata/rules:/var/lib/suricata/rules
+      - suricata_logs:/var/log/suricata
+    depends_on:
+      - plc-linea1-l1
+      - nodered-l2
+    networks:
+      - ot_l1_net
+      - ot_l2_net
+
+  evebox-ot:
+    image: jasonish/evebox:latest
+    container_name: evebox-ot
+    restart: unless-stopped
+    command: ["server", "--datastore", "/var/log/suricata/eve.json", "--host", "0.0.0.0", "--port", "5636"]
+    ports:
+      - "5636:5636"
+    volumes:
+      - suricata_logs:/var/log/suricata:ro
+    depends_on:
+      - suricata-ot
+    networks:
+      - ot_l2_net
+
+networks:
+  ot_l1_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.20.0/24
+  ot_l2_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.30.0/24
+
+volumes:
+  mosquitto_data:
+  influxdb_data:
+  nodered_data:
+  grafana_data:
+  suricata_logs:

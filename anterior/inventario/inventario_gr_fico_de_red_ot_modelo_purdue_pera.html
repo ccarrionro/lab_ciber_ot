@@ -1,0 +1,1078 @@
+<!DOCTYPE html>
+<html lang="es" class="dark">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Inventario Gráfico de Red OT — Modelo Purdue (PERA)</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <script>
+    tailwind.config = {
+      darkMode: 'class',
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'sans-serif'],
+            mono: ['JetBrains Mono', 'monospace'],
+          },
+          colors: {
+            noc: {
+              bg: '#070b14',
+              panel: '#0f172a',
+              card: '#131d33',
+              border: '#1e293b',
+              hover: '#1e2c4a'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  <style>
+    body {
+      background-color: #070b14;
+      color: #e2e8f0;
+    }
+    .svg-node {
+      cursor: pointer;
+      transition: transform 0.18s ease, filter 0.18s ease;
+    }
+    .svg-node:hover {
+      filter: brightness(1.15) drop-shadow(0 0 10px rgba(56, 189, 248, 0.35));
+    }
+    .svg-node.selected rect.node-box {
+      stroke: #38bdf8 !important;
+      stroke-width: 2.8 !important;
+      filter: drop-shadow(0 0 12px rgba(56, 189, 248, 0.55));
+    }
+    .flow-line {
+      stroke-dasharray: 6 4;
+      animation: dashFlow 24s linear infinite;
+    }
+    @keyframes dashFlow {
+      to {
+        stroke-dashoffset: -200;
+      }
+    }
+    /* Scrollbar técnico discreto */
+    ::-webkit-scrollbar {
+      width: 7px;
+      height: 7px;
+    }
+    ::-webkit-scrollbar-track {
+      background: #070b14;
+    }
+    ::-webkit-scrollbar-thumb {
+      background: #1e293b;
+      border-radius: 9999px;
+    }
+    ::-webkit-scrollbar-thumb:hover {
+      background: #334155;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col font-sans antialiased selection:bg-sky-500/30 selection:text-sky-200">
+
+  <!-- Barra superior estilo NOC / SOC Industrial -->
+  <header class="sticky top-0 z-30 bg-noc-panel/95 backdrop-blur border-b border-slate-800 px-4 sm:px-6 py-3.5">
+    <div class="max-w-[1600px] mx-auto flex flex-col lg:flex-row lg:items-center lg:justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-10 h-10 rounded-xl bg-sky-500/15 border border-sky-400/30 flex items-center justify-center text-sky-400 shrink-0">
+          <svg class="w-6 h-6" fill="none" stroke="currentColor" stroke-width="1.8" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M5 12h14M5 12a2 2 0 01-2-2V6a2 2 0 012-2h14a2 2 0 012 2v4a2 2 0 01-2 2M5 12a2 2 0 00-2 2v4a2 2 0 002 2h14a2 2 0 002-2v-4a2 2 0 00-2-2m-2-4h.01M17 16h.01" />
+          </svg>
+        </div>
+        <div>
+          <div class="flex flex-wrap items-center gap-2">
+            <h1 class="text-base sm:text-lg font-bold tracking-tight text-white">INVENTARIO GRÁFICO DE RED OT — MODELO PURDUE (PERA)</h1>
+            <span class="px-2 py-0.5 text-[11px] font-mono font-semibold rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/30">
+              LAB DOCKER · /mnt/c/tmp/CS_OT/LAB
+            </span>
+          </div>
+          <p class="text-xs text-slate-400 mt-0.5">
+            Segmentación IT / DMZ / OT · Firewall Central <span class="font-mono text-amber-300">fw-industrial</span> · Modbus TCP (<span class="font-mono text-sky-300">502/tcp</span>) · Supervisión L2 &amp; Zona 0
+          </p>
+        </div>
+      </div>
+
+      <!-- Controles de vista y exportación -->
+      <div class="flex flex-wrap items-center gap-2">
+        <div class="inline-flex rounded-xl bg-slate-900/90 p-1 border border-slate-800" role="tablist">
+          <button id="tab-topo" onclick="switchTab('topo')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-sky-500 text-slate-950">
+            Topología Interactiva
+          </button>
+          <button id="tab-assets" onclick="switchTab('assets')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white">
+            Subredes y Activos
+          </button>
+          <button id="tab-fw" onclick="switchTab('fw')" class="px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white">
+            Matriz Firewall (iptables)
+          </button>
+        </div>
+
+        <div class="flex items-center gap-1.5 ml-auto sm:ml-1">
+          <button onclick="exportInventory('json')" class="px-3 py-1.5 rounded-xl text-xs font-mono font-semibold bg-slate-800 hover:bg-slate-700 text-sky-300 border border-slate-700 transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            JSON
+          </button>
+          <button onclick="exportInventory('csv')" class="px-3 py-1.5 rounded-xl text-xs font-mono font-semibold bg-slate-800 hover:bg-slate-700 text-emerald-300 border border-slate-700 transition flex items-center gap-1.5">
+            <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" d="M4 16v1a3 3 0 003 3h10a3 3 0 003-3v-1m-4-4l-4 4m0 0l-4-4m4 4V4"/></svg>
+            CSV
+          </button>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <!-- Resumen rápido de métricas de infraestructura -->
+  <section class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 pt-4">
+    <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5">
+      <div class="bg-noc-panel border border-slate-800/90 rounded-xl px-3.5 py-2.5">
+        <div class="text-[11px] uppercase tracking-wider text-slate-400">Niveles Purdue</div>
+        <div class="text-lg font-bold font-mono text-white mt-0.5">5 Capas <span class="text-xs font-normal text-slate-400">(L4→Z0)</span></div>
+      </div>
+      <div class="bg-noc-panel border border-slate-800/90 rounded-xl px-3.5 py-2.5">
+        <div class="text-[11px] uppercase tracking-wider text-slate-400">Subredes Docker</div>
+        <div class="text-lg font-bold font-mono text-sky-400 mt-0.5">4 Bridges <span class="text-xs font-normal text-slate-400">/24</span></div>
+      </div>
+      <div class="bg-noc-panel border border-slate-800/90 rounded-xl px-3.5 py-2.5">
+        <div class="text-[11px] uppercase tracking-wider text-slate-400">Activos / Contenedores</div>
+        <div class="text-lg font-bold font-mono text-emerald-400 mt-0.5">7 Nodos <span class="text-xs font-normal text-slate-400">Activos</span></div>
+      </div>
+      <div class="bg-noc-panel border border-slate-800/90 rounded-xl px-3.5 py-2.5">
+        <div class="text-[11px] uppercase tracking-wider text-slate-400">Firewall Central</div>
+        <div class="text-lg font-bold font-mono text-amber-400 mt-0.5">4 NICs <span class="text-xs font-normal text-slate-400">DROP def.</span></div>
+      </div>
+      <div class="bg-noc-panel border border-slate-800/90 rounded-xl px-3.5 py-2.5">
+        <div class="text-[11px] uppercase tracking-wider text-slate-400">Protocolo Campo</div>
+        <div class="text-lg font-bold font-mono text-cyan-300 mt-0.5">Modbus TCP <span class="text-xs font-normal text-slate-400">:502</span></div>
+      </div>
+      <div class="bg-noc-panel border border-slate-800/90 rounded-xl px-3.5 py-2.5">
+        <div class="text-[11px] uppercase tracking-wider text-slate-400">Acceso Web HMI</div>
+        <div class="text-lg font-bold font-mono text-purple-300 mt-0.5">:8080 <span class="text-xs font-normal text-slate-400">Dual-NIC</span></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Toast de notificación (reemplazo limpio sin alert) -->
+  <div id="toast" class="fixed bottom-5 right-5 z-50 hidden bg-slate-900 border border-sky-500/50 text-sky-200 px-4 py-2.5 rounded-xl shadow-2xl text-xs font-mono"></div>
+
+  <!-- CONTENIDO PRINCIPAL -->
+  <main class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-4 flex-1">
+
+    <!-- VISTA 1: TOPOLOGÍA INTERACTIVA + PANEL INSPECTOR -->
+    <div id="view-topo" class="grid grid-cols-1 xl:grid-cols-12 gap-4 items-start">
+
+      <!-- Lienzo Topológico SVG -->
+      <div class="xl:col-span-8 bg-noc-panel border border-slate-800 rounded-2xl p-3 sm:p-4 shadow-xl">
+        <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-800">
+          <div class="flex items-center gap-2">
+            <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-pulse"></span>
+            <h2 class="text-sm font-semibold text-slate-200">Arquitectura de Red Purdue — Haz clic en cualquier subred, interfaz o contenedor</h2>
+          </div>
+          <div class="flex flex-wrap items-center gap-3 text-[11px] font-mono text-slate-400">
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-indigo-500/40 border border-indigo-400"></span>L4 IT</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-purple-500/40 border border-purple-400"></span>L3.5 DMZ</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-amber-500/40 border border-amber-400"></span>FW Central</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-sky-500/40 border border-sky-400"></span>L2 HMI</span>
+            <span class="flex items-center gap-1"><span class="w-2.5 h-2.5 rounded-sm bg-emerald-500/40 border border-emerald-400"></span>L1/Z0 OT</span>
+          </div>
+        </div>
+
+        <div class="w-full overflow-x-auto">
+          <svg id="purdue-svg" viewBox="0 0 980 960" class="w-full h-auto min-w-[740px] select-none" xmlns="http://www.w3.org/2000/svg">
+            <defs>
+              <!-- Marcadores de flecha -->
+              <marker id="arrow-sky" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#38bdf8"/>
+              </marker>
+              <marker id="arrow-emerald" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#34d399"/>
+              </marker>
+              <marker id="arrow-amber" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#fbbf24"/>
+              </marker>
+              <marker id="arrow-purple" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#c084fc"/>
+              </marker>
+              <marker id="arrow-indigo" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+                <path d="M 0 1 L 10 5 L 0 9 z" fill="#818cf8"/>
+              </marker>
+              <!-- Patrón de cuadrícula técnica -->
+              <pattern id="grid-bg" width="24" height="24" patternUnits="userSpaceOnUse">
+                <path d="M 24 0 L 0 0 0 24" fill="none" stroke="#1e293b" stroke-width="0.6" stroke-opacity="0.45"/>
+              </pattern>
+            </defs>
+
+            <!-- Fondo cuadriculado -->
+            <rect x="0" y="0" width="980" height="960" rx="14" fill="#080d19"/>
+            <rect x="0" y="0" width="980" height="960" rx="14" fill="url(#grid-bg)"/>
+
+            <!-- ========================================================= -->
+            <!-- BANDA 1: NIVEL 4 ENTERPRISE / IT (lab_purdue_it)          -->
+            <!-- ========================================================= -->
+            <g class="svg-node" data-id="net-it" onclick="selectEntity('net-it')">
+              <rect class="node-box" x="24" y="18" width="932" height="132" rx="14" fill="#1e1b4b" fill-opacity="0.45" stroke="#6366f1" stroke-width="1.5"/>
+              <text x="42" y="42" fill="#a5b4fc" font-size="12" font-weight="700" font-family="Inter, sans-serif">NIVEL 4 · ENTERPRISE / RED CORPORATIVA IT</text>
+              <text x="938" y="42" text-anchor="end" fill="#818cf8" font-size="11.5" font-family="JetBrains Mono, monospace">Subred: lab_purdue_it · 10.10.40.0/24 · GW Docker: .1 · GW FW: 10.10.40.254</text>
+            </g>
+
+            <!-- Nodo inventario-ot -->
+            <g class="svg-node" data-id="inventario-ot" onclick="selectEntity('inventario-ot')">
+              <rect class="node-box" x="64" y="56" width="370" height="80" rx="11" fill="#0f172a" stroke="#818cf8" stroke-width="1.8"/>
+              <circle cx="88" cy="82" r="6" fill="#818cf8"/>
+              <text x="102" y="86" fill="#ffffff" font-size="13.5" font-weight="700" font-family="JetBrains Mono, monospace">inventario-ot</text>
+              <rect x="315" y="69" width="104" height="20" rx="6" fill="#312e81"/>
+              <text x="367" y="83" text-anchor="middle" fill="#c7d2fe" font-size="10.5" font-family="JetBrains Mono, monospace">10.10.40.10</text>
+              <text x="82" y="106" fill="#cbd5e1" font-size="11" font-family="Inter, sans-serif">Python 3.12 + pymodbus · NET_ADMIN · Rutas vía 10.10.40.254</text>
+              <text x="82" y="123" fill="#94a3b8" font-size="10.5" font-family="JetBrains Mono, monospace">Rutas: .10.0/24, .20.0/24, .30.0/24 · ICMP FW OK</text>
+            </g>
+
+            <!-- Caja informativa de alcance IT -->
+            <g class="svg-node" data-id="net-it" onclick="selectEntity('net-it')">
+              <rect x="470" y="56" width="464" height="80" rx="11" fill="#0f172a" fill-opacity="0.75" stroke="#4338ca" stroke-dasharray="4 3" stroke-width="1.2"/>
+              <text x="490" y="80" fill="#c7d2fe" font-size="11.5" font-weight="600" font-family="Inter, sans-serif">Política de Segmentación Nivel 4 → Zona OT</text>
+              <text x="490" y="99" fill="#94a3b8" font-size="11" font-family="Inter, sans-serif">• Acceso directo Modbus TCP (:502) desde IT a L1 bloqueado por defecto.</text>
+              <text x="490" y="117" fill="#94a3b8" font-size="11" font-family="Inter, sans-serif">• Diagnóstico ICMP permitido desde 10.10.40.10 hacia .10.0/24, .20.0/24 y .30.0/24.</text>
+            </g>
+
+            <!-- ========================================================= -->
+            <!-- BANDA 2: NIVEL 3.5 DMZ INDUSTRIAL (lab_purdue_dmz)        -->
+            <!-- ========================================================= -->
+            <g class="svg-node" data-id="net-dmz" onclick="selectEntity('net-dmz')">
+              <rect class="node-box" x="24" y="172" width="932" height="132" rx="14" fill="#3b0764" fill-opacity="0.35" stroke="#a855f7" stroke-width="1.5"/>
+              <text x="42" y="196" fill="#d8b4fe" font-size="12" font-weight="700" font-family="Inter, sans-serif">NIVEL 3.5 · DMZ INDUSTRIAL / DETECCIÓN DE INTRUSIONES OT</text>
+              <text x="938" y="196" text-anchor="end" fill="#c084fc" font-size="11.5" font-family="JetBrains Mono, monospace">Subred: lab_purdue_dmz · 10.10.30.0/24 · GW Docker: .1 · GW FW: 10.10.30.254</text>
+            </g>
+
+            <!-- Nodo suricata-ot -->
+            <g class="svg-node" data-id="suricata-ot" onclick="selectEntity('suricata-ot')">
+              <rect class="node-box" x="534" y="210" width="400" height="80" rx="11" fill="#0f172a" stroke="#c084fc" stroke-width="1.8"/>
+              <circle cx="558" cy="236" r="6" fill="#c084fc"/>
+              <text x="572" y="240" fill="#ffffff" font-size="13.5" font-weight="700" font-family="JetBrains Mono, monospace">suricata-ot</text>
+              <rect x="815" y="223" width="104" height="20" rx="6" fill="#581c87"/>
+              <text x="867" y="237" text-anchor="middle" fill="#f3e8ff" font-size="10.5" font-family="JetBrains Mono, monospace">10.10.30.50</text>
+              <text x="552" y="260" fill="#cbd5e1" font-size="11" font-family="Inter, sans-serif">jasonish/suricata:latest · NET_ADMIN + SYS_NICE</text>
+              <text x="552" y="277" fill="#94a3b8" font-size="10.5" font-family="JetBrains Mono, monospace">Vol: ./logs:/var/log/suricata · ICMP → L1 permitido</text>
+            </g>
+
+            <!-- Caja informativa DMZ -->
+            <g class="svg-node" data-id="net-dmz" onclick="selectEntity('net-dmz')">
+              <rect x="64" y="210" width="435" height="80" rx="11" fill="#0f172a" fill-opacity="0.75" stroke="#7e22ce" stroke-dasharray="4 3" stroke-width="1.2"/>
+              <text x="84" y="234" fill="#e9d5ff" font-size="11.5" font-weight="600" font-family="Inter, sans-serif">Zona Desmilitarizada OT (Inspección y Telemetría)</text>
+              <text x="84" y="253" fill="#94a3b8" font-size="11" font-family="Inter, sans-serif">• Aísla los servicios de análisis de seguridad respecto a los controladores L1.</text>
+              <text x="84" y="271" fill="#94a3b8" font-size="11" font-family="Inter, sans-serif">• Logs persistidos en host: /mnt/c/tmp/CS_OT/LAB/logs (eve.json / fast.log).</text>
+            </g>
+
+            <!-- ========================================================= -->
+            <!-- BANDA 3: FIREWALL INDUSTRIAL CENTRAL (fw-industrial)      -->
+            <!-- ========================================================= -->
+            <g class="svg-node" data-id="fw-industrial" onclick="selectEntity('fw-industrial')">
+              <rect class="node-box" x="64" y="346" width="852" height="148" rx="16" fill="#1c1917" stroke="#f59e0b" stroke-width="2.2"/>
+              <rect x="64" y="346" width="852" height="34" rx="14" fill="#78350f" fill-opacity="0.65"/>
+              <text x="84" y="368" fill="#fde68a" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">FIREWALL CENTRAL · fw-industrial (Alpine 3.20 · iptables + ip_forward=1)</text>
+              <text x="898" y="368" text-anchor="end" fill="#fcd34d" font-size="11" font-family="JetBrains Mono, monospace">FORWARD: DROP · LOG "FW_DROP: "</text>
+
+              <!-- 4 Interfaces del Firewall -->
+              <!-- eth1 -> IT -->
+              <g onclick="event.stopPropagation(); selectEntity('fw-eth1')">
+                <rect x="84" y="392" width="192" height="54" rx="9" fill="#0f172a" stroke="#818cf8" stroke-width="1.5"/>
+                <text x="96" y="411" fill="#a5b4fc" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">eth1 · lab_purdue_it</text>
+                <text x="96" y="431" fill="#ffffff" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">10.10.40.254/24</text>
+              </g>
+
+              <!-- eth0 -> DMZ -->
+              <g onclick="event.stopPropagation(); selectEntity('fw-eth0')">
+                <rect x="291" y="392" width="192" height="54" rx="9" fill="#0f172a" stroke="#c084fc" stroke-width="1.5"/>
+                <text x="303" y="411" fill="#d8b4fe" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">eth0 · lab_purdue_dmz</text>
+                <text x="303" y="431" fill="#ffffff" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">10.10.30.254/24</text>
+              </g>
+
+              <!-- eth3 -> L2 -->
+              <g onclick="event.stopPropagation(); selectEntity('fw-eth3')">
+                <rect x="498" y="392" width="192" height="54" rx="9" fill="#0f172a" stroke="#38bdf8" stroke-width="1.5"/>
+                <text x="510" y="411" fill="#7dd3fc" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">eth3 · lab_purdue_l2</text>
+                <text x="510" y="431" fill="#ffffff" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">10.10.20.254/24</text>
+              </g>
+
+              <!-- eth2 -> L1 -->
+              <g onclick="event.stopPropagation(); selectEntity('fw-eth2')">
+                <rect x="705" y="392" width="192" height="54" rx="9" fill="#0f172a" stroke="#34d399" stroke-width="1.5"/>
+                <text x="717" y="411" fill="#6ee7b7" font-size="11.5" font-weight="700" font-family="JetBrains Mono, monospace">eth2 · lab_purdue_l1</text>
+                <text x="717" y="431" fill="#ffffff" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">10.10.10.254/24</text>
+              </g>
+
+              <!-- Barra inferior del firewall -->
+              <text x="86" y="476" fill="#fbbf24" font-size="11" font-family="JetBrains Mono, monospace">
+                NAT POSTROUTING: MASQUERADE 10.10.20.0/24 → 10.10.10.0/24 · ALLOW: L2(10.10.20.10)→L1(10.10.10.10:502/tcp) · rp_filter=0
+              </text>
+            </g>
+
+            <!-- ========================================================= -->
+            <!-- BANDA 4: NIVEL 2 SUPERVISIÓN / HMI (lab_purdue_l2)        -->
+            <!-- ========================================================= -->
+            <g class="svg-node" data-id="net-l2" onclick="selectEntity('net-l2')">
+              <rect class="node-box" x="24" y="538" width="932" height="136" rx="14" fill="#0c4a6e" fill-opacity="0.35" stroke="#0ea5e9" stroke-width="1.5"/>
+              <text x="42" y="562" fill="#7dd3fc" font-size="12" font-weight="700" font-family="Inter, sans-serif">NIVEL 2 · SUPERVISIÓN DE ÁREA / SCADA &amp; HMI</text>
+              <text x="938" y="562" text-anchor="end" fill="#38bdf8" font-size="11.5" font-family="JetBrains Mono, monospace">Subred: lab_purdue_l2 · 10.10.20.0/24 · GW Docker: .1 · GW FW: 10.10.20.254</text>
+            </g>
+
+            <!-- Nodo hmi-grafica (Dual NIC) -->
+            <g class="svg-node" data-id="hmi-grafica" onclick="selectEntity('hmi-grafica')">
+              <rect class="node-box" x="64" y="576" width="510" height="84" rx="11" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+              <circle cx="88" cy="602" r="6" fill="#38bdf8"/>
+              <text x="102" y="606" fill="#ffffff" font-size="13.5" font-weight="700" font-family="JetBrains Mono, monospace">hmi-grafica (Dual-Homed L2 + L1)</text>
+              <rect x="444" y="589" width="116" height="20" rx="6" fill="#0369a1"/>
+              <text x="502" y="603" text-anchor="middle" fill="#e0f2fe" font-size="10.5" font-family="JetBrains Mono, monospace">:8080 → 8080/tcp</text>
+              <text x="82" y="627" fill="#7dd3fc" font-size="11" font-family="JetBrains Mono, monospace">NIC1 (lab_purdue_l2): 10.10.20.10  |  NIC2 (lab_purdue_l1): 10.10.10.20</text>
+              <text x="82" y="646" fill="#94a3b8" font-size="10.5" font-family="Inter, sans-serif">Python 3.12 HTTP Server + pymodbus · Panel operador http://localhost:8080</text>
+            </g>
+
+            <!-- Tarjeta estado enlace HMI -> PLC -->
+            <g class="svg-node" data-id="hmi-grafica" onclick="selectEntity('hmi-grafica')">
+              <rect x="602" y="576" width="332" height="84" rx="11" fill="#0f172a" fill-opacity="0.8" stroke="#0284c7" stroke-dasharray="4 3" stroke-width="1.2"/>
+              <text x="620" y="600" fill="#bae6fd" font-size="11.5" font-weight="600" font-family="Inter, sans-serif">Enlace Operativo HMI → PLC</text>
+              <text x="620" y="619" fill="#94a3b8" font-size="10.5" font-family="Inter, sans-serif">• Interfaz directa en L1 (10.10.10.20) evita aislamiento bridge.</text>
+              <text x="620" y="637" fill="#94a3b8" font-size="10.5" font-family="Inter, sans-serif">• Sondeo cada 1000 ms a 10.10.10.10:502 (HR0..4 / CO0..3).</text>
+            </g>
+
+            <!-- ========================================================= -->
+            <!-- BANDA 5: NIVEL 1 CONTROL Y ZONA 0 PROCESO (lab_purdue_l1) -->
+            <!-- ========================================================= -->
+            <g class="svg-node" data-id="net-l1" onclick="selectEntity('net-l1')">
+              <rect class="node-box" x="24" y="718" width="932" height="224" rx="14" fill="#064e3b" fill-opacity="0.35" stroke="#10b981" stroke-width="1.5"/>
+              <text x="42" y="742" fill="#6ee7b7" font-size="12" font-weight="700" font-family="Inter, sans-serif">NIVEL 1 &amp; ZONA 0 · CONTROL BÁSICO (PLC) Y PROCESO FÍSICO DE CAMPO</text>
+              <text x="938" y="742" text-anchor="end" fill="#34d399" font-size="11.5" font-family="JetBrains Mono, monospace">Subred: lab_purdue_l1 · 10.10.10.0/24 · GW Docker: .1 · GW FW: 10.10.10.254</text>
+            </g>
+
+            <!-- Nodo sw-industrial-l1 -->
+            <g class="svg-node" data-id="sw-industrial-l1" onclick="selectEntity('sw-industrial-l1')">
+              <rect class="node-box" x="48" y="762" width="272" height="94" rx="11" fill="#0f172a" stroke="#34d399" stroke-width="1.7"/>
+              <circle cx="70" cy="786" r="6" fill="#34d399"/>
+              <text x="84" y="790" fill="#ffffff" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">sw-industrial-l1</text>
+              <rect x="218" y="774" width="90" height="20" rx="6" fill="#065f46"/>
+              <text x="263" y="788" text-anchor="middle" fill="#d1fae5" font-size="10.5" font-family="JetBrains Mono, monospace">10.10.10.2</text>
+              <text x="64" y="812" fill="#cbd5e1" font-size="11" font-family="Inter, sans-serif">Alpine 3.20 · iproute2 + tcpdump</text>
+              <text x="64" y="831" fill="#94a3b8" font-size="10.5" font-family="Inter, sans-serif">Switch / Sonda de captura pasiva L1</text>
+            </g>
+
+            <!-- Nodo plc-linea1 -->
+            <g class="svg-node" data-id="plc-linea1" onclick="selectEntity('plc-linea1')">
+              <rect class="node-box" x="352" y="762" width="286" height="94" rx="11" fill="#0f172a" stroke="#10b981" stroke-width="2.2"/>
+              <circle cx="374" cy="786" r="6" fill="#10b981"/>
+              <text x="388" y="790" fill="#ffffff" font-size="13.5" font-weight="700" font-family="JetBrains Mono, monospace">plc-linea1</text>
+              <rect x="526" y="774" width="98" height="20" rx="6" fill="#047857"/>
+              <text x="575" y="788" text-anchor="middle" fill="#ecfdf5" font-size="10.5" font-family="JetBrains Mono, monospace">10.10.10.10</text>
+              <text x="368" y="812" fill="#6ee7b7" font-size="11" font-family="JetBrains Mono, monospace">Modbus TCP Server :502 · Unit ID 1</text>
+              <text x="368" y="831" fill="#94a3b8" font-size="10.5" font-family="JetBrains Mono, monospace">HR0..HR4 (Sensores) · CO0..CO3 (Act/Alm)</text>
+            </g>
+
+            <!-- Nodo proceso-zona0 -->
+            <g class="svg-node" data-id="proceso-zona0" onclick="selectEntity('proceso-zona0')">
+              <rect class="node-box" x="668" y="762" width="268" height="94" rx="11" fill="#0f172a" stroke="#2dd4bf" stroke-width="1.8"/>
+              <circle cx="690" cy="786" r="6" fill="#2dd4bf"/>
+              <text x="704" y="790" fill="#ffffff" font-size="13" font-weight="700" font-family="JetBrains Mono, monospace">proceso-zona0</text>
+              <rect x="832" y="774" width="90" height="20" rx="6" fill="#115e59"/>
+              <text x="877" y="788" text-anchor="middle" fill="#ccfbf1" font-size="10.5" font-family="JetBrains Mono, monospace">10.10.10.5</text>
+              <text x="684" y="812" fill="#cbd5e1" font-size="11" font-family="Inter, sans-serif">Simulador Físico Zona 0 (Python 3.12)</text>
+              <text x="684" y="831" fill="#94a3b8" font-size="10.5" font-family="JetBrains Mono, monospace">Cliente Modbus → 10.10.10.10:502</text>
+            </g>
+
+            <!-- Mapa de Registros Modbus en la base de L1 -->
+            <g class="svg-node" data-id="plc-linea1" onclick="selectEntity('plc-linea1')">
+              <rect x="48" y="870" width="888" height="56" rx="10" fill="#09151e" stroke="#065f46" stroke-width="1.2"/>
+              <text x="66" y="892" fill="#34d399" font-size="11" font-weight="700" font-family="JetBrains Mono, monospace">MAPA MODBUS PLC (Unit ID 1):</text>
+              <text x="275" y="892" fill="#cbd5e1" font-size="11" font-family="JetBrains Mono, monospace">HR0: Temp(°C) | HR1: Presión(bar) | HR2: Caudal(L/m) | HR3: RPM | HR4: Piezas</text>
+              <text x="66" y="913" fill="#7dd3fc" font-size="11" font-family="JetBrains Mono, monospace">COILS (0..3):</text>
+              <text x="275" y="913" fill="#cbd5e1" font-size="11" font-family="JetBrains Mono, monospace">CO0: Motor Principal | CO1: Bomba Refrig. | CO2: Sensor Inductivo | CO3: Alarma Temp (&gt;80°C)</text>
+            </g>
+
+            <!-- ========================================================= -->
+            <!-- CONEXIONES Y FLUJOS DE RED ENTRE NIVELES                  -->
+            <!-- ========================================================= -->
+
+            <!-- IT (inventario-ot) -> FW eth1 -->
+            <path d="M 180 136 L 180 392" fill="none" stroke="#818cf8" stroke-width="2" class="flow-line" marker-end="url(#arrow-indigo)" marker-start="url(#arrow-indigo)"/>
+            <rect x="96" y="308" width="168" height="20" rx="5" fill="#0f172a" stroke="#6366f1" stroke-width="1"/>
+            <text x="180" y="322" text-anchor="middle" fill="#c7d2fe" font-size="10" font-family="JetBrains Mono, monospace">ICMP → .10/.20/.30</text>
+
+            <!-- DMZ (suricata-ot) -> FW eth0 -->
+            <path d="M 534 268 L 387 268 L 387 392" fill="none" stroke="#c084fc" stroke-width="2" class="flow-line" marker-end="url(#arrow-purple)"/>
+            <rect x="315" y="308" width="144" height="20" rx="5" fill="#0f172a" stroke="#a855f7" stroke-width="1"/>
+            <text x="387" y="322" text-anchor="middle" fill="#f3e8ff" font-size="10" font-family="JetBrains Mono, monospace">ICMP → 10.10.10/24</text>
+
+            <!-- FW eth3 <-> L2 (hmi-grafica) -->
+            <path d="M 594 446 L 594 510 L 320 510 L 320 576" fill="none" stroke="#38bdf8" stroke-width="2" class="flow-line" marker-end="url(#arrow-sky)" marker-start="url(#arrow-sky)"/>
+            <rect x="372" y="500" width="190" height="20" rx="5" fill="#0f172a" stroke="#0284c7" stroke-width="1"/>
+            <text x="467" y="514" text-anchor="middle" fill="#bae6fd" font-size="10" font-family="JetBrains Mono, monospace">Ruta L2↔L1 · :502/tcp</text>
+
+            <!-- FW eth2 <-> L1 bus -->
+            <path d="M 801 446 L 801 694 L 495 694 L 495 762" fill="none" stroke="#fbbf24" stroke-width="2" class="flow-line" marker-end="url(#arrow-amber)" marker-start="url(#arrow-amber)"/>
+            <rect x="652" y="684" width="192" height="20" rx="5" fill="#0f172a" stroke="#d97706" stroke-width="1"/>
+            <text x="748" y="698" text-anchor="middle" fill="#fde68a" font-size="10" font-family="JetBrains Mono, monospace">GW L1 · SNAT/MASQUERADE</text>
+
+            <!-- Enlace Directo Dual-NIC HMI (10.10.10.20) <-> PLC (10.10.10.10:502) -->
+            <path d="M 240 660 L 240 704 L 455 704 L 455 762" fill="none" stroke="#38bdf8" stroke-width="2.4" marker-end="url(#arrow-sky)" marker-start="url(#arrow-sky)"/>
+            <rect x="148" y="694" width="212" height="20" rx="5" fill="#082f49" stroke="#38bdf8" stroke-width="1.2"/>
+            <text x="254" y="708" text-anchor="middle" fill="#e0f2fe" font-size="10" font-weight="600" font-family="JetBrains Mono, monospace">NIC2 10.10.10.20 ↔ :502/tcp</text>
+
+            <!-- Zona 0 (10.10.10.5) <-> PLC (10.10.10.10:502) -->
+            <path d="M 668 809 L 638 809" fill="none" stroke="#2dd4bf" stroke-width="2.4" marker-end="url(#arrow-emerald)" marker-start="url(#arrow-emerald)"/>
+
+            <!-- Switch L1 (10.10.10.2) <-> PLC (10.10.10.10) -->
+            <path d="M 320 809 L 352 809" fill="none" stroke="#34d399" stroke-width="2" stroke-dasharray="3 3"/>
+          </svg>
+        </div>
+      </div>
+
+      <!-- Panel Lateral Inspector Técnico -->
+      <aside class="xl:col-span-4 bg-noc-panel border border-slate-800 rounded-2xl p-4 sm:p-5 shadow-xl sticky top-20">
+        <div class="flex items-center justify-between pb-3 mb-4 border-b border-slate-800">
+          <div>
+            <span class="text-[11px] font-mono uppercase tracking-wider text-sky-400">Inspector de Elemento</span>
+            <h2 id="insp-title" class="text-base font-bold text-white mt-0.5">fw-industrial (Firewall Central)</h2>
+          </div>
+          <span id="insp-badge" class="px-2.5 py-1 rounded-lg text-xs font-mono font-semibold bg-amber-500/15 text-amber-300 border border-amber-500/30">
+            PERA L3 / GW
+          </span>
+        </div>
+
+        <div id="insp-body" class="space-y-4 text-xs">
+          <!-- Rellenado dinámicamente por JS -->
+        </div>
+
+        <!-- Selector rápido de nodos para móvil/teclado -->
+        <div class="mt-5 pt-4 border-t border-slate-800">
+          <div class="text-[11px] font-mono uppercase text-slate-400 mb-2">Acceso directo a elementos:</div>
+          <div id="quick-pills" class="flex flex-wrap gap-1.5"></div>
+        </div>
+      </aside>
+    </div>
+
+    <!-- VISTA 2: TABLA COMPLETA DE SUBREDES Y ACTIVOS -->
+    <div id="view-assets" class="hidden space-y-5">
+      <!-- Tabla de Subredes -->
+      <div class="bg-noc-panel border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+        <div class="px-5 py-3.5 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-white">Subredes Docker Bridge (Modelo Purdue)</h2>
+            <p class="text-xs text-slate-400">Direccionamiento IPv4, gateways de puente Docker e interfaces del firewall industrial</p>
+          </div>
+          <span class="text-xs font-mono text-sky-400">4 Redes Aisladas /24</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-900/90 text-slate-400 font-mono uppercase text-[11px] border-b border-slate-800">
+                <th class="py-3 px-4">Nivel Purdue</th>
+                <th class="py-3 px-4">Red Docker</th>
+                <th class="py-3 px-4">CIDR</th>
+                <th class="py-3 px-4">GW Docker</th>
+                <th class="py-3 px-4">IP Firewall (NIC)</th>
+                <th class="py-3 px-4">Nodos Conectados</th>
+              </tr>
+            </thead>
+            <tbody id="subnets-table-body" class="divide-y divide-slate-800/80"></tbody>
+          </table>
+        </div>
+      </div>
+
+      <!-- Tabla de Activos / Contenedores -->
+      <div class="bg-noc-panel border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+        <div class="px-5 py-3.5 border-b border-slate-800 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+          <div>
+            <h2 class="text-sm font-bold text-white">Inventario de Contenedores y Servicios OT/IT</h2>
+            <p class="text-xs text-slate-400">Direcciones IP, imágenes base, capacidades de kernel, rutas y función operativa</p>
+          </div>
+          <input id="asset-search" oninput="renderAssetsTable()" type="text" placeholder="Filtrar por IP, nombre, puerto o rol..." class="px-3 py-1.5 rounded-xl bg-slate-900 border border-slate-700 text-xs text-slate-200 placeholder-slate-500 focus:outline-none focus:border-sky-500 w-full sm:w-64" />
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-900/90 text-slate-400 font-mono uppercase text-[11px] border-b border-slate-800">
+                <th class="py-3 px-4">Contenedor</th>
+                <th class="py-3 px-4">Nivel</th>
+                <th class="py-3 px-4">IPs / Interfaces</th>
+                <th class="py-3 px-4">Imagen / Stack</th>
+                <th class="py-3 px-4">Puertos / Protocolo</th>
+                <th class="py-3 px-4">Privilegios / Rutas</th>
+                <th class="py-3 px-4">Rol en Laboratorio</th>
+              </tr>
+            </thead>
+            <tbody id="assets-table-body" class="divide-y divide-slate-800/80"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- VISTA 3: MATRIZ DE REGLAS DEL FIREWALL (IPTABLES) -->
+    <div id="view-fw" class="hidden space-y-5">
+      <div class="grid grid-cols-1 lg:grid-cols-3 gap-4">
+        <div class="bg-noc-panel border border-slate-800 rounded-2xl p-4">
+          <div class="text-xs font-mono text-amber-400 uppercase">Política Base &amp; Kernel</div>
+          <div class="text-base font-bold text-white mt-1">FORWARD: DROP (Lista Blanca)</div>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+            Todo tráfico inter-subred no autorizado explícitamente es registrado con prefijo <code class="text-amber-300 font-mono">"FW_DROP: "</code> y descartado. Reenvío IPv4 activo (<code class="text-sky-300 font-mono">net.ipv4.ip_forward=1</code>) y filtrado de ruta inversa desactivado (<code class="text-sky-300 font-mono">rp_filter=0</code>).
+          </p>
+        </div>
+        <div class="bg-noc-panel border border-slate-800 rounded-2xl p-4">
+          <div class="text-xs font-mono text-sky-400 uppercase">Traducción NAT (POSTROUTING)</div>
+          <div class="text-base font-bold text-white mt-1">MASQUERADE L2 → L1</div>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+            Regla <code class="text-sky-300 font-mono">iptables -t nat -A POSTROUTING -s 10.10.20.0/24 -d 10.10.10.0/24 -j MASQUERADE</code> para evitar enrutamiento asimétrico cuando los dispositivos de Nivel 1 responden a través de su puente por defecto.
+          </p>
+        </div>
+        <div class="bg-noc-panel border border-slate-800 rounded-2xl p-4">
+          <div class="text-xs font-mono text-emerald-400 uppercase">Seguridad Industrial (IEC 62443)</div>
+          <div class="text-base font-bold text-white mt-1">Conductos Controlados</div>
+          <p class="text-xs text-slate-400 mt-1.5 leading-relaxed">
+            Solo <code class="text-emerald-300 font-mono">hmi-grafica</code> tiene permiso explícito Modbus TCP (<code class="text-emerald-300 font-mono">502/tcp</code>) hacia <code class="text-emerald-300 font-mono">plc-linea1</code>. Desde IT (<code class="text-indigo-300 font-mono">10.10.40.10</code>) y DMZ (<code class="text-purple-300 font-mono">10.10.30.50</code>) solo se habilita diagnóstico ICMP.
+          </p>
+        </div>
+      </div>
+
+      <div class="bg-noc-panel border border-slate-800 rounded-2xl overflow-hidden shadow-xl">
+        <div class="px-5 py-3.5 border-b border-slate-800 flex items-center justify-between">
+          <div>
+            <h2 class="text-sm font-bold text-white">Tabla de Reglas Activas en <span class="font-mono text-amber-300">fw-industrial</span></h2>
+            <p class="text-xs text-slate-400">Orden de evaluación en cadenas <span class="font-mono">FORWARD</span> y <span class="font-mono">NAT POSTROUTING</span></p>
+          </div>
+          <span class="px-2.5 py-1 rounded-lg bg-amber-500/15 border border-amber-500/30 text-amber-300 font-mono text-xs">9 Reglas Activas</span>
+        </div>
+        <div class="overflow-x-auto">
+          <table class="w-full text-left border-collapse text-xs">
+            <thead>
+              <tr class="bg-slate-900/90 text-slate-400 font-mono uppercase text-[11px] border-b border-slate-800">
+                <th class="py-3 px-4">#</th>
+                <th class="py-3 px-4">Cadena</th>
+                <th class="py-3 px-4">Acción</th>
+                <th class="py-3 px-4">Protocolo / Puerto</th>
+                <th class="py-3 px-4">Origen</th>
+                <th class="py-3 px-4">Destino</th>
+                <th class="py-3 px-4">Estado / Propósito</th>
+              </tr>
+            </thead>
+            <tbody id="fw-table-body" class="divide-y divide-slate-800/80 font-mono"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <footer class="max-w-[1600px] w-full mx-auto px-4 sm:px-6 py-4 border-t border-slate-800/80 text-xs text-slate-500 flex flex-col sm:flex-row items-center justify-between gap-2">
+    <div>Laboratorio Ciberseguridad OT · Arquitectura Purdue (PERA) · Docker Compose</div>
+    <div class="font-mono text-slate-400">Subredes: 10.10.10.0/24 · 10.10.20.0/24 · 10.10.30.0/24 · 10.10.40.0/24</div>
+  </footer>
+
+  <script>
+    // Base de datos estructurada del inventario completo del laboratorio
+    const INVENTORY = {
+      subnets: [
+        {
+          id: "net-it",
+          level: "Nivel 4 (Enterprise / IT)",
+          badgeColor: "indigo",
+          dockerNet: "lab_purdue_it",
+          cidr: "10.10.40.0/24",
+          dockerGw: "10.10.40.1",
+          fwIp: "10.10.40.254 (eth1)",
+          nodes: ["inventario-ot (10.10.40.10)", "fw-industrial (10.10.40.254)"],
+          description: "Red corporativa IT superior. Alberga herramientas de inventario y auditoría sin acceso directo a protocolos de control industrial."
+        },
+        {
+          id: "net-dmz",
+          level: "Nivel 3.5 (DMZ Industrial)",
+          badgeColor: "purple",
+          dockerNet: "lab_purdue_dmz",
+          cidr: "10.10.30.0/24",
+          dockerGw: "10.10.30.1",
+          fwIp: "10.10.30.254 (eth0)",
+          nodes: ["suricata-ot (10.10.30.50)", "fw-industrial (10.10.30.254)"],
+          description: "Zona desmilitarizada OT para inspección de seguridad, IDS Suricata y almacenamiento de registros de eventos en el host."
+        },
+        {
+          id: "net-l2",
+          level: "Nivel 2 (Supervisión / HMI)",
+          badgeColor: "sky",
+          dockerNet: "lab_purdue_l2",
+          cidr: "10.10.20.0/24",
+          dockerGw: "10.10.20.1",
+          fwIp: "10.10.20.254 (eth3)",
+          nodes: ["hmi-grafica (10.10.20.10)", "fw-industrial (10.10.20.254)"],
+          description: "Red de operación y supervisión SCADA/HMI donde reside la interfaz web del operador."
+        },
+        {
+          id: "net-l1",
+          level: "Nivel 1 & Zona 0 (Control / Campo)",
+          badgeColor: "emerald",
+          dockerNet: "lab_purdue_l1",
+          cidr: "10.10.10.0/24",
+          dockerGw: "10.10.10.1",
+          fwIp: "10.10.10.254 (eth2)",
+          nodes: [
+            "plc-linea1 (10.10.10.10)",
+            "proceso-zona0 (10.10.10.5)",
+            "sw-industrial-l1 (10.10.10.2)",
+            "hmi-grafica NIC2 (10.10.10.20)",
+            "fw-industrial (10.10.10.254)"
+          ],
+          description: "Bus de campo industrial donde opera el PLC Modbus TCP, el simulador físico de Zona 0 y la sonda de captura de paquetes."
+        }
+      ],
+      entities: {
+        "fw-industrial": {
+          title: "fw-industrial (Firewall Central)",
+          badge: "PERA L3 / GW",
+          badgeClass: "bg-amber-500/15 text-amber-300 border-amber-500/30",
+          type: "Router & Firewall Perimetral OT",
+          image: "alpine:3.20 + iptables + iproute2 + tcpdump",
+          ips: [
+            "eth0 (lab_purdue_dmz): 10.10.30.254/24",
+            "eth1 (lab_purdue_it): 10.10.40.254/24",
+            "eth2 (lab_purdue_l1): 10.10.10.254/24",
+            "eth3 (lab_purdue_l2): 10.10.20.254/24"
+          ],
+          ports: "Enrutamiento L3 entre las 4 subredes · Política FORWARD DROP",
+          caps: "NET_ADMIN, privileged: true, ip_forward=1, rp_filter=0",
+          routes: "Conectado directamente a 10.10.10.0/24, 10.10.20.0/24, 10.10.30.0/24 y 10.10.40.0/24",
+          role: "Segmenta todos los niveles del Modelo Purdue aplicando filtrado estricto por IP/puerto, registro de paquetes bloqueados ('FW_DROP: ') y NAT MASQUERADE entre L2 y L1.",
+          script: "/etc/firewall/fw_rules.sh (montado desde ./firewall/fw_rules.sh)"
+        },
+        "fw-eth0": {
+          title: "fw-industrial · Interfaz eth0 (DMZ)",
+          badge: "NIC DMZ",
+          badgeClass: "bg-purple-500/15 text-purple-300 border-purple-500/30",
+          type: "Interfaz de Red del Firewall",
+          image: "Red asociada: lab_purdue_dmz",
+          ips: ["10.10.30.254/24"],
+          ports: "Puerta de enlace para Nivel 3.5 DMZ",
+          caps: "rp_filter=0",
+          routes: "Conecta suricata-ot (10.10.30.50) con el núcleo de enrutamiento",
+          role: "Recibe tráfico de diagnóstico desde suricata-ot hacia Nivel 1 y responde a sondas ICMP provenientes de inventario-ot.",
+          script: "FORWARD ACCEPT ICMP desde 10.10.30.50 hacia 10.10.10.0/24"
+        },
+        "fw-eth1": {
+          title: "fw-industrial · Interfaz eth1 (IT)",
+          badge: "NIC L4 IT",
+          badgeClass: "bg-indigo-500/15 text-indigo-300 border-indigo-500/30",
+          type: "Interfaz de Red del Firewall",
+          image: "Red asociada: lab_purdue_it",
+          ips: ["10.10.40.254/24"],
+          ports: "Puerta de enlace para Nivel 4 Enterprise",
+          caps: "rp_filter=0",
+          routes: "Gateway configurado en inventario-ot para alcanzar .10, .20 y .30",
+          role: "Punto de entrada de la red corporativa IT. Bloquea intentos de acceso Modbus TCP hacia OT y registra los intentos en FW_DROP.",
+          script: "FORWARD ACCEPT ICMP desde 10.10.40.10 hacia 10.10.10/20/30.0/24"
+        },
+        "fw-eth2": {
+          title: "fw-industrial · Interfaz eth2 (Nivel 1)",
+          badge: "NIC L1 OT",
+          badgeClass: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+          type: "Interfaz de Red del Firewall",
+          image: "Red asociada: lab_purdue_l1",
+          ips: ["10.10.10.254/24"],
+          ports: "Puerta de enlace hacia celda de control L1",
+          caps: "MASQUERADE POSTROUTING (10.10.20.0/24 → 10.10.10.0/24)",
+          routes: "Entrega paquetes hacia 10.10.10.10 (PLC), 10.10.10.5 (Zona 0) y 10.10.10.2 (Switch)",
+          role: "Frontera crítica de protección del bus de campo. Solo permite conexiones entrantes autorizadas hacia el PLC.",
+          script: "SNAT aplicado en salida hacia 10.10.10.0/24 para garantizar retorno TCP"
+        },
+        "fw-eth3": {
+          title: "fw-industrial · Interfaz eth3 (Nivel 2)",
+          badge: "NIC L2 HMI",
+          badgeClass: "bg-sky-500/15 text-sky-300 border-sky-500/30",
+          type: "Interfaz de Red del Firewall",
+          image: "Red asociada: lab_purdue_l2",
+          ips: ["10.10.20.254/24"],
+          ports: "Puerta de enlace para supervisión SCADA/HMI",
+          caps: "rp_filter=0",
+          routes: "Recibe tráfico desde hmi-grafica (10.10.20.10)",
+          role: "Permite el paso exclusivo de tráfico TCP/502 desde 10.10.20.10 hacia 10.10.10.10.",
+          script: "FORWARD ACCEPT TCP 10.10.20.10 → 10.10.10.10 dpt:502"
+        },
+        "inventario-ot": {
+          title: "inventario-ot",
+          badge: "NIVEL 4 · IT",
+          badgeClass: "bg-indigo-500/15 text-indigo-300 border-indigo-500/30",
+          type: "Nodo de Auditoría y Descubrimiento IT",
+          image: "python:3.12-slim + pymodbus + iproute2 + iputils-ping",
+          ips: ["lab_purdue_it: 10.10.40.10/24"],
+          ports: "Sin puertos publicados al host",
+          caps: "NET_ADMIN",
+          routes: "10.10.10.0/24, 10.10.20.0/24 y 10.10.30.0/24 vía 10.10.40.254",
+          role: "Simula un equipo de gestión corporativa en Nivel 4. Sirve para validar el aislamiento del firewall frente a escaneos no autorizados hacia L1.",
+          script: "Contenedor persistente para pruebas de conectividad y auditoría OT"
+        },
+        "suricata-ot": {
+          title: "suricata-ot",
+          badge: "NIVEL 3.5 · DMZ",
+          badgeClass: "bg-purple-500/15 text-purple-300 border-purple-500/30",
+          type: "IDS / Monitorización de Seguridad OT",
+          image: "jasonish/suricata:latest",
+          ips: ["lab_purdue_dmz: 10.10.30.50/24"],
+          ports: "Escucha en interfaz eth0 · Logs en /var/log/suricata",
+          caps: "NET_ADMIN, SYS_NICE",
+          routes: "default via 10.10.30.1 (ICMP permitido hacia 10.10.10.0/24)",
+          role: "Motor de detección de intrusiones en DMZ Industrial con persistencia de alertas en ./logs (eve.json y fast.log).",
+          script: "suricata -i eth0 -l /var/log/suricata"
+        },
+        "hmi-grafica": {
+          title: "hmi-grafica",
+          badge: "NIVEL 2 · HMI",
+          badgeClass: "bg-sky-500/15 text-sky-300 border-sky-500/30",
+          type: "Interfaz Hombre-Máquina Web (Dual-Homed)",
+          image: "python:3.12-slim + pymodbus + ThreadingHTTPServer",
+          ips: [
+            "eth0 (lab_purdue_l2): 10.10.20.10/24",
+            "eth1 (lab_purdue_l1): 10.10.10.20/24 (añadida vía docker network connect)"
+          ],
+          ports: "0.0.0.0:8080 -> 8080/tcp (Dashboard Web y API /api/state)",
+          caps: "NET_ADMIN",
+          routes: "Acceso directo a 10.10.10.0/24 mediante segunda interfaz 10.10.10.20",
+          role: "Supervisa en tiempo real los registros HR0..HR4 y bobinas CO0..CO3 del PLC cada segundo, permitiendo conmutar motor/bomba y simular temperatura.",
+          script: "/app/hmi_app.py (copiado desde ./hmi/hmi_app.py)"
+        },
+        "sw-industrial-l1": {
+          title: "sw-industrial-l1",
+          badge: "NIVEL 1 · SWITCH",
+          badgeClass: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+          type: "Conmutador / Sonda de Captura Nivel 1",
+          image: "alpine:3.20 + iproute2 + tcpdump",
+          ips: ["lab_purdue_l1: 10.10.10.2/24"],
+          ports: "Captura de tráfico en bus 10.10.10.0/24",
+          caps: "Estándar",
+          routes: "default via 10.10.10.1",
+          role: "Representa la infraestructura de conmutación industrial de Nivel 1 y permite capturar tramas Modbus TCP con tcpdump.",
+          script: "apk add --no-cache iproute2 tcpdump && tail -f /dev/null"
+        },
+        "plc-linea1": {
+          title: "plc-linea1",
+          badge: "NIVEL 1 · PLC",
+          badgeClass: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+          type: "Controlador Lógico Programable (Modbus TCP Server)",
+          image: "python:3.12-slim + pymodbus (StartAsyncTcpServer)",
+          ips: ["lab_purdue_l1: 10.10.10.10/24"],
+          ports: "502/tcp (Modbus TCP · Unit ID 1)",
+          caps: "Estándar",
+          routes: "default via 10.10.10.1",
+          role: "Almacena el estado de la línea industrial en memoria Modbus: HR0 (Temp °C), HR1 (Presión bar), HR2 (Caudal L/m), HR3 (RPM), HR4 (Piezas) y CO0..CO3.",
+          script: "/app/plc_linea1.py (copiado desde ./plc/plc_linea1.py)"
+        },
+        "proceso-zona0": {
+          title: "proceso-zona0",
+          badge: "ZONA 0 · CAMPO",
+          badgeClass: "bg-teal-500/15 text-teal-300 border-teal-500/30",
+          type: "Simulador de Proceso Físico (Sensores y Actuadores)",
+          image: "python:3.12-slim + pymodbus (ModbusTcpClient)",
+          ips: ["lab_purdue_l1: 10.10.10.5/24"],
+          ports: "Cliente saliente hacia 10.10.10.10:502/tcp",
+          caps: "Estándar",
+          routes: "default via 10.10.10.1",
+          role: "Simula la física del proceso industrial (calentamiento del motor, refrigeración por bomba, conteo de piezas y disparo de alarma CO3 cuando HR0 > 80°C).",
+          script: "/app/zona0_campo.py (copiado desde ./plc/zona0_campo.py)"
+        },
+        "net-it": {
+          title: "Subred lab_purdue_it (Nivel 4)",
+          badge: "SUBRED /24",
+          badgeClass: "bg-indigo-500/15 text-indigo-300 border-indigo-500/30",
+          type: "Red Docker Bridge — Nivel 4 Enterprise",
+          image: "Driver: bridge · IPAM: 10.10.40.0/24",
+          ips: ["Rango: 10.10.40.0/24", "Gateway Bridge: 10.10.40.1", "Interfaz Firewall: 10.10.40.254"],
+          ports: "Aislada de L1, L2 y DMZ salvo tráfico filtrado por fw-industrial",
+          caps: "Segmento IT",
+          routes: "Nodos: inventario-ot (.10) y fw-industrial (.254)",
+          role: "Capa superior del Modelo Purdue destinada a sistemas corporativos y auditoría.",
+          script: "Definida en docker-compose.yml (purdue_it)"
+        },
+        "net-dmz": {
+          title: "Subred lab_purdue_dmz (Nivel 3.5)",
+          badge: "SUBRED /24",
+          badgeClass: "bg-purple-500/15 text-purple-300 border-purple-500/30",
+          type: "Red Docker Bridge — DMZ Industrial",
+          image: "Driver: bridge · IPAM: 10.10.30.0/24",
+          ips: ["Rango: 10.10.30.0/24", "Gateway Bridge: 10.10.30.1", "Interfaz Firewall: 10.10.30.254"],
+          ports: "Zona intermedia de monitorización y seguridad",
+          caps: "Segmento DMZ OT",
+          routes: "Nodos: suricata-ot (.50) y fw-industrial (.254)",
+          role: "Evita conexiones directas entre IT y los dispositivos de campo concentrando la inspección IDS.",
+          script: "Definida en docker-compose.yml (purdue_dmz)"
+        },
+        "net-l2": {
+          title: "Subred lab_purdue_l2 (Nivel 2)",
+          badge: "SUBRED /24",
+          badgeClass: "bg-sky-500/15 text-sky-300 border-sky-500/30",
+          type: "Red Docker Bridge — Supervisión HMI",
+          image: "Driver: bridge · IPAM: 10.10.20.0/24",
+          ips: ["Rango: 10.10.20.0/24", "Gateway Bridge: 10.10.20.1", "Interfaz Firewall: 10.10.20.254"],
+          ports: "Publicación externa 8080/tcp desde hmi-grafica",
+          caps: "Segmento Operación L2",
+          routes: "Nodos: hmi-grafica (.10) y fw-industrial (.254)",
+          role: "Aloja los puestos de operador y visualización SCADA/HMI.",
+          script: "Definida en docker-compose.yml (purdue_l2)"
+        },
+        "net-l1": {
+          title: "Subred lab_purdue_l1 (Nivel 1 & Zona 0)",
+          badge: "SUBRED /24",
+          badgeClass: "bg-emerald-500/15 text-emerald-300 border-emerald-500/30",
+          type: "Red Docker Bridge — Control Industrial",
+          image: "Driver: bridge · IPAM: 10.10.10.0/24",
+          ips: ["Rango: 10.10.10.0/24", "Gateway Bridge: 10.10.10.1", "Interfaz Firewall: 10.10.10.254"],
+          ports: "Tráfico interno Modbus TCP (:502/tcp)",
+          caps: "Segmento Crítico OT",
+          routes: "Nodos: sw-industrial-l1 (.2), proceso-zona0 (.5), plc-linea1 (.10), hmi-grafica NIC2 (.20), fw-industrial (.254)",
+          role: "Red de control determinista donde residen el PLC y la simulación física de planta.",
+          script: "Definida en docker-compose.yml (purdue_l1)"
+        }
+      },
+      fwRules: [
+        { num: 1, chain: "FORWARD", action: "ACCEPT", proto: "ALL", src: "0.0.0.0/0", dst: "0.0.0.0/0", detail: "ctstate RELATED,ESTABLISHED · Retorno de sesiones válidas" },
+        { num: 2, chain: "FORWARD", action: "ACCEPT", proto: "TCP / 502", src: "10.10.20.10", dst: "10.10.10.10", detail: "Permite Modbus TCP desde hmi-grafica hacia plc-linea1" },
+        { num: 3, chain: "FORWARD", action: "ACCEPT", proto: "ICMP", src: "10.10.40.10", dst: "10.10.10.0/24", detail: "Diagnóstico ICMP permitido desde inventario-ot hacia Nivel 1" },
+        { num: 4, chain: "FORWARD", action: "ACCEPT", proto: "ICMP", src: "10.10.40.10", dst: "10.10.20.0/24", detail: "Diagnóstico ICMP permitido desde inventario-ot hacia Nivel 2" },
+        { num: 5, chain: "FORWARD", action: "ACCEPT", proto: "ICMP", src: "10.10.40.10", dst: "10.10.30.0/24", detail: "Diagnóstico ICMP permitido desde inventario-ot hacia DMZ" },
+        { num: 6, chain: "FORWARD", action: "ACCEPT", proto: "ICMP", src: "10.10.30.50", dst: "10.10.10.0/24", detail: "Sondeo ICMP permitido desde suricata-ot hacia Nivel 1" },
+        { num: 7, chain: "FORWARD", action: "LOG", proto: "ALL", src: "0.0.0.0/0", dst: "0.0.0.0/0", detail: "Registra paquetes no autorizados con prefijo 'FW_DROP: '" },
+        { num: 8, chain: "FORWARD", action: "DROP", proto: "ALL", src: "0.0.0.0/0", dst: "0.0.0.0/0", detail: "Política por defecto: bloquea cualquier otro cruce entre subredes" },
+        { num: 9, chain: "NAT POSTROUTING", action: "MASQUERADE", proto: "ALL", src: "10.10.20.0/24", dst: "10.10.10.0/24", detail: "SNAT para evitar enrutamiento asimétrico L2 → L1" }
+      ]
+    };
+
+    const QUICK_NODES = [
+      { id: "fw-industrial", label: "fw-industrial" },
+      { id: "plc-linea1", label: "plc-linea1" },
+      { id: "proceso-zona0", label: "proceso-zona0" },
+      { id: "hmi-grafica", label: "hmi-grafica" },
+      { id: "sw-industrial-l1", label: "sw-industrial-l1" },
+      { id: "suricata-ot", label: "suricata-ot" },
+      { id: "inventario-ot", label: "inventario-ot" }
+    ];
+
+    let currentSelected = "fw-industrial";
+
+    function selectEntity(id) {
+      const item = INVENTORY.entities[id];
+      if (!item) return;
+      currentSelected = id;
+
+      // Resaltado visual en el SVG
+      document.querySelectorAll(".svg-node").forEach(el => {
+        el.classList.toggle("selected", el.getAttribute("data-id") === id);
+      });
+
+      // Actualizar cabecera del inspector
+      document.getElementById("insp-title").textContent = item.title;
+      const badge = document.getElementById("insp-badge");
+      badge.textContent = item.badge;
+      badge.className = `px-2.5 py-1 rounded-lg text-xs font-mono font-semibold border ${item.badgeClass}`;
+
+      // Renderizar cuerpo técnico
+      document.getElementById("insp-body").innerHTML = `
+        <div class="bg-slate-900/90 border border-slate-800 rounded-xl p-3">
+          <div class="text-[11px] font-mono text-slate-400">Tipo / Arquitectura</div>
+          <div class="text-slate-100 font-semibold mt-0.5">${item.type}</div>
+          <div class="text-[11px] font-mono text-sky-300 mt-1">${item.image}</div>
+        </div>
+
+        <div>
+          <div class="text-[11px] font-mono uppercase text-slate-400 mb-1.5">Interfaces y Direccionamiento IP</div>
+          <div class="space-y-1">
+            ${item.ips.map(ip => `
+              <div class="px-2.5 py-1.5 rounded-lg bg-slate-900 border border-slate-800 font-mono text-[11.5px] text-emerald-300">
+                ${ip}
+              </div>
+            `).join("")}
+          </div>
+        </div>
+
+        <div class="grid grid-cols-1 gap-2.5">
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-2.5">
+            <div class="text-[11px] font-mono text-slate-400">Puertos / Protocolos</div>
+            <div class="font-mono text-slate-200 mt-0.5">${item.ports}</div>
+          </div>
+          <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-2.5">
+            <div class="text-[11px] font-mono text-slate-400">Capacidades &amp; Enrutamiento</div>
+            <div class="font-mono text-amber-300 mt-0.5">${item.caps}</div>
+            <div class="text-slate-300 mt-1">${item.routes}</div>
+          </div>
+        </div>
+
+        <div class="bg-slate-900/70 border border-slate-800 rounded-xl p-3">
+          <div class="text-[11px] font-mono text-slate-400">Función Operativa</div>
+          <p class="text-slate-300 mt-1 leading-relaxed">${item.role}</p>
+          <div class="mt-2 pt-2 border-t border-slate-800 font-mono text-[11px] text-slate-400">
+            Ref: <span class="text-sky-300">${item.script}</span>
+          </div>
+        </div>
+      `;
+
+      renderQuickPills();
+    }
+
+    function renderQuickPills() {
+      const container = document.getElementById("quick-pills");
+      container.innerHTML = QUICK_NODES.map(n => {
+        const active = n.id === currentSelected;
+        return `
+          <button onclick="selectEntity('${n.id}')" class="px-2.5 py-1 rounded-lg font-mono text-[11px] border transition ${
+            active
+              ? "bg-sky-500/20 text-sky-300 border-sky-400"
+              : "bg-slate-900 text-slate-400 border-slate-800 hover:text-slate-200 hover:border-slate-700"
+          }">
+            ${n.label}
+          </button>
+        `;
+      }).join("");
+    }
+
+    function renderSubnetsTable() {
+      const tbody = document.getElementById("subnets-table-body");
+      tbody.innerHTML = INVENTORY.subnets.map(s => `
+        <tr class="hover:bg-slate-900/60 transition">
+          <td class="py-3 px-4 font-semibold text-white">${s.level}</td>
+          <td class="py-3 px-4 font-mono text-sky-300">${s.dockerNet}</td>
+          <td class="py-3 px-4 font-mono text-emerald-300">${s.cidr}</td>
+          <td class="py-3 px-4 font-mono text-slate-400">${s.dockerGw}</td>
+          <td class="py-3 px-4 font-mono text-amber-300">${s.fwIp}</td>
+          <td class="py-3 px-4">
+            <div class="flex flex-wrap gap-1">
+              ${s.nodes.map(n => `<span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-800 font-mono text-[11px] text-slate-300">${n}</span>`).join("")}
+            </div>
+          </td>
+        </tr>
+      `).join("");
+    }
+
+    function renderAssetsTable() {
+      const query = (document.getElementById("asset-search")?.value || "").toLowerCase().trim();
+      const assetKeys = ["fw-industrial", "inventario-ot", "suricata-ot", "hmi-grafica", "sw-industrial-l1", "plc-linea1", "proceso-zona0"];
+      const tbody = document.getElementById("assets-table-body");
+
+      const rows = assetKeys
+        .map(k => ({ id: k, ...INVENTORY.entities[k] }))
+        .filter(item => {
+          if (!query) return true;
+          const haystack = [item.title, item.badge, item.image, item.ports, item.caps, item.role, ...item.ips].join(" ").toLowerCase();
+          return haystack.includes(query);
+        });
+
+      tbody.innerHTML = rows.map(item => `
+        <tr onclick="switchTab('topo'); selectEntity('${item.id}')" class="cursor-pointer hover:bg-slate-900/70 transition">
+          <td class="py-3 px-4 font-mono font-bold text-white">${item.title}</td>
+          <td class="py-3 px-4">
+            <span class="px-2 py-0.5 rounded-md font-mono text-[11px] border ${item.badgeClass}">${item.badge}</span>
+          </td>
+          <td class="py-3 px-4 font-mono text-emerald-300 space-y-0.5">
+            ${item.ips.map(ip => `<div>${ip}</div>`).join("")}
+          </td>
+          <td class="py-3 px-4 font-mono text-slate-300">${item.image}</td>
+          <td class="py-3 px-4 font-mono text-sky-300">${item.ports}</td>
+          <td class="py-3 px-4 text-slate-300">
+            <div class="font-mono text-amber-300 text-[11px]">${item.caps}</div>
+            <div class="text-[11px] text-slate-400 mt-0.5">${item.routes}</div>
+          </td>
+          <td class="py-3 px-4 text-slate-300 max-w-xs">${item.role}</td>
+        </tr>
+      `).join("");
+    }
+
+    function renderFwTable() {
+      const tbody = document.getElementById("fw-table-body");
+      tbody.innerHTML = INVENTORY.fwRules.map(r => {
+        const actionClass =
+          r.action === "ACCEPT"
+            ? "bg-emerald-500/15 text-emerald-300 border-emerald-500/30"
+            : r.action === "MASQUERADE"
+            ? "bg-sky-500/15 text-sky-300 border-sky-500/30"
+            : r.action === "LOG"
+            ? "bg-amber-500/15 text-amber-300 border-amber-500/30"
+            : "bg-rose-500/15 text-rose-300 border-rose-500/30";
+        return `
+          <tr class="hover:bg-slate-900/60 transition">
+            <td class="py-3 px-4 text-slate-400">${r.num}</td>
+            <td class="py-3 px-4 text-slate-200">${r.chain}</td>
+            <td class="py-3 px-4">
+              <span class="px-2 py-0.5 rounded border text-[11px] font-semibold ${actionClass}">${r.action}</span>
+            </td>
+            <td class="py-3 px-4 text-sky-300">${r.proto}</td>
+            <td class="py-3 px-4 text-slate-200">${r.src}</td>
+            <td class="py-3 px-4 text-slate-200">${r.dst}</td>
+            <td class="py-3 px-4 font-sans text-slate-300">${r.detail}</td>
+          </tr>
+        `;
+      }).join("");
+    }
+
+    function switchTab(tab) {
+      ["topo", "assets", "fw"].forEach(t => {
+        document.getElementById(`view-${t}`).classList.toggle("hidden", t !== tab);
+        const btn = document.getElementById(`tab-${t}`);
+        if (t === tab) {
+          btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition bg-sky-500 text-slate-950";
+        } else {
+          btn.className = "px-3 py-1.5 rounded-lg text-xs font-semibold transition text-slate-300 hover:text-white";
+        }
+      });
+    }
+
+    function showToast(msg) {
+      const el = document.getElementById("toast");
+      el.textContent = msg;
+      el.classList.remove("hidden");
+      clearTimeout(window._toastTimer);
+      window._toastTimer = setTimeout(() => el.classList.add("hidden"), 3200);
+    }
+
+    function exportInventory(format) {
+      let content = "";
+      let mime = "text/plain;charset=utf-8";
+      let filename = `inventario_red_purdue.${format}`;
+
+      if (format === "json") {
+        content = JSON.stringify(INVENTORY, null, 2);
+        mime = "application/json;charset=utf-8";
+      } else {
+        const assetKeys = ["fw-industrial", "inventario-ot", "suricata-ot", "hmi-grafica", "sw-industrial-l1", "plc-linea1", "proceso-zona0"];
+        const header = ["Nombre", "Nivel", "Tipo", "IPs", "Imagen", "Puertos", "Capacidades", "Funcion"];
+        const lines = [header.join(",")];
+        assetKeys.forEach(k => {
+          const item = INVENTORY.entities[k];
+          const row = [
+            item.title,
+            item.badge,
+            item.type,
+            item.ips.join(" | "),
+            item.image,
+            item.ports,
+            item.caps,
+            item.role
+          ].map(v => `"${String(v).replace(/"/g, '""')}"`);
+          lines.push(row.join(","));
+        });
+        content = lines.join("\n");
+        mime = "text/csv;charset=utf-8";
+      }
+
+      const blob = new Blob([content], { type: mime });
+      const url = URL.createObjectURL(blob);
+      const a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      URL.revokeObjectURL(url);
+      showToast(`Exportado ${filename} correctamente`);
+    }
+
+    // Inicialización al cargar
+    window.addEventListener("DOMContentLoaded", () => {
+      renderSubnetsTable();
+      renderAssetsTable();
+      renderFwTable();
+      selectEntity("fw-industrial");
+    });
+  </script>
+</body>
+</html>

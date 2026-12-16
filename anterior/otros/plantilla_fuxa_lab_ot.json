@@ -1,0 +1,171 @@
+{
+  "version": "1.02",
+  "server": {
+    "id": "0",
+    "name": "FUXA",
+    "type": "FuxaServer",
+    "property": {}
+  },
+  "hmi": {
+    "views": [
+      {
+        "id": "v_panel_ot",
+        "name": "Panel_PLC_Linea1",
+        "profile": {
+          "width": 1024,
+          "height": 640,
+          "bkcolor": "#0b1120",
+          "margin": 10
+        },
+        "items": {
+          "V_hr0": {
+            "id": "V_hr0",
+            "type": "svg-ext-value",
+            "name": "HR0_Temperatura",
+            "property": {
+              "variableId": "t_hr0",
+              "variableSrc": "d_plc_linea1",
+              "ranges": []
+            }
+          },
+          "V_hr1": {
+            "id": "V_hr1",
+            "type": "svg-ext-value",
+            "name": "HR1_Presion",
+            "property": {
+              "variableId": "t_hr1",
+              "variableSrc": "d_plc_linea1",
+              "ranges": []
+            }
+          },
+          "V_hr2": {
+            "id": "V_hr2",
+            "type": "svg-ext-value",
+            "name": "HR2_Caudal",
+            "property": {
+              "variableId": "t_hr2",
+              "variableSrc": "d_plc_linea1",
+              "ranges": []
+            }
+          },
+          "V_hr3": {
+            "id": "V_hr3",
+            "type": "svg-ext-value",
+            "name": "HR3_Velocidad",
+            "property": {
+              "variableId": "t_hr3",
+              "variableSrc": "d_plc_linea1",
+              "ranges": []
+            }
+          },
+          "V_hr4": {
+            "id": "V_hr4",
+            "type": "svg-ext-value",
+            "name": "HR4_Nivel",
+            "property": {
+              "variableId": "t_hr4",
+              "variableSrc": "d_plc_linea1",
+              "ranges": []
+            }
+          }
+        },
+        "svgcontent": "<svg width=\"1024\" height=\"640\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:svg=\"http://www.w3.org/2000/svg\">\n <g>\n  <title>Panel_OT_Lab</title>\n  <rect fill=\"#0f172a\" height=\"72\" id=\"svg_header_bg\" rx=\"8\" stroke=\"#334155\" stroke-width=\"2\" width=\"964\" x=\"30\" y=\"20\"/>\n  <text fill=\"#f8fafc\" font-family=\"Arial, sans-serif\" font-size=\"26\" font-weight=\"bold\" id=\"svg_title\" x=\"55\" y=\"65\">SCADA OT LAB (Nivel 2) - Monitor PLC-LINEA1-L1 (Modbus TCP)</text>\n\n  <!-- Tarjeta HR0 -->\n  <rect fill=\"#1e293b\" height=\"140\" id=\"svg_card_0\" rx=\"10\" stroke=\"#38bdf8\" stroke-width=\"2\" width=\"175\" x=\"30\" y=\"120\"/>\n  <text fill=\"#94a3b8\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"bold\" id=\"svg_lbl_0\" x=\"50\" y=\"152\">HR0 - Temperatura</text>\n  <text fill=\"#38bdf8\" font-family=\"monospace\" font-size=\"42\" font-weight=\"bold\" id=\"V_hr0\" x=\"55\" y=\"215\">0</text>\n  <text fill=\"#64748b\" font-family=\"Arial, sans-serif\" font-size=\"12\" id=\"svg_sub_0\" x=\"50\" y=\"245\">Reg 400001 (addr 0)</text>\n\n  <!-- Tarjeta HR1 -->\n  <rect fill=\"#1e293b\" height=\"140\" id=\"svg_card_1\" rx=\"10\" stroke=\"#34d399\" stroke-width=\"2\" width=\"175\" x=\"227\" y=\"120\"/>\n  <text fill=\"#94a3b8\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"bold\" id=\"svg_lbl_1\" x=\"247\" y=\"152\">HR1 - Presion</text>\n  <text fill=\"#34d399\" font-family=\"monospace\" font-size=\"42\" font-weight=\"bold\" id=\"V_hr1\" x=\"252\" y=\"215\">0</text>\n  <text fill=\"#64748b\" font-family=\"Arial, sans-serif\" font-size=\"12\" id=\"svg_sub_1\" x=\"247\" y=\"245\">Reg 400002 (addr 1)</text>\n\n  <!-- Tarjeta HR2 -->\n  <rect fill=\"#1e293b\" height=\"140\" id=\"svg_card_2\" rx=\"10\" stroke=\"#fbbf24\" stroke-width=\"2\" width=\"175\" x=\"424\" y=\"120\"/>\n  <text fill=\"#94a3b8\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"bold\" id=\"svg_lbl_2\" x=\"444\" y=\"152\">HR2 - Caudal</text>\n  <text fill=\"#fbbf24\" font-family=\"monospace\" font-size=\"42\" font-weight=\"bold\" id=\"V_hr2\" x=\"449\" y=\"215\">0</text>\n  <text fill=\"#64748b\" font-family=\"Arial, sans-serif\" font-size=\"12\" id=\"svg_sub_2\" x=\"444\" y=\"245\">Reg 400003 (addr 2)</text>\n\n  <!-- Tarjeta HR3 -->\n  <rect fill=\"#1e293b\" height=\"140\" id=\"svg_card_3\" rx=\"10\" stroke=\"#a78bfa\" stroke-width=\"2\" width=\"175\" x=\"621\" y=\"120\"/>\n  <text fill=\"#94a3b8\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"bold\" id=\"svg_lbl_3\" x=\"641\" y=\"152\">HR3 - Velocidad</text>\n  <text fill=\"#a78bfa\" font-family=\"monospace\" font-size=\"42\" font-weight=\"bold\" id=\"V_hr3\" x=\"646\" y=\"215\">0</text>\n  <text fill=\"#64748b\" font-family=\"Arial, sans-serif\" font-size=\"12\" id=\"svg_sub_3\" x=\"641\" y=\"245\">Reg 400004 (addr 3)</text>\n\n  <!-- Tarjeta HR4 -->\n  <rect fill=\"#1e293b\" height=\"140\" id=\"svg_card_4\" rx=\"10\" stroke=\"#f472b6\" stroke-width=\"2\" width=\"175\" x=\"818\" y=\"120\"/>\n  <text fill=\"#94a3b8\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"bold\" id=\"svg_lbl_4\" x=\"838\" y=\"152\">HR4 - Nivel</text>\n  <text fill=\"#f472b6\" font-family=\"monospace\" font-size=\"42\" font-weight=\"bold\" id=\"V_hr4\" x=\"843\" y=\"215\">0</text>\n  <text fill=\"#64748b\" font-family=\"Arial, sans-serif\" font-size=\"12\" id=\"svg_sub_4\" x=\"838\" y=\"245\">Reg 400005 (addr 4)</text>\n\n  <!-- Panel informativo de red -->\n  <rect fill=\"#0f172a\" height=\"120\" id=\"svg_info_bg\" rx=\"8\" stroke=\"#334155\" stroke-width=\"1\" width=\"964\" x=\"30\" y=\"295\"/>\n  <text fill=\"#e2e8f0\" font-family=\"Arial, sans-serif\" font-size=\"16\" font-weight=\"bold\" id=\"svg_info_1\" x=\"55\" y=\"330\">Conducto Activo: fuxa-l2 (10.10.20.30) -> ot-firewall (10.10.20.254:502) -> plc-linea1-l1 (10.10.10.10:502)</text>\n  <text fill=\"#94a3b8\" font-family=\"Arial, sans-serif\" font-size=\"14\" id=\"svg_info_2\" x=\"55\" y=\"362\">Valores iniciales esperados en PLC: [10, 20, 30, 40, 50] | Sondeo: 2000 ms (Modbus FC 3)</text>\n  <text fill=\"#94a3b8\" font-family=\"Arial, sans-serif\" font-size=\"14\" id=\"svg_info_3\" x=\"55\" y=\"390\">Prueba IDS: Si escribes en HR0 desde CLI o FUXA, verifica la alerta SID 1000006 en EveBox (http://localhost:5636)</text>\n </g>\n</svg>"
+      }
+    ],
+    "layout": {
+      "start": "v_panel_ot",
+      "navigation": {
+        "mode": "over",
+        "type": "block",
+        "bkcolor": "#0f172a",
+        "fgcolor": "#f8fafc",
+        "items": [
+          {
+            "text": "Panel PLC Linea 1",
+            "link": "v_panel_ot",
+            "icon": "dashboard"
+          }
+        ]
+      },
+      "header": {
+        "title": "SCADA OT Lab - Nivel 2",
+        "bkcolor": "#0f172a",
+        "fgcolor": "#f8fafc"
+      },
+      "showdev": true
+    }
+  },
+  "devices": {
+    "0": {
+      "id": "0",
+      "name": "FUXA",
+      "enabled": true,
+      "type": "FuxaServer",
+      "polling": 1000,
+      "property": {},
+      "tags": {}
+    },
+    "d_plc_linea1": {
+      "id": "d_plc_linea1",
+      "name": "PLC-LINEA1-L1",
+      "enabled": true,
+      "type": "ModbusTCP",
+      "polling": 2000,
+      "property": {
+        "address": "10.10.20.254:502",
+        "slaveid": 1,
+        "socketReuse": "reuse"
+      },
+      "tags": {
+        "t_hr0": {
+          "id": "t_hr0",
+          "name": "HR0_Temperatura",
+          "type": "Int16",
+          "memaddress": "400001",
+          "address": "0",
+          "divisor": 1
+        },
+        "t_hr1": {
+          "id": "t_hr1",
+          "name": "HR1_Presion",
+          "type": "Int16",
+          "memaddress": "400001",
+          "address": "1",
+          "divisor": 1
+        },
+        "t_hr2": {
+          "id": "t_hr2",
+          "name": "HR2_Caudal",
+          "type": "Int16",
+          "memaddress": "400001",
+          "address": "2",
+          "divisor": 1
+        },
+        "t_hr3": {
+          "id": "t_hr3",
+          "name": "HR3_Velocidad",
+          "type": "Int16",
+          "memaddress": "400001",
+          "address": "3",
+          "divisor": 1
+        },
+        "t_hr4": {
+          "id": "t_hr4",
+          "name": "HR4_Nivel",
+          "type": "Int16",
+          "memaddress": "400001",
+          "address": "4",
+          "divisor": 1
+        }
+      }
+    }
+  },
+  "charts": [],
+  "graphs": [],
+  "alarms": [],
+  "notifications": [],
+  "scripts": [],
+  "reports": [],
+  "texts": [],
+  "plugin": []
+}

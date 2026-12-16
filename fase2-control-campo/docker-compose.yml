@@ -1,0 +1,47 @@
+name: ot_gemelo_fase2
+
+networks:
+  purdue_l1:
+    name: purdue_l1
+    external: true
+
+services:
+  n1-plc-sim:
+    build: .
+    image: ot-gemelo-fase2:latest
+    container_name: n1-plc-sim
+    ports:
+      - "502:502"
+    hostname: n1-plc-sim
+    command: ["python3", "-u", "n1_plc_sim.py"]
+    networks:
+      purdue_l1:
+        ipv4_address: 10.10.10.11
+
+  z0-sensores-sim:
+    image: ot-gemelo-fase2:latest
+    container_name: z0-sensores-sim
+    hostname: z0-sensores-sim
+    depends_on:
+      - n1-plc-sim
+    environment:
+      PLC_HOST: "10.10.10.11"
+      PLC_PORT: "502"
+    command: ["python3", "-u", "z0_sensores_sim.py"]
+    networks:
+      purdue_l1:
+        ipv4_address: 10.10.10.15
+
+  z0-actuadores-sim:
+    image: ot-gemelo-fase2:latest
+    container_name: z0-actuadores-sim
+    hostname: z0-actuadores-sim
+    depends_on:
+      - n1-plc-sim
+    environment:
+      PLC_HOST: "10.10.10.11"
+      PLC_PORT: "502"
+    command: ["python3", "-u", "z0_actuadores_sim.py"]
+    networks:
+      purdue_l1:
+        ipv4_address: 10.10.10.16

@@ -1,0 +1,121 @@
+{
+  "status_page": {
+    "slug": "purdue-gemelo",
+    "title": "Gemelo Digital OT - Estado Infraestructura Purdue"
+  },
+  "groups": [
+    {
+      "name": "GW · Enrutamiento y Segmentación",
+      "monitors": [
+        {
+          "name": "[GW] gw-purdue-fw (N3 10.10.30.254)",
+          "type": "ping",
+          "hostname": "10.10.30.254",
+          "interval": 20,
+          "retryInterval": 20,
+          "maxretries": 2
+        },
+        {
+          "name": "[GW] gw-purdue-fw (N1 10.10.10.254)",
+          "type": "ping",
+          "hostname": "10.10.10.254",
+          "interval": 20,
+          "retryInterval": 20,
+          "maxretries": 2
+        }
+      ]
+    },
+    {
+      "name": "N4 · Red IT Corporativa (10.10.40.0/24)",
+      "monitors": [
+        {
+          "name": "[N4] n4-erp-mes (10.10.40.10)",
+          "type": "ping",
+          "hostname": "10.10.40.10",
+          "interval": 20,
+          "retryInterval": 20,
+          "maxretries": 2
+        },
+        {
+          "name": "[N4] n4-admin-it (10.10.40.20)",
+          "type": "ping",
+          "hostname": "10.10.40.20",
+          "interval": 20,
+          "retryInterval": 20,
+          "maxretries": 2
+        }
+      ]
+    },
+    {
+      "name": "N3 · DMZ Industrial (10.10.30.0/24)",
+      "monitors": [
+        {
+          "name": "[N3] n3-historian (10.10.30.10)",
+          "type": "ping",
+          "hostname": "10.10.30.10",
+          "interval": 20,
+          "retryInterval": 20,
+          "maxretries": 2
+        },
+        {
+          "name": "[N3] n3-jump-host (10.10.30.20)",
+          "type": "ping",
+          "hostname": "10.10.30.20",
+          "interval": 20,
+          "retryInterval": 20,
+          "maxretries": 2
+        }
+      ]
+    },
+    {
+      "name": "N2 · Supervisión Local (10.10.20.0/24)",
+      "monitors": [
+        {
+          "name": "[N2] n2-hmi-estacion1 (10.10.20.10)",
+          "type": "ping",
+          "hostname": "10.10.20.10",
+          "interval": 20,
+          "retryInterval": 20,
+          "maxretries": 2
+        },
+        {
+          "name": "[N2] n2-eng-workstation (10.10.20.20)",
+          "type": "ping",
+          "hostname": "10.10.20.20",
+          "interval": 20,
+          "retryInterval": 20,
+          "maxretries": 2
+        }
+      ]
+    },
+    {
+      "name": "N1 & Z0 · Control y Proceso (10.10.10.0/24)",
+      "monitors": [
+        {
+          "name": "[N1] n1-sw-industrial (10.10.10.2)",
+          "type": "ping",
+          "hostname": "10.10.10.2",
+          "interval": 20,
+          "retryInterval": 20,
+          "maxretries": 2
+        },
+        {
+          "name": "[Z0] z0-celda-proceso (10.10.10.5)",
+          "type": "ping",
+          "hostname": "10.10.10.5",
+          "interval": 20,
+          "retryInterval": 20,
+          "maxretries": 2
+        },
+        {
+          "name": "[N1] n1-plc-linea1 (10.10.10.10)",
+          "type": "ping",
+          "hostname": "10.10.10.10",
+          "interval": 20,
+          "retryInterval": 20,
+          "maxretries": 2
+        }
+      ]
+    }
+  ]
+}

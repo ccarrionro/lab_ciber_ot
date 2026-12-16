@@ -1,0 +1,454 @@
+{
+  "devices": {
+    "0": {
+      "id": "0",
+      "name": "FUXA",
+      "type": "FuxaServer",
+      "enabled": true,
+      "property": {},
+      "tags": {
+        "t_2d283a1e-795b4c83": {
+          "id": "t_2d283a1e-795b4c83",
+          "name": "N1 PLC Sim (Purdue L1) Connection Status",
+          "label": "N1 PLC Sim (Purdue L1) Connection Status",
+          "value": "",
+          "type": "number",
+          "memaddress": "d_n1_plc_sim",
+          "daq": {
+            "enabled": false,
+            "interval": 60,
+            "changed": false,
+            "restored": false
+          },
+          "init": "",
+          "sysType": 1
+        }
+      },
+      "polling": 1000
+    },
+    "d_n1_plc_sim": {
+      "id": "d_n1_plc_sim",
+      "name": "N1 PLC Sim (Purdue L1)",
+      "enabled": true,
+      "type": "ModbusTCP",
+      "polling": 2000,
+      "property": {
+        "address": "172.17.0.1:502",
+        "slaveid": 1,
+        "delay": 100,
+        "socketReuse": ""
+      },
+      "tags": {
+        "t_hr0_ft101": {
+          "id": "t_hr0_ft101",
+          "name": "HR0_FT101_Caudal",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "1",
+          "divisor": 1,
+          "daq": {
+            "enabled": false,
+            "changed": false,
+            "interval": 60
+          }
+        },
+        "t_hr1_pt102": {
+          "id": "t_hr1_pt102",
+          "name": "HR1_PT102_Presion_bar",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "2",
+          "divisor": 10,
+          "daq": {
+            "enabled": false,
+            "changed": false,
+            "interval": 60
+          }
+        },
+        "t_hr2_lt103": {
+          "id": "t_hr2_lt103",
+          "name": "HR2_LT103_Nivel_pct",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "3",
+          "divisor": 1,
+          "daq": {
+            "enabled": false,
+            "changed": false,
+            "interval": 60
+          }
+        },
+        "t_hr3_m101_vel": {
+          "id": "t_hr3_m101_vel",
+          "name": "HR3_M101_Vel_pct",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "4",
+          "divisor": 1,
+          "daq": {
+            "enabled": false,
+            "changed": false,
+            "interval": 60
+          }
+        },
+        "t_hr4_sp_lt103": {
+          "id": "t_hr4_sp_lt103",
+          "name": "HR4_SP_LT103_Consigna_pct",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "5",
+          "divisor": 1,
+          "daq": {
+            "enabled": false,
+            "changed": false,
+            "interval": 60
+          }
+        },
+        "t_hr5_rsv": {
+          "id": "t_hr5_rsv",
+          "name": "HR5_Reservado",
+          "type": "UInt16",
+          "memaddress": "400000",
+          "address": "6",
+          "divisor": 1,
+          "daq": {
+            "enabled": false,
+            "changed": false,
+            "interval": 60
+          }
+        },
+        "t_co0_m101_run": {
+          "id": "t_co0_m101_run",
+          "name": "CO0_M101_Marcha",
+          "type": "Bool",
+          "memaddress": "000000",
+          "address": "1",
+          "divisor": 1,
+          "daq": {
+            "enabled": false,
+            "changed": false,
+            "interval": 60
+          }
+        },
+        "t_co1_xv104_open": {
+          "id": "t_co1_xv104_open",
+          "name": "CO1_XV104_Valvula_Abierta",
+          "type": "Bool",
+          "memaddress": "000000",
+          "address": "2",
+          "divisor": 1,
+          "daq": {
+            "enabled": false,
+            "changed": false,
+            "interval": 60
+          }
+        },
+        "t_co2_al105_hi": {
+          "id": "t_co2_al105_hi",
+          "name": "CO2_AL105_Alarma_Nivel",
+          "type": "Bool",
+          "memaddress": "000000",
+          "address": "3",
+          "divisor": 1,
+          "daq": {
+            "enabled": false,
+            "changed": false,
+            "interval": 60
+          }
+        },
+        "t_co3_estop": {
+          "id": "t_co3_estop",
+          "name": "CO3_ESTOP_Parada_Segura",
+          "type": "Bool",
+          "memaddress": "000000",
+          "address": "4",
+          "divisor": 1,
+          "daq": {
+            "enabled": false,
+            "changed": false,
+            "interval": 60
+          }
+        }
+      }
+    }
+  },
+  "hmi": {
+    "views": [
+      {
+        "id": "v_gemelo_main",
+        "name": "MainView",
+        "profile": {
+          "width": 1024,
+          "height": 620,
+          "bkcolor": "#0f172a"
+        },
+        "items": {
+          "V_HR0": {
+            "id": "V_HR0",
+            "type": "svg-ext-value",
+            "name": "Caudal",
+            "property": {
+              "variableId": "t_hr0_ft101",
+              "format": "%.0f"
+            }
+          },
+          "V_HR1": {
+            "id": "V_HR1",
+            "type": "svg-ext-value",
+            "name": "Presion",
+            "property": {
+              "variableId": "t_hr1_pt102",
+              "format": "%.1f"
+            }
+          },
+          "V_HR2": {
+            "id": "V_HR2",
+            "type": "svg-ext-value",
+            "name": "Nivel",
+            "property": {
+              "variableId": "t_hr2_lt103",
+              "format": "%.0f"
+            }
+          },
+          "V_HR3": {
+            "id": "V_HR3",
+            "type": "svg-ext-value",
+            "name": "Velocidad",
+            "property": {
+              "variableId": "t_hr3_m101_vel",
+              "format": "%.0f"
+            }
+          },
+          "V_HR4": {
+            "id": "V_HR4",
+            "type": "svg-ext-value",
+            "name": "Consigna",
+            "property": {
+              "variableId": "t_hr4_sp_lt103",
+              "format": "%.0f"
+            }
+          },
+          "B_CO0": {
+            "id": "B_CO0",
+            "type": "svg-ext-shapes",
+            "name": "Bomba M101",
+            "property": {
+              "variableId": "t_co0_m101_run",
+              "ranges": [
+                {
+                  "min": 0,
+                  "max": 0,
+                  "color": "#475569",
+                  "stroke": "#94a3b8"
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "color": "#16a34a",
+                  "stroke": "#4ade80"
+                }
+              ],
+              "events": [
+                {
+                  "type": "click",
+                  "action": "onToggleValue",
+                  "actparam": "t_co0_m101_run"
+                }
+              ]
+            }
+          },
+          "L_CO1": {
+            "id": "L_CO1",
+            "type": "svg-ext-shapes",
+            "name": "Valvula XV104",
+            "property": {
+              "variableId": "t_co1_xv104_open",
+              "ranges": [
+                {
+                  "min": 0,
+                  "max": 0,
+                  "color": "#475569",
+                  "stroke": "#94a3b8"
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "color": "#0284c7",
+                  "stroke": "#38bdf8"
+                }
+              ]
+            }
+          },
+          "L_CO2": {
+            "id": "L_CO2",
+            "type": "svg-ext-shapes",
+            "name": "Alarma AL105",
+            "property": {
+              "variableId": "t_co2_al105_hi",
+              "ranges": [
+                {
+                  "min": 0,
+                  "max": 0,
+                  "color": "#1e293b",
+                  "stroke": "#475569"
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "color": "#ea580c",
+                  "stroke": "#fdba74"
+                }
+              ]
+            }
+          },
+          "B_CO3": {
+            "id": "B_CO3",
+            "type": "svg-ext-shapes",
+            "name": "ESTOP",
+            "property": {
+              "variableId": "t_co3_estop",
+              "ranges": [
+                {
+                  "min": 0,
+                  "max": 0,
+                  "color": "#16a34a",
+                  "stroke": "#4ade80"
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "color": "#dc2626",
+                  "stroke": "#fca5a5"
+                }
+              ],
+              "events": [
+                {
+                  "type": "click",
+                  "action": "onToggleValue",
+                  "actparam": "t_co3_estop"
+                }
+              ]
+            }
+          }
+        },
+        "svgcontent": "<svg width=\"1024\" height=\"620\" xmlns=\"http://www.w3.org/2000/svg\">\n  <rect x=\"0\" y=\"0\" width=\"1024\" height=\"620\" fill=\"#0f172a\"/>\n  <text x=\"40\" y=\"55\" fill=\"#f8fafc\" font-size=\"26\" font-family=\"sans-serif\" font-weight=\"bold\">HMI Gemelo Digital Purdue - N1 PLC Sim</text>\n\n  <rect x=\"40\" y=\"90\" width=\"180\" height=\"100\" rx=\"8\" fill=\"#1e293b\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <text x=\"55\" y=\"120\" fill=\"#94a3b8\" font-size=\"14\" font-family=\"sans-serif\">Caudal FT101 (m3/h)</text>\n  <g id=\"V_HR0\" type=\"svg-ext-value\"><text x=\"55\" y=\"168\" fill=\"#38bdf8\" font-size=\"32\" font-family=\"sans-serif\" font-weight=\"bold\">0</text></g>\n\n  <rect x=\"240\" y=\"90\" width=\"180\" height=\"100\" rx=\"8\" fill=\"#1e293b\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <text x=\"255\" y=\"120\" fill=\"#94a3b8\" font-size=\"14\" font-family=\"sans-serif\">Presion PT102 (bar)</text>\n  <g id=\"V_HR1\" type=\"svg-ext-value\"><text x=\"255\" y=\"168\" fill=\"#38bdf8\" font-size=\"32\" font-family=\"sans-serif\" font-weight=\"bold\">0.0</text></g>\n\n  <rect x=\"440\" y=\"90\" width=\"180\" height=\"100\" rx=\"8\" fill=\"#1e293b\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <text x=\"455\" y=\"120\" fill=\"#94a3b8\" font-size=\"14\" font-family=\"sans-serif\">Nivel LT103 (%)</text>\n  <g id=\"V_HR2\" type=\"svg-ext-value\"><text x=\"455\" y=\"168\" fill=\"#22c55e\" font-size=\"32\" font-family=\"sans-serif\" font-weight=\"bold\">0</text></g>\n\n  <rect x=\"640\" y=\"90\" width=\"180\" height=\"100\" rx=\"8\" fill=\"#1e293b\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <text x=\"655\" y=\"120\" fill=\"#94a3b8\" font-size=\"14\" font-family=\"sans-serif\">Velocidad M101 (%)</text>\n  <g id=\"V_HR3\" type=\"svg-ext-value\"><text x=\"655\" y=\"168\" fill=\"#facc15\" font-size=\"32\" font-family=\"sans-serif\" font-weight=\"bold\">0</text></g>\n\n  <rect x=\"840\" y=\"90\" width=\"150\" height=\"100\" rx=\"8\" fill=\"#1e293b\" stroke=\"#334155\" stroke-width=\"2\"/>\n  <text x=\"855\" y=\"120\" fill=\"#94a3b8\" font-size=\"14\" font-family=\"sans-serif\">Consigna (%)</text>\n  <g id=\"V_HR4\" type=\"svg-ext-value\"><text x=\"855\" y=\"168\" fill=\"#c084fc\" font-size=\"32\" font-family=\"sans-serif\" font-weight=\"bold\">0</text></g>\n\n  <text x=\"40\" y=\"255\" fill=\"#e2e8f0\" font-size=\"18\" font-family=\"sans-serif\" font-weight=\"bold\">Estado de Actuadores y Alarmas (Click en M101 o ESTOP para conmutar)</text>\n\n  <g id=\"B_CO0\" type=\"svg-ext-shapes\">\n    <rect x=\"40\" y=\"280\" width=\"210\" height=\"90\" rx=\"10\" fill=\"#334155\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n    <text x=\"65\" y=\"332\" fill=\"#ffffff\" font-size=\"18\" font-family=\"sans-serif\" font-weight=\"bold\">Bomba M101 (CO0)</text>\n  </g>\n\n  <g id=\"L_CO1\" type=\"svg-ext-shapes\">\n    <rect x=\"280\" y=\"280\" width=\"210\" height=\"90\" rx=\"10\" fill=\"#334155\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n    <text x=\"305\" y=\"332\" fill=\"#ffffff\" font-size=\"18\" font-family=\"sans-serif\" font-weight=\"bold\">Valvula XV104 (CO1)</text>\n  </g>\n\n  <g id=\"L_CO2\" type=\"svg-ext-shapes\">\n    <rect x=\"520\" y=\"280\" width=\"210\" height=\"90\" rx=\"10\" fill=\"#334155\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n    <text x=\"545\" y=\"332\" fill=\"#ffffff\" font-size=\"18\" font-family=\"sans-serif\" font-weight=\"bold\">Alarma AL105 (CO2)</text>\n  </g>\n\n  <g id=\"B_CO3\" type=\"svg-ext-shapes\">\n    <rect x=\"760\" y=\"280\" width=\"230\" height=\"90\" rx=\"10\" fill=\"#334155\" stroke=\"#94a3b8\" stroke-width=\"2\"/>\n    <text x=\"795\" y=\"332\" fill=\"#ffffff\" font-size=\"18\" font-family=\"sans-serif\" font-weight=\"bold\">ESTOP Parada (CO3)</text>\n  </g>\n</svg>"
+      }
+    ],
+    "layout": {
+      "start": "v_gemelo_main",
+      "navigation": {
+        "mode": "over",
+        "bkcolor": "#0f172a",
+        "fgcolor": "#f8fafc",
+        "items": []
+      },
+      "header": {
+        "bkcolor": "#0f172a",
+        "fgcolor": "#f8fafc"
+      }
+    }
+  },
+  "recipes": [],
+  "ar": {
+    "enabled": false,
+    "markers": []
+  },
+  "version": "1.01",
+  "charts": [],
+  "graphs": [],
+  "server": {
+    "id": "0",
+    "name": "FUXA",
+    "type": "FuxaServer",
+    "property": {}
+  },
+  "alarms": [
+    {
+      "name": "ALM_ESTOP",
+      "property": {
+        "variableId": "t_co3_estop",
+        "variableSrc": "d_n1_plc_sim"
+      },
+      "highhigh": {
+        "min": 1,
+        "max": 1,
+        "enabled": true,
+        "text": "PARADA DE EMERGENCIA (ESTOP) ACTIVADA",
+        "group": "Seguridad",
+        "ackmode": "ackactive",
+        "bkcolor": "#dc2626",
+        "color": "#ffffff",
+        "delay": 1,
+        "checkdelay": 1
+      },
+      "high": {
+        "enabled": false
+      },
+      "low": {
+        "enabled": false
+      },
+      "info": {
+        "enabled": false
+      },
+      "actions": []
+    },
+    {
+      "name": "ALM_AL105",
+      "property": {
+        "variableId": "t_co2_al105_hi",
+        "variableSrc": "d_n1_plc_sim"
+      },
+      "highhigh": {
+        "enabled": false
+      },
+      "high": {
+        "min": 1,
+        "max": 1,
+        "enabled": true,
+        "text": "ALARMA NIVEL ALTO (AL105)",
+        "group": "Proceso",
+        "ackmode": "ackactive",
+        "bkcolor": "#ea580c",
+        "color": "#ffffff",
+        "delay": 1,
+        "checkdelay": 1
+      },
+      "low": {
+        "enabled": false
+      },
+      "info": {
+        "enabled": false
+      },
+      "actions": []
+    },
+    {
+      "name": "ALM_LT103_PRE",
+      "property": {
+        "variableId": "t_hr2_lt103",
+        "variableSrc": "d_n1_plc_sim"
+      },
+      "highhigh": {
+        "enabled": false
+      },
+      "high": {
+        "min": 80,
+        "max": 100,
+        "enabled": true,
+        "text": "PRE-ALARMA NIVEL TANQUE >= 80%",
+        "group": "Proceso",
+        "ackmode": "float",
+        "bkcolor": "#eab308",
+        "color": "#0f172a",
+        "delay": 1,
+        "checkdelay": 1
+      },
+      "low": {
+        "enabled": false
+      },
+      "info": {
+        "enabled": false
+      },
+      "actions": []
+    }
+  ]
+}

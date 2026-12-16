@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<!DOCTYPE nmaprun>
+<?xml-stylesheet href="file:///usr/bin/../share/nmap/nmap.xsl" type="text/xsl"?>
+<!-- Nmap 7.95 scan initiated Wed Dec 16 08:08:54 2026 as: nmap -sT -Pn -T2 -&#45;max-rate 20 -p 22,80,102,443,502,1880,1881,3001,4840,8081,8082 -&#45;open -oN /out/nmap_desde_n3_dmz.txt -oX /out/nmap_desde_n3_dmz.xml 10.10.10.0/24 10.10.20.0/24 10.10.30.0/24 10.10.40.0/24 -->
+<nmaprun scanner="nmap" args="nmap -sT -Pn -T2 -&#45;max-rate 20 -p 22,80,102,443,502,1880,1881,3001,4840,8081,8082 -&#45;open -oN /out/nmap_desde_n3_dmz.txt -oX /out/nmap_desde_n3_dmz.xml 10.10.10.0/24 10.10.20.0/24 10.10.30.0/24 10.10.40.0/24" start="1797408534" startstr="Wed Dec 16 08:08:54 2026" version="7.95" xmloutputversion="1.05">
+<scaninfo type="connect" protocol="tcp" numservices="11" services="22,80,102,443,502,1880-1881,3001,4840,8081-8082"/>

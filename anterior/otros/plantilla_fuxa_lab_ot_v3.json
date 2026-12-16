@@ -1,0 +1,376 @@
+{
+  "version": "1.02",
+  "server": {
+    "id": "0",
+    "name": "FUXA",
+    "type": "FuxaServer",
+    "property": {}
+  },
+  "hmi": {
+    "views": [
+      {
+        "id": "v_panel_ot_l0",
+        "name": "Panel_PLC_Linea1_L0",
+        "profile": {
+          "width": 1024,
+          "height": 680,
+          "bkcolor": "#0b1120",
+          "margin": 10
+        },
+        "items": {
+          "V_hr0": {
+            "id": "V_hr0",
+            "type": "svg-ext-value",
+            "name": "HR0_Temperatura",
+            "property": {
+              "variableId": "t_hr0",
+              "variableSrc": "d_plc_linea1",
+              "ranges": []
+            }
+          },
+          "V_hr1": {
+            "id": "V_hr1",
+            "type": "svg-ext-value",
+            "name": "HR1_Presion",
+            "property": {
+              "variableId": "t_hr1",
+              "variableSrc": "d_plc_linea1",
+              "ranges": []
+            }
+          },
+          "V_hr2": {
+            "id": "V_hr2",
+            "type": "svg-ext-value",
+            "name": "HR2_Caudal",
+            "property": {
+              "variableId": "t_hr2",
+              "variableSrc": "d_plc_linea1",
+              "ranges": []
+            }
+          },
+          "V_hr3": {
+            "id": "V_hr3",
+            "type": "svg-ext-value",
+            "name": "HR3_Velocidad_RPM",
+            "property": {
+              "variableId": "t_hr3",
+              "variableSrc": "d_plc_linea1",
+              "ranges": []
+            }
+          },
+          "V_hr4": {
+            "id": "V_hr4",
+            "type": "svg-ext-value",
+            "name": "HR4_Contador_Piezas",
+            "property": {
+              "variableId": "t_hr4",
+              "variableSrc": "d_plc_linea1",
+              "ranges": []
+            }
+          },
+          "V_co0": {
+            "id": "V_co0",
+            "type": "svg-ext-value",
+            "name": "Valor_CO0_Motor",
+            "property": {
+              "variableId": "t_co0",
+              "variableSrc": "d_plc_linea1",
+              "ranges": []
+            }
+          },
+          "V_co1": {
+            "id": "V_co1",
+            "type": "svg-ext-value",
+            "name": "Valor_CO1_Bomba",
+            "property": {
+              "variableId": "t_co1",
+              "variableSrc": "d_plc_linea1",
+              "ranges": []
+            }
+          },
+          "V_co2": {
+            "id": "V_co2",
+            "type": "svg-ext-value",
+            "name": "Valor_CO2_Inductivo",
+            "property": {
+              "variableId": "t_co2",
+              "variableSrc": "d_plc_linea1",
+              "ranges": []
+            }
+          },
+          "V_co3": {
+            "id": "V_co3",
+            "type": "svg-ext-value",
+            "name": "Valor_CO3_Alarma",
+            "property": {
+              "variableId": "t_co3",
+              "variableSrc": "d_plc_linea1",
+              "ranges": []
+            }
+          },
+          "PILOT_motor": {
+            "id": "PILOT_motor",
+            "type": "svg-ext-shapes",
+            "name": "Piloto_Motor",
+            "property": {
+              "variableId": "t_co0",
+              "variableSrc": "d_plc_linea1",
+              "ranges": [
+                {
+                  "min": 0,
+                  "max": 0,
+                  "color": "#475569",
+                  "stroke": "#94a3b8"
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "color": "#22c55e",
+                  "stroke": "#86efac"
+                }
+              ]
+            }
+          },
+          "BTN_motor_on": {
+            "id": "BTN_motor_on",
+            "type": "svg-ext-shapes",
+            "name": "Boton_Marcha_Motor",
+            "property": {
+              "events": [
+                {
+                  "type": "click",
+                  "action": "onSetValue",
+                  "actparam": "1",
+                  "actoptions": {
+                    "variable": {
+                      "variableId": "t_co0",
+                      "variableSrc": "d_plc_linea1"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "BTN_motor_off": {
+            "id": "BTN_motor_off",
+            "type": "svg-ext-shapes",
+            "name": "Boton_Paro_Motor",
+            "property": {
+              "events": [
+                {
+                  "type": "click",
+                  "action": "onSetValue",
+                  "actparam": "0",
+                  "actoptions": {
+                    "variable": {
+                      "variableId": "t_co0",
+                      "variableSrc": "d_plc_linea1"
+                    }
+                  }
+                }
+              ]
+            }
+          },
+          "PILOT_bomba": {
+            "id": "PILOT_bomba",
+            "type": "svg-ext-shapes",
+            "name": "Piloto_Bomba_Refrig",
+            "property": {
+              "variableId": "t_co1",
+              "variableSrc": "d_plc_linea1",
+              "ranges": [
+                {
+                  "min": 0,
+                  "max": 0,
+                  "color": "#475569",
+                  "stroke": "#94a3b8"
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "color": "#38bdf8",
+                  "stroke": "#bae6fd"
+                }
+              ]
+            }
+          },
+          "PILOT_inductivo": {
+            "id": "PILOT_inductivo",
+            "type": "svg-ext-shapes",
+            "name": "Piloto_Sensor_Inductivo",
+            "property": {
+              "variableId": "t_co2",
+              "variableSrc": "d_plc_linea1",
+              "ranges": [
+                {
+                  "min": 0,
+                  "max": 0,
+                  "color": "#475569",
+                  "stroke": "#94a3b8"
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "color": "#fbbf24",
+                  "stroke": "#fde68a"
+                }
+              ]
+            }
+          },
+          "PILOT_alarma": {
+            "id": "PILOT_alarma",
+            "type": "svg-ext-shapes",
+            "name": "Piloto_Alarma_Temp",
+            "property": {
+              "variableId": "t_co3",
+              "variableSrc": "d_plc_linea1",
+              "ranges": [
+                {
+                  "min": 0,
+                  "max": 0,
+                  "color": "#334155",
+                  "stroke": "#64748b"
+                },
+                {
+                  "min": 1,
+                  "max": 1,
+                  "color": "#ef4444",
+                  "stroke": "#fca5a5"
+                }
+              ]
+            }
+          }
+        },
+        "svgcontent": "<svg width=\"1024\" height=\"680\" xmlns=\"http://www.w3.org/2000/svg\" xmlns:svg=\"http://www.w3.org/2000/svg\">\n <g>\n  <title>Panel_OT_Lab_L0</title>\n  <!-- Cabecera -->\n  <rect fill=\"#0f172a\" height=\"72\" id=\"svg_header_bg\" rx=\"8\" stroke=\"#334155\" stroke-width=\"2\" width=\"964\" x=\"30\" y=\"20\"/>\n  <text fill=\"#f8fafc\" font-family=\"Arial, sans-serif\" font-size=\"24\" font-weight=\"bold\" id=\"svg_title\" x=\"55\" y=\"64\">SCADA OT LAB (Nivel 2) - Control y Sensores PLC-LINEA1-L1</text>\n\n  <!-- ================= FILA 1: 5 SENSORES (HOLDING REGISTERS) ================= -->\n  <!-- HR0 Temperatura -->\n  <rect fill=\"#1e293b\" height=\"135\" id=\"svg_card_0\" rx=\"10\" stroke=\"#38bdf8\" stroke-width=\"2\" width=\"175\" x=\"30\" y=\"112\"/>\n  <text fill=\"#94a3b8\" font-family=\"Arial, sans-serif\" font-size=\"14\" font-weight=\"bold\" id=\"svg_lbl_0\" x=\"48\" y=\"142\">HR0 - Temp (PT100)</text>\n  <text fill=\"#38bdf8\" font-family=\"monospace\" font-size=\"40\" font-weight=\"bold\" id=\"V_hr0\" x=\"52\" y=\"202\">0</text>\n  <text fill=\"#64748b\" font-family=\"Arial, sans-serif\" font-size=\"12\" id=\"svg_sub_0\" x=\"48\" y=\"232\">°C | HR 400000 (addr 0)</text>\n\n  <!-- HR1 Presion -->\n  <rect fill=\"#1e293b\" height=\"135\" id=\"svg_card_1\" rx=\"10\" stroke=\"#34d399\" stroke-width=\"2\" width=\"175\" x=\"227\" y=\"112\"/>\n  <text fill=\"#94a3b8\" font-family=\"Arial, sans-serif\" font-size=\"14\" font-weight=\"bold\" id=\"svg_lbl_1\" x=\"245\" y=\"142\">HR1 - Presion</text>\n  <text fill=\"#34d399\" font-family=\"monospace\" font-size=\"40\" font-weight=\"bold\" id=\"V_hr1\" x=\"249\" y=\"202\">0</text>\n  <text fill=\"#64748b\" font-family=\"Arial, sans-serif\" font-size=\"12\" id=\"svg_sub_1\" x=\"245\" y=\"232\">bar x10 | HR (addr 1)</text>\n\n  <!-- HR2 Caudal -->\n  <rect fill=\"#1e293b\" height=\"135\" id=\"svg_card_2\" rx=\"10\" stroke=\"#fbbf24\" stroke-width=\"2\" width=\"175\" x=\"424\" y=\"112\"/>\n  <text fill=\"#94a3b8\" font-family=\"Arial, sans-serif\" font-size=\"14\" font-weight=\"bold\" id=\"svg_lbl_2\" x=\"442\" y=\"142\">HR2 - Caudal</text>\n  <text fill=\"#fbbf24\" font-family=\"monospace\" font-size=\"40\" font-weight=\"bold\" id=\"V_hr2\" x=\"446\" y=\"202\">0</text>\n  <text fill=\"#64748b\" font-family=\"Arial, sans-serif\" font-size=\"12\" id=\"svg_sub_2\" x=\"442\" y=\"232\">L/min | HR (addr 2)</text>\n\n  <!-- HR3 Velocidad RPM -->\n  <rect fill=\"#1e293b\" height=\"135\" id=\"svg_card_3\" rx=\"10\" stroke=\"#a78bfa\" stroke-width=\"2\" width=\"175\" x=\"621\" y=\"112\"/>\n  <text fill=\"#94a3b8\" font-family=\"Arial, sans-serif\" font-size=\"14\" font-weight=\"bold\" id=\"svg_lbl_3\" x=\"639\" y=\"142\">HR3 - Motor RPM</text>\n  <text fill=\"#a78bfa\" font-family=\"monospace\" font-size=\"40\" font-weight=\"bold\" id=\"V_hr3\" x=\"643\" y=\"202\">0</text>\n  <text fill=\"#64748b\" font-family=\"Arial, sans-serif\" font-size=\"12\" id=\"svg_sub_3\" x=\"639\" y=\"232\">RPM | HR (addr 3)</text>\n\n  <!-- HR4 Contador Piezas -->\n  <rect fill=\"#1e293b\" height=\"135\" id=\"svg_card_4\" rx=\"10\" stroke=\"#f472b6\" stroke-width=\"2\" width=\"175\" x=\"818\" y=\"112\"/>\n  <text fill=\"#94a3b8\" font-family=\"Arial, sans-serif\" font-size=\"14\" font-weight=\"bold\" id=\"svg_lbl_4\" x=\"836\" y=\"142\">HR4 - Piezas</text>\n  <text fill=\"#f472b6\" font-family=\"monospace\" font-size=\"40\" font-weight=\"bold\" id=\"V_hr4\" x=\"840\" y=\"202\">0</text>\n  <text fill=\"#64748b\" font-family=\"Arial, sans-serif\" font-size=\"12\" id=\"svg_sub_4\" x=\"836\" y=\"232\">Inductivo | HR (addr 4)</text>\n\n  <!-- ================= FILA 2: ACTUADORES Y PILOTOS (COILS) ================= -->\n  <!-- Bloque Motor Principal (CO0) con botones Marcha / Paro -->\n  <rect fill=\"#1e293b\" height=\"220\" id=\"svg_panel_motor\" rx=\"10\" stroke=\"#475569\" stroke-width=\"2\" width=\"320\" x=\"30\" y=\"275\"/>\n  <text fill=\"#f8fafc\" font-family=\"Arial, sans-serif\" font-size=\"16\" font-weight=\"bold\" id=\"svg_lbl_motor\" x=\"50\" y=\"308\">MOTOR PRINCIPAL (CO0)</text>\n  <circle cx=\"315\" cy=\"302\" fill=\"#475569\" id=\"PILOT_motor\" r=\"14\" stroke=\"#cbd5e1\" stroke-width=\"2\"/>\n  <text fill=\"#94a3b8\" font-family=\"Arial, sans-serif\" font-size=\"13\" id=\"svg_motor_st_lbl\" x=\"50\" y=\"338\">Estado Coil 0 (0=Paro, 1=Marcha):</text>\n  <text fill=\"#38bdf8\" font-family=\"monospace\" font-size=\"22\" font-weight=\"bold\" id=\"V_co0\" x=\"285\" y=\"340\">0</text>\n\n  <!-- Boton MARCHA (CO0 = 1) -->\n  <rect cursor=\"pointer\" fill=\"#16a34a\" height=\"52\" id=\"BTN_motor_on\" rx=\"8\" stroke=\"#4ade80\" stroke-width=\"2\" width=\"130\" x=\"50\" y=\"370\"/>\n  <text fill=\"#ffffff\" font-family=\"Arial, sans-serif\" font-size=\"16\" font-weight=\"bold\" id=\"svg_txt_on\" pointer-events=\"none\" x=\"81\" y=\"402\">MARCHA</text>\n\n  <!-- Boton PARO (CO0 = 0) -->\n  <rect cursor=\"pointer\" fill=\"#dc2626\" height=\"52\" id=\"BTN_motor_off\" rx=\"8\" stroke=\"#f87171\" stroke-width=\"2\" width=\"130\" x=\"200\" y=\"370\"/>\n  <text fill=\"#ffffff\" font-family=\"Arial, sans-serif\" font-size=\"16\" font-weight=\"bold\" id=\"svg_txt_off\" pointer-events=\"none\" x=\"242\" y=\"402\">PARO</text>\n\n  <text fill=\"#64748b\" font-family=\"Arial, sans-serif\" font-size=\"12\" id=\"svg_motor_note\" x=\"50\" y=\"455\">Escribe Modbus FC 5 (dispara SID 1000005 en EveBox)</text>\n\n  <!-- Bloque Bomba de Refrigeracion (CO1) -->\n  <rect fill=\"#1e293b\" height=\"220\" id=\"svg_panel_bomba\" rx=\"10\" stroke=\"#475569\" stroke-width=\"2\" width=\"195\" x=\"372\" y=\"275\"/>\n  <text fill=\"#f8fafc\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"bold\" id=\"svg_lbl_bomba\" x=\"392\" y=\"308\">BOMBA REFRIG.</text>\n  <text fill=\"#94a3b8\" font-family=\"Arial, sans-serif\" font-size=\"12\" id=\"svg_sub_bomba\" x=\"392\" y=\"328\">CO1 | Auto &gt;= 60°C</text>\n  <circle cx=\"470\" cy=\"390\" fill=\"#475569\" id=\"PILOT_bomba\" r=\"36\" stroke=\"#cbd5e1\" stroke-width=\"3\"/>\n  <text fill=\"#94a3b8\" font-family=\"Arial, sans-serif\" font-size=\"13\" id=\"svg_bomba_val_lbl\" x=\"430\" y=\"465\">Estado:</text>\n  <text fill=\"#38bdf8\" font-family=\"monospace\" font-size=\"20\" font-weight=\"bold\" id=\"V_co1\" x=\"485\" y=\"467\">0</text>\n\n  <!-- Bloque Sensor Inductivo (CO2) -->\n  <rect fill=\"#1e293b\" height=\"220\" id=\"svg_panel_inductivo\" rx=\"10\" stroke=\"#475569\" stroke-width=\"2\" width=\"195\" x=\"586\" y=\"275\"/>\n  <text fill=\"#f8fafc\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"bold\" id=\"svg_lbl_inductivo\" x=\"602\" y=\"308\">SENSOR INDUCTIVO</text>\n  <text fill=\"#94a3b8\" font-family=\"Arial, sans-serif\" font-size=\"12\" id=\"svg_sub_inductivo\" x=\"602\" y=\"328\">CO2 | Pulso cada 3 s</text>\n  <circle cx=\"684\" cy=\"390\" fill=\"#475569\" id=\"PILOT_inductivo\" r=\"36\" stroke=\"#cbd5e1\" stroke-width=\"3\"/>\n  <text fill=\"#94a3b8\" font-family=\"Arial, sans-serif\" font-size=\"13\" id=\"svg_ind_val_lbl\" x=\"644\" y=\"465\">Pulso:</text>\n  <text fill=\"#fbbf24\" font-family=\"monospace\" font-size=\"20\" font-weight=\"bold\" id=\"V_co2\" x=\"694\" y=\"467\">0</text>\n\n  <!-- Bloque Alarma Sobretemperatura (CO3) -->\n  <rect fill=\"#1e293b\" height=\"220\" id=\"svg_panel_alarma\" rx=\"10\" stroke=\"#475569\" stroke-width=\"2\" width=\"194\" x=\"800\" y=\"275\"/>\n  <text fill=\"#f8fafc\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"bold\" id=\"svg_lbl_alarma\" x=\"818\" y=\"308\">ALARMA TEMP.</text>\n  <text fill=\"#94a3b8\" font-family=\"Arial, sans-serif\" font-size=\"12\" id=\"svg_sub_alarma\" x=\"818\" y=\"328\">CO3 | Activa &gt;= 75°C</text>\n  <circle cx=\"897\" cy=\"390\" fill=\"#475569\" id=\"PILOT_alarma\" r=\"36\" stroke=\"#cbd5e1\" stroke-width=\"3\"/>\n  <text fill=\"#94a3b8\" font-family=\"Arial, sans-serif\" font-size=\"13\" id=\"svg_alm_val_lbl\" x=\"854\" y=\"465\">Alarma:</text>\n  <text fill=\"#ef4444\" font-family=\"monospace\" font-size=\"20\" font-weight=\"bold\" id=\"V_co3\" x=\"910\" y=\"467\">0</text>\n\n  <!-- ================= FILA 3: PANEL INFORMATIVO PURDUE / SOC ================= -->\n  <rect fill=\"#0f172a\" height=\"125\" id=\"svg_info_bg\" rx=\"8\" stroke=\"#334155\" stroke-width=\"1\" width=\"964\" x=\"30\" y=\"525\"/>\n  <text fill=\"#e2e8f0\" font-family=\"Arial, sans-serif\" font-size=\"15\" font-weight=\"bold\" id=\"svg_info_1\" x=\"55\" y=\"558\">Conducto Purdue: fuxa-l2 (10.10.20.30) -&gt; ot-firewall (10.10.20.254:502) -&gt; plc-linea1-l1 (10.10.10.10:502)</text>\n  <text fill=\"#94a3b8\" font-family=\"Arial, sans-serif\" font-size=\"13\" id=\"svg_info_2\" x=\"55\" y=\"588\">Sondeo Modbus TCP: 1000 ms | Lectura FC 3 (HR0..HR4) y FC 1 (CO0..CO3) | Control Motor FC 5 (CO0)</text>\n  <text fill=\"#94a3b8\" font-family=\"Arial, sans-serif\" font-size=\"13\" id=\"svg_info_3\" x=\"55\" y=\"616\">Validacion SOC: Al pulsar MARCHA o PARO, comprueba la alerta SID 1000005 en EveBox (http://localhost:5636)</text>\n </g>\n</svg>"
+      }
+    ],
+    "layout": {
+      "start": "v_panel_ot_l0",
+      "navigation": {
+        "mode": "over",
+        "type": "block",
+        "bkcolor": "#0f172a",
+        "fgcolor": "#f8fafc",
+        "items": [
+          {
+            "text": "Panel PLC Linea 1 (L0)",
+            "link": "v_panel_ot_l0",
+            "icon": "dashboard"
+          }
+        ]
+      },
+      "header": {
+        "title": "SCADA OT Lab - Nivel 2 (Control L0/L1)",
+        "bkcolor": "#0f172a",
+        "fgcolor": "#f8fafc"
+      },
+      "showdev": true
+    }
+  },
+  "devices": {
+    "0": {
+      "id": "0",
+      "name": "FUXA",
+      "enabled": true,
+      "type": "FuxaServer",
+      "polling": 1000,
+      "property": {},
+      "tags": {}
+    },
+    "d_plc_linea1": {
+      "id": "d_plc_linea1",
+      "name": "PLC-LINEA1-L1",
+      "enabled": true,
+      "type": "ModbusTCP",
+      "polling": 1000,
+      "property": {
+        "address": "10.10.20.254:502",
+        "slaveid": 1,
+        "connectionOption": "TcpPort",
+        "socketReuse": "reuse"
+      },
+      "tags": {
+        "t_hr0": {
+          "id": "t_hr0",
+          "name": "HR0_Temperatura",
+          "type": "Int16",
+          "memaddress": "400000",
+          "address": "0",
+          "divisor": 1
+        },
+        "t_hr1": {
+          "id": "t_hr1",
+          "name": "HR1_Presion",
+          "type": "Int16",
+          "memaddress": "400000",
+          "address": "1",
+          "divisor": 1
+        },
+        "t_hr2": {
+          "id": "t_hr2",
+          "name": "HR2_Caudal",
+          "type": "Int16",
+          "memaddress": "400000",
+          "address": "2",
+          "divisor": 1
+        },
+        "t_hr3": {
+          "id": "t_hr3",
+          "name": "HR3_Velocidad_RPM",
+          "type": "Int16",
+          "memaddress": "400000",
+          "address": "3",
+          "divisor": 1
+        },
+        "t_hr4": {
+          "id": "t_hr4",
+          "name": "HR4_Contador_Piezas",
+          "type": "Int16",
+          "memaddress": "400000",
+          "address": "4",
+          "divisor": 1
+        },
+        "t_co0": {
+          "id": "t_co0",
+          "name": "CO0_Motor_OnOff",
+          "type": "Bool",
+          "memaddress": "000000",
+          "address": "0",
+          "divisor": 1
+        },
+        "t_co1": {
+          "id": "t_co1",
+          "name": "CO1_Bomba_Refrig",
+          "type": "Bool",
+          "memaddress": "000000",
+          "address": "1",
+          "divisor": 1
+        },
+        "t_co2": {
+          "id": "t_co2",
+          "name": "CO2_Sensor_Inductivo",
+          "type": "Bool",
+          "memaddress": "000000",
+          "address": "2",
+          "divisor": 1
+        },
+        "t_co3": {
+          "id": "t_co3",
+          "name": "CO3_Alarma_Temp",
+          "type": "Bool",
+          "memaddress": "000000",
+          "address": "3",
+          "divisor": 1
+        }
+      }
+    }
+  },
+  "charts": [],
+  "graphs": [],
+  "alarms": [],
+  "notifications": [],
+  "scripts": [],
+  "reports": [],
+  "texts": [],
+  "plugin": []
+}

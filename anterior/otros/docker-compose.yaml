@@ -1,0 +1,99 @@
+services:
+  plc-linea1-l1:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM python:3.12-slim
+        WORKDIR /app
+        RUN pip install --no-cache-dir pymodbus
+        COPY plc_linea1.py /app/plc_linea1.py
+        CMD ["python3", "/app/plc_linea1.py"]
+    container_name: plc-linea1-l1
+    restart: unless-stopped
+    networks:
+      ot_l1_net:
+        ipv4_address: 10.10.20.254
+
+  hmi-operador-l2:
+    image: python:3.12-slim
+    container_name: hmi-operador-l2
+    restart: unless-stopped
+    command: ["sh", "-c", "pip install --no-cache-dir pymodbus && tail -f /dev/null"]
+    ports:
+      - "8085:8085"
+    depends_on:
+      - plc-linea1-l1
+    networks:
+      ot_l1_net:
+        ipv4_address: 10.10.20.10
+      ot_l2_net:
+        ipv4_address: 10.10.30.10
+
+  ignition-l2:
+    image: inductiveautomation/ignition:latest
+    container_name: ignition-l2
+    restart: unless-stopped
+    ports:
+      - "8088:8088"
+    environment:
+      ACCEPT_IGNITION_EULA: "Y"
+      GATEWAY_ADMIN_USERNAME: "admin"
+      GATEWAY_ADMIN_PASSWORD: "password"
+      IGNITION_EDITION: "standard"
+    volumes:
+      - ignition_data:/usr/local/bin/ignition/data
+    depends_on:
+      - plc-linea1-l1
+    networks:
+      ot_l1_net:
+        ipv4_address: 10.10.20.20
+      ot_l2_net:
+        ipv4_address: 10.10.30.20
+
+  suricata-ot:
+    image: jasonish/suricata:latest
+    container_name: suricata-ot
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+      - SYS_NICE
+    command: ["-i", "eth0", "-l", "/var/log/suricata"]
+    volumes:
+      - ./suricata/rules:/var/lib/suricata/rules
+      - suricata_logs:/var/log/suricata
+    depends_on:
+      - plc-linea1-l1
+      - ignition-l2
+    networks:
+      - ot_l1_net
+      - ot_l2_net
+
+  evebox-ot:
+    image: jasonish/evebox:latest
+    container_name: evebox-ot
+    restart: unless-stopped
+    command: ["server", "--datastore", "/var/log/suricata/eve.json", "--host", "0.0.0.0", "--port", "5636"]
+    ports:
+      - "5636:5636"
+    volumes:
+      - suricata_logs:/var/log/suricata:ro
+    depends_on:
+      - suricata-ot
+    networks:
+      - ot_l2_net
+
+networks:
+  ot_l1_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.20.0/24
+  ot_l2_net:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.30.0/24
+
+volumes:
+  ignition_data:
+  suricata_logs:

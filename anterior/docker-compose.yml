@@ -1,0 +1,142 @@
+services:
+  sw-industrial-l1:
+    image: alpine:3.20
+    container_name: sw-industrial-l1
+    restart: unless-stopped
+    command: ["sh", "-c", "apk add --no-cache iproute2 tcpdump && tail -f /dev/null"]
+    networks:
+      purdue_l1:
+        ipv4_address: 10.10.10.2
+
+  proceso-zona0:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM python:3.12-slim
+        WORKDIR /app
+        RUN pip install --no-cache-dir pymodbus
+        COPY plc/zona0_campo.py /app/zona0_campo.py
+        CMD ["python3", "/app/zona0_campo.py"]
+    container_name: proceso-zona0
+    restart: unless-stopped
+    depends_on:
+      - plc-linea1
+    networks:
+      purdue_l1:
+        ipv4_address: 10.10.10.5
+
+  plc-linea1:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM python:3.12-slim
+        WORKDIR /app
+        RUN pip install --no-cache-dir pymodbus
+        COPY plc/plc_linea1.py /app/plc_linea1.py
+        CMD ["python3", "/app/plc_linea1.py"]
+    container_name: plc-linea1
+    restart: unless-stopped
+    depends_on:
+      - sw-industrial-l1
+    networks:
+      purdue_l1:
+        ipv4_address: 10.10.10.10
+
+  hmi-grafica:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM python:3.12-slim
+        WORKDIR /app
+        RUN apt-get update -qq && apt-get install -y -qq iproute2 iputils-ping >/dev/null && rm -rf /var/lib/apt/lists/*
+        RUN pip install --no-cache-dir pymodbus
+        COPY hmi/hmi_app.py /app/hmi_app.py
+        CMD ["sh", "-c", "ip route replace 10.10.10.0/24 via 10.10.20.254 2>/dev/null || true; python3 /app/hmi_app.py"]
+    container_name: hmi-grafica
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    ports:
+      - "8080:8080"
+    depends_on:
+      - fw-industrial
+    networks:
+      purdue_l2:
+        ipv4_address: 10.10.20.10
+
+  fw-industrial:
+    image: alpine:3.20
+    container_name: fw-industrial
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    privileged: true
+    volumes:
+      - ./firewall/fw_rules.sh:/etc/firewall/fw_rules.sh:ro
+    command: ["sh", "-c", "apk add --no-cache iptables iproute2 && /etc/firewall/fw_rules.sh && tail -f /dev/null"]
+    networks:
+      purdue_l1:
+        ipv4_address: 10.10.10.254
+      purdue_l2:
+        ipv4_address: 10.10.20.254
+      purdue_dmz:
+        ipv4_address: 10.10.30.254
+      purdue_it:
+        ipv4_address: 10.10.40.254
+
+  suricata-ot:
+    image: jasonish/suricata:latest
+    container_name: suricata-ot
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+      - SYS_NICE
+    command: ["-i", "eth0", "-l", "/var/log/suricata"]
+    volumes:
+      - ./logs:/var/log/suricata
+    depends_on:
+      - fw-industrial
+    networks:
+      purdue_dmz:
+        ipv4_address: 10.10.30.50
+
+  inventario-ot:
+    build:
+      context: .
+      dockerfile_inline: |
+        FROM python:3.12-slim
+        WORKDIR /app
+        RUN apt-get update -qq && apt-get install -y -qq iproute2 iputils-ping >/dev/null && rm -rf /var/lib/apt/lists/*
+        RUN pip install --no-cache-dir pymodbus
+        CMD ["sh", "-c", "ip route replace 10.10.10.0/24 via 10.10.40.254 2>/dev/null || true; ip route replace 10.10.20.0/24 via 10.10.40.254 2>/dev/null || true; ip route replace 10.10.30.0/24 via 10.10.40.254 2>/dev/null || true; tail -f /dev/null"]
+    container_name: inventario-ot
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+    depends_on:
+      - fw-industrial
+    networks:
+      purdue_it:
+        ipv4_address: 10.10.40.10
+
+networks:
+  purdue_l1:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.10.0/24
+  purdue_l2:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.20.0/24
+  purdue_dmz:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.30.0/24
+  purdue_it:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.40.0/24

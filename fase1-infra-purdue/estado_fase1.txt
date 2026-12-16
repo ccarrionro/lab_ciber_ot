@@ -1,0 +1,51 @@
+=== FASE 1 COMPLETA (OT GEMELO DIGITAL PURDUE): 2026-12-13T17:59:26+00:00 ===
+
+--- Contenedores y redes de ot_gemelo_fase1 ---
+gw-purdue-fw         Up 31 minutes             purdue_it,purdue_l1,purdue_l2,purdue_dmz
+n1-plc-linea1        Up 31 minutes             purdue_l1
+n1-sw-industrial     Up 31 minutes             purdue_l1
+n2-eng-workstation   Up 31 minutes             purdue_l2
+n2-hmi-estacion1     Up 31 minutes             purdue_l2
+n3-historian         Up 31 minutes             purdue_dmz
+n3-jump-host         Up 31 minutes             purdue_dmz
+n3-uptime-kuma       Up 21 minutes (healthy)   purdue_dmz
+n4-admin-it          Up 31 minutes             purdue_it
+n4-erp-mes           Up 31 minutes             purdue_it
+NAME                 STATUS                    <no value>
+z0-celda-proceso     Up 31 minutes             purdue_l1
+
+--- Direcciones IP en redes Purdue ---
+[purdue_it]
+  n4-erp-mes: 10.10.40.10/24
+  n4-admin-it: 10.10.40.20/24
+  gw-purdue-fw: 10.10.40.254/24
+
+[purdue_dmz]
+  n3-uptime-kuma: 10.10.30.30/24
+  gw-purdue-fw: 10.10.30.254/24
+  n3-historian: 10.10.30.10/24
+  n3-jump-host: 10.10.30.20/24
+
+[purdue_l2]
+  n2-hmi-estacion1: 10.10.20.10/24
+  n2-eng-workstation: 10.10.20.20/24
+  gw-purdue-fw: 10.10.20.254/24
+
+[purdue_l1]
+  z0-actuadores-sim: 10.10.10.16/24
+  n1-plc-linea1: 10.10.10.10/24
+  n1-sw-industrial: 10.10.10.2/24
+  n1-plc-sim: 10.10.10.11/24
+  z0-celda-proceso: 10.10.10.5/24
+  gw-purdue-fw: 10.10.10.254/24
+  z0-sensores-sim: 10.10.10.15/24
+
+
+--- Volúmenes de Fase 1 ---
+DRIVER    VOLUME NAME
+local     fase1_uptime_kuma_data
+
+--- Supervisión gráfica y Firewall Industrial ---
+Uptime Kuma: http://localhost:3001 (n3-uptime-kuma en 10.10.30.30, config en kuma-config/)
+Cisco Industrial FW UI: http://localhost:8080 (gw-purdue-fw, pid/log en cisco-fw-ui/ui.log)
+16883 python3 /mnt/c/tmp/CS_OT/LAB/fase1-infra-purdue/cisco-fw-ui/app.py

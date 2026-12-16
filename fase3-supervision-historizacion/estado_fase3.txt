@@ -1,0 +1,16 @@
+=== FASE 3 COMPLETA (HMI N2 E HISTORIZADOR N3): 2026-12-13T18:05:36+00:00 ===
+
+NAME               IMAGE                                              COMMAND                  SERVICE            CREATED          STATUS          PORTS
+n2-hmi-sim         fase3-supervision-historizacion-n2-hmi-sim         "python3 -u hmi_app.…"   n2-hmi-sim         52 seconds ago   Up 40 seconds   0.0.0.0:8081->8081/tcp, [::]:8081->8081/tcp
+n3-historian-sim   fase3-supervision-historizacion-n3-historian-sim   "python3 -u historia…"   n3-historian-sim   52 seconds ago   Up 41 seconds   0.0.0.0:8082->8082/tcp, [::]:8082->8082/tcp
+
+--- Estado HMI (/api/state) ---
+{"online": true, "plc": "host.docker.internal:502", "hr": {"HR0_caudal_FT101": 116, "HR1_presion_bar": 2.2, "HR2_nivel_LT103_pct": 91, "HR3_vel_M101_pct": 0, "HR4_consigna_pct": 80, "HR5_reservado": 0}, "co": {"CO0_M101_marcha": false, "CO1_XV104_abierta": true, "CO2_AL105_alarma": true, "CO3_ESTOP": false}}
+
+--- Últimas 3 muestras Historizador (/api/history?limit=3) ---
+[{"id": 9, "ts_utc": "2026-12-13T18:05:37+00:00", "ft101": 116, "pt102_x10": 22, "lt103_pct": 91, "m101_vel_pct": 0, "sp_lt103_pct": 80, "m101_run": 0, "xv104_open": 1, "al105_hi": 1, "estop": 0}, {"id": 8, "ts_utc": "2026-12-13T18:05:32+00:00", "ft101": 106, "pt102_x10": 21, "lt103_pct": 91, "m101_vel_pct": 0, "sp_lt103_pct": 80, "m101_run": 0, "xv104_open": 1, "al105_hi": 1, "estop": 0}, {"id": 7, "ts_utc": "2026-12-13T18:05:27+00:00", "ft101": 101, "pt102_x10": 21, "lt103_pct": 91, "m101_vel_pct": 0, "sp_lt103_pct": 80, "m101_run": 0, "xv104_open": 1, "al105_hi": 1, "estop": 0}, {"id": 6, "ts_utc": "2026-12-13T18:05:21+00:00", "ft101": 109, "pt102_x10": 22, "lt103_pct": 91, "m101_vel_pct": 0, "sp_lt103_pct": 80, "m101_run": 0, "xv104_open": 1, "al105_hi": 1, "estop": 0}, {"id": 5, "ts_utc": "2026-12-13T18:05:16+00:00", "ft101": 125, "pt102_x10": 23, "lt103_pct": 91, "m101_vel_pct": 0, "sp_lt103_pct": 80, "m101_run": 0, "xv104_open": 1, "al105_hi": 1, "estop": 0}, {"id": 4, "ts_utc": "2026-12-13T18:05:11+00:00", "ft101": 129, "pt102_x10": 22, "lt103_pct": 91, "m101_vel_pct": 0, "sp_lt103_pct": 80, "m101_run": 0, "xv104_open": 1, "al105_hi": 1, "estop": 0}, {"id": 3, "ts_utc": "2026-12-13T18:05:06+00:00", "ft101": 120, "pt102_x10": 21, "lt103_pct": 91, "m101_vel_pct": 0, "sp_lt103_pct": 80, "m101_run": 0, "xv104_open": 1, "al105_hi": 1, "estop": 0}, {"id": 2, "ts_utc": "2026-12-13T18:05:01+00:00", "ft101": 109, "pt102_x10": 21, "lt103_pct": 91, "m101_vel_pct": 0, "sp_lt103_pct": 80, "m101_run": 0, "xv104_open": 1, "al105_hi": 1, "estop": 0}, {"id": 1, "ts_utc": "2026-12-13T18:04:56+00:00", "ft101": 126, "pt102_x10": 30, "lt103_pct": 89, "m101_vel_pct": 75, "sp_lt103_pct": 80, "m101_run": 1, "xv104_open": 1, "al105_hi": 0, "estop": 0}]
+
+--- Volumen y base de datos SQLite ---
+DRIVER    VOLUME NAME
+local     fase3_historian_data
+Total muestras en SQLite: 9

@@ -1,0 +1,15 @@
+﻿ID_Activo,Contenedor,Nivel_Purdue,Red_Docker,Subred,Direccion_IP,Imagen_Docker,Rol_Industrial,Puertos_Servicios,URL_Acceso_Web,Criticidad_OT
+OT-FW-01,ot-firewall,Frontera (L1-L4),net_l1_plc / net_l2_scada / net_l3_soc / net_l35_dmz / net_l4_it,10.10.10-40.0/24,10.10.10.254 | 10.10.20.254 | 10.10.30.254 | 10.10.35.254 | 10.10.40.254,alpine:latest,"Firewall Perimetral OT (iptables DNAT/MASQUERADE, FORWARD DROP)","502/TCP (DNAT L2->L1), 22/TCP (DNAT L4->L3.5)",N/A,Critica
+OT-L1-01,plc-linea1-l1,Nivel 1 (Control),net_l1_plc,10.10.10.0/24,10.10.10.10,python:3.12-slim,"PLC Principal Linea 1 (Servidor pymodbus, registros [10..50])",502/TCP (Modbus TCP),N/A,Critica
+OT-L1-02,plc-bombas-l1,Nivel 1 (Control),net_l1_plc,10.10.10.0/24,10.10.10.11,python:3.12-slim,"PLC Secundario Estacion de Bombeo (Servidor pymodbus, registros [100..500])",502/TCP (Modbus TCP),N/A,Critica
+OT-L2-01,hmi-operador-l2,Nivel 2 (Supervision),net_l2_scada,10.10.20.0/24,10.10.20.10,python:3.12-slim,Pantalla HMI de Operador (Cliente pymodbus),Cliente saliente 502/TCP,N/A,Alta
+OT-L2-02,ews-ingenieria-l2,Nivel 2 (Supervision),net_l2_scada,10.10.20.0/24,10.10.20.20,alpine:latest,Estacion de Ingenieria (EWS),22/TCP (SSH),N/A,Critica
+OT-L2-03,fuxa-l2,Nivel 2 (Supervision),net_l2_scada,10.10.20.0/24,10.10.20.30,frangoteam/fuxa:latest,SCADA/HMI Web Visual (Modbus TCP / OPC UA),1881/TCP (HTTP Web SCADA),http://localhost:1881,Alta
+OT-L3-01,historian-l3,Nivel 3 (Operaciones/SOC),net_l3_soc,10.10.30.0/24,10.10.30.10,nginx:alpine,Servidor Historiador de Planta,80/TCP (HTTP),N/A,Media
+OT-L3-02,suricata-l3,Nivel 3 (Operaciones/SOC),SPAN (service:ot-firewall),SPAN ot-firewall,N/A (Modo Pasivo),jasonish/suricata:latest,Sensor IDS Pasivo OT (Inspeccion Modbus/SSH),Captura pasiva eth0 (eve.json / fast.log),N/A,Alta
+OT-L3-03,evebox-l3,Nivel 3 (Operaciones/SOC),net_l3_soc,10.10.30.0/24,10.10.30.20,jasonish/evebox:latest,Consola Web de Alertas IDS (Visor SQLite de Suricata),5636/TCP (HTTP Web UI),http://localhost:5636,Media
+OT-L35-01,jumphost-l35,Nivel 3.5 (IDMZ),net_l35_dmz,10.10.35.0/24,10.10.35.10,alpine:latest,Bastion de Acceso Remoto (Jump Host SSH),22/TCP (SSH),N/A,Alta
+OT-L35-02,patch-server-l35,Nivel 3.5 (IDMZ),net_l35_dmz,10.10.35.0/24,10.10.35.20,nginx:alpine,Servidor Espejo de Parches y Antivirus,80/TCP (HTTP),N/A,Media
+OT-L4-01,it-client-l4,Nivel 4 (IT Corporativo),net_l4_it,10.10.40.0/24,10.10.40.10,alpine:latest,Estacion de Trabajo Corporativa / Tecnico IT,"Cliente SSH, curl, nmap",N/A,Baja
+OT-L4-02,erp-corp-l4,Nivel 4 (IT Corporativo),net_l4_it,10.10.40.0/24,10.10.40.20,nginx:alpine,Servidor ERP Corporativo,80/TCP (HTTP),N/A,Media
+LAB-MGMT-01,portainer-lab,Gestion Laboratorio,default,Red por defecto Docker,Dinamica (Docker),portainer/portainer-ce:latest,"Panel Web de Gestion de Contenedores, Redes y Logs",9000/TCP (HTTP Web UI),http://localhost:9000,Baja

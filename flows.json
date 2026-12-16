@@ -1,0 +1,348 @@
+[
+    {
+        "id": "tab_gemelo_digital_ot",
+        "type": "tab",
+        "label": "Gemelo Digital Purdue (PLC + SCADA)",
+        "disabled": false,
+        "info": "Lectura y control Modbus TCP de n1-plc-sim (host.docker.internal:502, unit 1)"
+    },
+    {
+        "id": "inject_poll_hr",
+        "type": "inject",
+        "z": "tab_gemelo_digital_ot",
+        "name": "Poll HR0..HR5 (2s)",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "2",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0.5",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 160,
+        "y": 100,
+        "wires": [
+            [
+                "modbus_read_hr"
+            ]
+        ]
+    },
+    {
+        "id": "modbus_read_hr",
+        "type": "modbus-read",
+        "z": "tab_gemelo_digital_ot",
+        "name": "Leer HR0..HR5 (FC3)",
+        "topic": "holding_registers",
+        "showStatusActivities": false,
+        "logIOActivities": false,
+        "showErrors": true,
+        "unitid": "1",
+        "dataType": "HoldingRegister",
+        "adr": "0",
+        "quantity": "6",
+        "rate": "2",
+        "rateUnit": "s",
+        "delayOnStart": false,
+        "startDelayTime": "",
+        "server": "modbus_client_plc_n1",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "x": 440,
+        "y": 100,
+        "wires": [
+            [
+                "fn_parse_hr"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "fn_parse_hr",
+        "type": "function",
+        "z": "tab_gemelo_digital_ot",
+        "name": "Mapear HR0..HR5",
+        "func": "const r = msg.payload || [];\nif (r.length < 6) return null;\nmsg.payload = {\n  HR0_FT101_caudal: r[0],\n  HR1_PT102_presion_bar: Number((r[1] / 10).toFixed(1)),\n  HR2_LT103_nivel_pct: r[2],\n  HR3_M101_vel_pct: r[3],\n  HR4_SP_LT103_consigna_pct: r[4],\n  HR5_reservado: r[5]\n};\nreturn msg;",
+        "outputs": 1,
+        "timeout": "",
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 710,
+        "y": 120,
+        "wires": [
+            [
+                "debug_hr"
+            ]
+        ]
+    },
+    {
+        "id": "debug_hr",
+        "type": "debug",
+        "z": "tab_gemelo_digital_ot",
+        "name": "Estado HR (Proceso)",
+        "active": true,
+        "tosidebar": true,
+        "console": true,
+        "tostatus": true,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "payload",
+        "statusType": "auto",
+        "x": 1070,
+        "y": 80,
+        "wires": []
+    },
+    {
+        "id": "inject_poll_co",
+        "type": "inject",
+        "z": "tab_gemelo_digital_ot",
+        "name": "Poll CO0..CO3 (2s)",
+        "props": [
+            {
+                "p": "payload"
+            }
+        ],
+        "repeat": "2",
+        "crontab": "",
+        "once": true,
+        "onceDelay": "0.8",
+        "topic": "",
+        "payload": "",
+        "payloadType": "date",
+        "x": 160,
+        "y": 180,
+        "wires": [
+            [
+                "modbus_read_co"
+            ]
+        ]
+    },
+    {
+        "id": "modbus_read_co",
+        "type": "modbus-read",
+        "z": "tab_gemelo_digital_ot",
+        "name": "Leer CO0..CO3 (FC1)",
+        "topic": "coils",
+        "showStatusActivities": false,
+        "logIOActivities": false,
+        "showErrors": true,
+        "unitid": "1",
+        "dataType": "Coil",
+        "adr": "0",
+        "quantity": "4",
+        "rate": "2",
+        "rateUnit": "s",
+        "delayOnStart": false,
+        "startDelayTime": "",
+        "server": "modbus_client_plc_n1",
+        "useIOFile": false,
+        "ioFile": "",
+        "useIOForPayload": false,
+        "emptyMsgOnFail": false,
+        "x": 440,
+        "y": 200,
+        "wires": [
+            [
+                "fn_parse_co"
+            ],
+            []
+        ]
+    },
+    {
+        "id": "fn_parse_co",
+        "type": "function",
+        "z": "tab_gemelo_digital_ot",
+        "name": "Mapear CO0..CO3",
+        "func": "const b = msg.payload || [];\nif (b.length < 4) return null;\nmsg.payload = {\n  CO0_M101_marcha: Boolean(b[0]),\n  CO1_XV104_abierta: Boolean(b[1]),\n  CO2_AL105_alarma: Boolean(b[2]),\n  CO3_ESTOP: Boolean(b[3])\n};\nreturn msg;",
+        "outputs": 1,
+        "noerr": 0,
+        "initialize": "",
+        "finalize": "",
+        "libs": [],
+        "x": 790,
+        "y": 220,
+        "wires": [
+            [
+                "debug_co"
+            ]
+        ]
+    },
+    {
+        "id": "debug_co",
+        "type": "debug",
+        "z": "tab_gemelo_digital_ot",
+        "name": "Estado CO (Actuadores/Alarmas)",
+        "active": true,
+        "tosidebar": true,
+        "console": true,
+        "tostatus": false,
+        "complete": "payload",
+        "targetType": "msg",
+        "statusVal": "",
+        "statusType": "auto",
+        "x": 1120,
+        "y": 260,
+        "wires": []
+    },
+    {
+        "id": "inject_sp_80",
+        "type": "inject",
+        "z": "tab_gemelo_digital_ot",
+        "name": "Escribir HR4 = 80 (%)",
+        "props": [
+            {
+                "p": "payload",
+                "v": "80",
+                "vt": "num"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 170,
+        "y": 280,
+        "wires": [
+            [
+                "modbus_write_hr4"
+            ]
+        ]
+    },
+    {
+        "id": "modbus_write_hr4",
+        "type": "modbus-write",
+        "z": "tab_gemelo_digital_ot",
+        "name": "Escribir HR4 (FC6)",
+        "showStatusActivities": false,
+        "showErrors": true,
+        "unitid": "1",
+        "dataType": "HoldingRegister",
+        "adr": "4",
+        "quantity": "1",
+        "server": "modbus_client_plc_n1",
+        "emptyMsgOnFail": false,
+        "x": 510,
+        "y": 320,
+        "wires": [
+            [],
+            []
+        ]
+    },
+    {
+        "id": "inject_estop_on",
+        "type": "inject",
+        "z": "tab_gemelo_digital_ot",
+        "name": "Activar CO3 ESTOP = true",
+        "props": [
+            {
+                "p": "payload",
+                "v": "true",
+                "vt": "bool"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 180,
+        "y": 350,
+        "wires": [
+            [
+                "modbus_write_co3"
+            ]
+        ]
+    },
+    {
+        "id": "inject_estop_off",
+        "type": "inject",
+        "z": "tab_gemelo_digital_ot",
+        "name": "Rearmar CO3 ESTOP = false",
+        "props": [
+            {
+                "p": "payload",
+                "v": "false",
+                "vt": "bool"
+            }
+        ],
+        "repeat": "",
+        "crontab": "",
+        "once": false,
+        "onceDelay": 0.1,
+        "topic": "",
+        "x": 180,
+        "y": 400,
+        "wires": [
+            [
+                "modbus_write_co3"
+            ]
+        ]
+    },
+    {
+        "id": "modbus_write_co3",
+        "type": "modbus-write",
+        "z": "tab_gemelo_digital_ot",
+        "name": "Escribir CO3 (FC5)",
+        "showStatusActivities": false,
+        "showErrors": true,
+        "showWarnings": true,
+        "unitid": "1",
+        "dataType": "Coil",
+        "adr": "3",
+        "quantity": "1",
+        "server": "modbus_client_plc_n1",
+        "emptyMsgOnFail": false,
+        "keepMsgProperties": false,
+        "delayOnStart": false,
+        "startDelayTime": "",
+        "x": 530,
+        "y": 420,
+        "wires": [
+            [],
+            []
+        ]
+    },
+    {
+        "id": "modbus_client_plc_n1",
+        "type": "modbus-client",
+        "name": "n1-plc-sim (502)",
+        "clienttype": "tcp",
+        "bufferCommands": true,
+        "stateLogEnabled": false,
+        "queueLogEnabled": false,
+        "failureLogEnabled": true,
+        "tcpHost": "host.docker.internal",
+        "tcpPort": "502",
+        "tcpType": "DEFAULT",
+        "serialPort": "/dev/ttyUSB0",
+        "serialType": "RTU-BUFFERD",
+        "serialBaudrate": "9600",
+        "serialDatabits": "8",
+        "serialStopbits": "1",
+        "serialParity": "none",
+        "serialConnectionDelay": "100",
+        "serialAsciiResponseStartDelimiter": "0x3A",
+        "unit_id": "1",
+        "commandDelay": "1",
+        "clientTimeout": "1000",
+        "reconnectOnTimeout": true,
+        "reconnectTimeout": "2000",
+        "parallelUnitIdsAllowed": true
+    },
+    {
+        "id": "a3554f7a3be01367",
+        "type": "global-config",
+        "env": [],
+        "modules": {
+            "node-red-contrib-modbus": "5.62.1"
+        }
+    }
+]

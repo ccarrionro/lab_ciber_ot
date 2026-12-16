@@ -1,0 +1,9 @@
+=== FASE 2 SNAPSHOT (CONTROL Y CAMPO MODBUS): 2026-12-13T18:01:03+00:00 ===
+
+NAME                IMAGE                    COMMAND                  SERVICE             CREATED          STATUS          PORTS
+n1-plc-sim          ot-gemelo-fase2:latest   "python3 -u n1_plc_s…"   n1-plc-sim          26 minutes ago   Up 26 minutes   
+z0-actuadores-sim   ot-gemelo-fase2:latest   "python3 -u z0_actua…"   z0-actuadores-sim   26 minutes ago   Up 26 minutes   
+z0-sensores-sim     ot-gemelo-fase2:latest   "python3 -u z0_senso…"   z0-sensores-sim     26 minutes ago   Up 26 minutes   
+
+HR0..HR5: [126, 23, 83, 0, 80, 0]
+CO0..CO3: [False, False, False, False]

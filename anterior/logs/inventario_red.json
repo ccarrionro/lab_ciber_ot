@@ -1,0 +1,90 @@
+{
+  "timestamp_utc": "2026-12-12T21:38:58.873188+00:00",
+  "origen": "inventario-ot (10.10.40.11)",
+  "activos": [
+    {
+      "nombre": "sw-industrial-l1",
+      "nivel": "L1",
+      "ip": "10.10.10.2",
+      "puertos": [
+        502
+      ],
+      "icmp_reach": false,
+      "tcp_ports": {
+        "502": "BLOCKED_OR_CLOSED(11)"
+      }
+    },
+    {
+      "nombre": "plc-linea1",
+      "nivel": "L1",
+      "ip": "10.10.10.10",
+      "puertos": [
+        502
+      ],
+      "icmp_reach": false,
+      "tcp_ports": {
+        "502": "BLOCKED_OR_CLOSED(11)"
+      }
+    },
+    {
+      "nombre": "fw-industrial-l1",
+      "nivel": "FW",
+      "ip": "10.10.10.254",
+      "puertos": [],
+      "icmp_reach": false,
+      "tcp_ports": {}
+    },
+    {
+      "nombre": "hmi-grafica",
+      "nivel": "L2",
+      "ip": "10.10.20.10",
+      "puertos": [
+        8080
+      ],
+      "icmp_reach": false,
+      "tcp_ports": {
+        "8080": "BLOCKED_OR_CLOSED(11)"
+      }
+    },
+    {
+      "nombre": "fw-industrial-l2",
+      "nivel": "FW",
+      "ip": "10.10.20.254",
+      "puertos": [],
+      "icmp_reach": false,
+      "tcp_ports": {}
+    },
+    {
+      "nombre": "suricata-ot",
+      "nivel": "DMZ",
+      "ip": "10.10.30.50",
+      "puertos": [],
+      "icmp_reach": false,
+      "tcp_ports": {}
+    },
+    {
+      "nombre": "fw-industrial-dmz",
+      "nivel": "FW",
+      "ip": "10.10.30.254",
+      "puertos": [],
+      "icmp_reach": false,
+      "tcp_ports": {}
+    },
+    {
+      "nombre": "inventario-ot",
+      "nivel": "IT/L4",
+      "ip": "10.10.40.10",
+      "puertos": [],
+      "icmp_reach": true,
+      "tcp_ports": {}
+    },
+    {
+      "nombre": "fw-industrial-it",
+      "nivel": "FW",
+      "ip": "10.10.40.254",
+      "puertos": [],
+      "icmp_reach": true,
+      "tcp_ports": {}
+    }
+  ]
+}

@@ -1,0 +1,4369 @@
+[
+    {
+        "Id": "b4a8a0af8a873081dda1a2389df8b91cc8dbdf8c78098da83f1c4b2a762fd9bc",
+        "Created": "2026-12-13T18:10:55.626815589Z",
+        "Path": "./entrypoint.sh",
+        "Args": [],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 949,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-14T08:38:16.770666142Z",
+            "FinishedAt": "2026-12-14T08:37:39.687678398Z",
+            "Health": {
+                "Status": "healthy",
+                "FailingStreak": 0,
+                "Log": [
+                    {
+                        "Start": "2026-12-14T09:01:57.540258232Z",
+                        "End": "2026-12-14T09:01:57.748347817Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-12-14T09:02:27.750055161Z",
+                        "End": "2026-12-14T09:02:28.046185598Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-12-14T09:02:58.046734771Z",
+                        "End": "2026-12-14T09:02:58.238226829Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-12-14T09:03:28.239001281Z",
+                        "End": "2026-12-14T09:03:28.449984474Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    },
+                    {
+                        "Start": "2026-12-14T09:03:58.45168365Z",
+                        "End": "2026-12-14T09:03:58.670722479Z",
+                        "ExitCode": 0,
+                        "Output": ""
+                    }
+                ]
+            }
+        },
+        "Image": "sha256:3622786c15b6f57f61bf1d0ece59d06a18b742c5c8955f588d189b6bee8dc97d",
+        "ResolvConfPath": "/var/lib/docker/containers/b4a8a0af8a873081dda1a2389df8b91cc8dbdf8c78098da83f1c4b2a762fd9bc/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/b4a8a0af8a873081dda1a2389df8b91cc8dbdf8c78098da83f1c4b2a762fd9bc/hostname",
+        "HostsPath": "/var/lib/docker/containers/b4a8a0af8a873081dda1a2389df8b91cc8dbdf8c78098da83f1c4b2a762fd9bc/hosts",
+        "LogPath": "/var/lib/docker/containers/b4a8a0af8a873081dda1a2389df8b91cc8dbdf8c78098da83f1c4b2a762fd9bc/b4a8a0af8a873081dda1a2389df8b91cc8dbdf8c78098da83f1c4b2a762fd9bc-json.log",
+        "Name": "/n3-nodered-scada",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "nodered_data:/data:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "purdue_dmz",
+            "PortBindings": {
+                "1880/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "1880"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [
+                "host.docker.internal:host-gateway"
+            ],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "nodered_data",
+                "Source": "/var/lib/docker/volumes/nodered_data/_data",
+                "Destination": "/data",
+                "Driver": "local",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": ""
+            }
+        ],
+        "Config": {
+            "Hostname": "n3-nodered-scada",
+            "Domainname": "",
+            "User": "node-red",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "1880/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/src/node-red/node_modules/.bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NODE_VERSION=24.22.3",
+                "YARN_VERSION=1.22.22",
+                "NODE_RED_VERSION=v5.0.10",
+                "NODE_PATH=/usr/src/node-red/node_modules:/data/node_modules",
+                "FLOWS=flows.json"
+            ],
+            "Cmd": null,
+            "Healthcheck": {
+                "Test": [
+                    "CMD-SHELL",
+                    "node /healthcheck.js"
+                ]
+            },
+            "Image": "nodered/node-red:latest",
+            "Volumes": null,
+            "WorkingDir": "/usr/src/node-red",
+            "Entrypoint": [
+                "./entrypoint.sh"
+            ],
+            "Labels": {
+                "authors": "Dave Conway-Jones, Nick O'Leary, James Thomas, Raymond Mouthaan",
+                "com.docker.compose.config-hash": "ae99f5d10e4567a438a31ce116e818bd9b3331512b846680f7b91811261d46ef",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:7d04c409107e3c861e19caa2bc1be9b18dfbd80ee07eb57ccc1a49bfff244dad",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "fase3-scada-hmi-oss",
+                "com.docker.compose.project.config_files": "/mnt/c/tmp/CS_OT/LAB/fase3-scada-hmi-oss/docker-compose.yml",
+                "com.docker.compose.project.working_dir": "/mnt/c/tmp/CS_OT/LAB/fase3-scada-hmi-oss",
+                "com.docker.compose.service": "n3-nodered-scada",
+                "com.docker.compose.version": "5.8.0",
+                "org.label-schema.arch": "",
+                "org.label-schema.build-date": "2026-11-17T21:23:00Z",
+                "org.label-schema.description": "Low-code programming for event-driven applications.",
+                "org.label-schema.docker.dockerfile": ".docker/Dockerfile.alpine",
+                "org.label-schema.license": "Apache-2.0",
+                "org.label-schema.name": "Node-RED",
+                "org.label-schema.url": "https://nodered.org",
+                "org.label-schema.vcs-ref": "",
+                "org.label-schema.vcs-type": "Git",
+                "org.label-schema.vcs-url": "https://github.com/node-red/node-red-docker",
+                "org.label-schema.version": "5.0.10",
+                "org.opencontainers.image.source": "https://github.com/node-red/node-red-docker"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "0c938bcfa927938e33f0f58ba0d1c5bd495c688f388709b256ada731acdc0798",
+            "SandboxKey": "/var/run/docker/netns/0c938bcfa927",
+            "Ports": {
+                "1880/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "1880"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "1880"
+                    }
+                ]
+            },
+            "Networks": {
+                "purdue_dmz": {
+                    "IPAMConfig": {
+                        "IPv4Address": "10.10.30.12"
+                    },
+                    "Links": null,
+                    "Aliases": [
+                        "n3-nodered-scada",
+                        "n3-nodered-scada"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "2bb5b200c7e127626e4fee505ab7079eeb5080e83f2653f6e30ce09060a79cf9",
+                    "EndpointID": "e09c6253309e003a1d3a7f3cc9826cb224b1eed5b04daca45bc9f22ccc6ab01a",
+                    "Gateway": "10.10.30.1",
+                    "IPAddress": "10.10.30.12",
+                    "MacAddress": "aa:23:29:24:3e:95",
+                    "IPPrefixLen": 24,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "n3-nodered-scada",
+                        "b4a8a0af8a87"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:7d04c409107e3c861e19caa2bc1be9b18dfbd80ee07eb57ccc1a49bfff244dad",
+            "size": 3518,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "3d7bc43cc83b803e53e30c9f12cef9bdd1959f14d1dee4d736a262a4f61a2c73",
+        "Created": "2026-12-13T18:10:55.626762862Z",
+        "Path": "docker-entrypoint.sh",
+        "Args": [
+            "node",
+            "main.js"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 937,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-14T08:38:16.758807741Z",
+            "FinishedAt": "2026-12-14T08:38:13.797302421Z"
+        },
+        "Image": "sha256:5c6e8d28901c1884610bb35c74e91890cb9ec921018f60d396860e5566354167",
+        "ResolvConfPath": "/var/lib/docker/containers/3d7bc43cc83b803e53e30c9f12cef9bdd1959f14d1dee4d736a262a4f61a2c73/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/3d7bc43cc83b803e53e30c9f12cef9bdd1959f14d1dee4d736a262a4f61a2c73/hostname",
+        "HostsPath": "/var/lib/docker/containers/3d7bc43cc83b803e53e30c9f12cef9bdd1959f14d1dee4d736a262a4f61a2c73/hosts",
+        "LogPath": "/var/lib/docker/containers/3d7bc43cc83b803e53e30c9f12cef9bdd1959f14d1dee4d736a262a4f61a2c73/3d7bc43cc83b803e53e30c9f12cef9bdd1959f14d1dee4d736a262a4f61a2c73-json.log",
+        "Name": "/n2-fuxa-hmi",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "fuxa_appdata:/usr/src/app/FUXA/server/_appdata:rw",
+                "fuxa_db:/usr/src/app/FUXA/server/_db:rw",
+                "fuxa_logs:/usr/src/app/FUXA/server/_logs:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "purdue_l2",
+            "PortBindings": {
+                "1881/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "1881"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [
+                "host.docker.internal:host-gateway"
+            ],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "fuxa_appdata",
+                "Source": "/var/lib/docker/volumes/fuxa_appdata/_data",
+                "Destination": "/usr/src/app/FUXA/server/_appdata",
+                "Driver": "local",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": ""
+            },
+            {
+                "Type": "volume",
+                "Name": "fuxa_db",
+                "Source": "/var/lib/docker/volumes/fuxa_db/_data",
+                "Destination": "/usr/src/app/FUXA/server/_db",
+                "Driver": "local",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": ""
+            },
+            {
+                "Type": "volume",
+                "Name": "fuxa_logs",
+                "Source": "/var/lib/docker/volumes/fuxa_logs/_data",
+                "Destination": "/usr/src/app/FUXA/server/_logs",
+                "Driver": "local",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": ""
+            }
+        ],
+        "Config": {
+            "Hostname": "n2-fuxa-hmi",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "1881/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NODE_VERSION=22.24.0",
+                "YARN_VERSION=1.22.22",
+                "NODE_ENV=production"
+            ],
+            "Cmd": [
+                "node",
+                "main.js"
+            ],
+            "Image": "frangoteam/fuxa:latest",
+            "Volumes": null,
+            "WorkingDir": "/usr/src/app/FUXA/server",
+            "Entrypoint": [
+                "docker-entrypoint.sh"
+            ],
+            "Labels": {
+                "com.docker.compose.config-hash": "e3002c2efe0cb31da1bd04afc09a8af1b9fe048368ee4980acb182d4a4368bc1",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:fe38ac714de669d3ae224d4718c118fc8500ef90342eae572edc6e91b6f8ce94",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "fase3-scada-hmi-oss",
+                "com.docker.compose.project.config_files": "/mnt/c/tmp/CS_OT/LAB/fase3-scada-hmi-oss/docker-compose.yml",
+                "com.docker.compose.project.working_dir": "/mnt/c/tmp/CS_OT/LAB/fase3-scada-hmi-oss",
+                "com.docker.compose.service": "n2-fuxa-hmi",
+                "com.docker.compose.version": "5.8.0"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "a07c61f65513805449ab171b9e79d75cf770f023964ae5cebcc7949a8cbb0527",
+            "SandboxKey": "/var/run/docker/netns/a07c61f65513",
+            "Ports": {
+                "1881/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "1881"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "1881"
+                    }
+                ]
+            },
+            "Networks": {
+                "purdue_l2": {
+                    "IPAMConfig": {
+                        "IPv4Address": "10.10.20.12"
+                    },
+                    "Links": null,
+                    "Aliases": [
+                        "n2-fuxa-hmi",
+                        "n2-fuxa-hmi"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "c614da2a4f9f1a14f6ce7d114609092e1028a91686add796e40d4c8a0896c679",
+                    "EndpointID": "ecab13f9242a17661a208756802e7101def7e5a0bda665288faae3336b82b0f7",
+                    "Gateway": "10.10.20.1",
+                    "IPAddress": "10.10.20.12",
+                    "MacAddress": "7e:16:1d:0e:1c:02",
+                    "IPPrefixLen": 24,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "n2-fuxa-hmi",
+                        "3d7bc43cc83b"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:fe38ac714de669d3ae224d4718c118fc8500ef90342eae572edc6e91b6f8ce94",
+            "size": 3152,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "c375a1e017ae3151ff7d207a5869d78298c3ed54f256d1717a1a80f87532019d",
+        "Created": "2026-12-13T18:04:45.829283827Z",
+        "Path": "python3",
+        "Args": [
+            "-u",
+            "historian_app.py"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 953,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-14T08:38:16.730354577Z",
+            "FinishedAt": "2026-12-14T08:38:13.797338078Z"
+        },
+        "Image": "sha256:f81481f5998278b6118b3ee9361c840a904b046b2797d1b0c89c79cc1e5abc6c",
+        "ResolvConfPath": "/var/lib/docker/containers/c375a1e017ae3151ff7d207a5869d78298c3ed54f256d1717a1a80f87532019d/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/c375a1e017ae3151ff7d207a5869d78298c3ed54f256d1717a1a80f87532019d/hostname",
+        "HostsPath": "/var/lib/docker/containers/c375a1e017ae3151ff7d207a5869d78298c3ed54f256d1717a1a80f87532019d/hosts",
+        "LogPath": "/var/lib/docker/containers/c375a1e017ae3151ff7d207a5869d78298c3ed54f256d1717a1a80f87532019d/c375a1e017ae3151ff7d207a5869d78298c3ed54f256d1717a1a80f87532019d-json.log",
+        "Name": "/n3-historian-sim",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "fase3_historian_data:/data:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "purdue_dmz",
+            "PortBindings": {
+                "8082/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "8082"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [
+                "host.docker.internal:host-gateway"
+            ],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "fase3_historian_data",
+                "Source": "/var/lib/docker/volumes/fase3_historian_data/_data",
+                "Destination": "/data",
+                "Driver": "local",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": ""
+            }
+        ],
+        "Config": {
+            "Hostname": "n3-historian-sim",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "8082/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "DB_PATH=/data/historian.sqlite",
+                "HIST_PORT=8082",
+                "PLC_HOST=host.docker.internal",
+                "PLC_PORT=502",
+                "POLL_SEC=5",
+                "UNIT_ID=1",
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.12.16",
+                "PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c"
+            ],
+            "Cmd": [
+                "python3",
+                "-u",
+                "historian_app.py"
+            ],
+            "Image": "fase3-supervision-historizacion-n3-historian-sim",
+            "Volumes": null,
+            "WorkingDir": "/app",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "03c2a2adc2ddb4a50f62b07071e1b23f666ccd0eda59ac1e6d3412eb215715c7",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:82cab7392d6cd5f5f8b49a00563d7575381436d21f494cf427633cbb05e01d4d",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "fase3-supervision-historizacion",
+                "com.docker.compose.project.config_files": "/mnt/c/tmp/CS_OT/LAB/fase3-supervision-historizacion/docker-compose.yml",
+                "com.docker.compose.project.working_dir": "/mnt/c/tmp/CS_OT/LAB/fase3-supervision-historizacion",
+                "com.docker.compose.replace": "n3-historian-sim",
+                "com.docker.compose.service": "n3-historian-sim",
+                "com.docker.compose.version": "5.8.0"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "d78cee04737ba717f0b02f10e62362ffe621c3356d1c03cac12597ce74f30c2c",
+            "SandboxKey": "/var/run/docker/netns/d78cee04737b",
+            "Ports": {
+                "8082/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "8082"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "8082"
+                    }
+                ]
+            },
+            "Networks": {
+                "purdue_dmz": {
+                    "IPAMConfig": {
+                        "IPv4Address": "10.10.30.11"
+                    },
+                    "Links": null,
+                    "Aliases": [
+                        "n3-historian-sim",
+                        "n3-historian-sim"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "2bb5b200c7e127626e4fee505ab7079eeb5080e83f2653f6e30ce09060a79cf9",
+                    "EndpointID": "eb8cde40cf81faed0ff07afa95c60b093c9a77f49d297e6b76b5ddf0995cd1ba",
+                    "Gateway": "10.10.30.1",
+                    "IPAddress": "10.10.30.11",
+                    "MacAddress": "72:46:7a:4e:b1:d1",
+                    "IPPrefixLen": 24,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "n3-historian-sim",
+                        "c375a1e017ae"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:82cab7392d6cd5f5f8b49a00563d7575381436d21f494cf427633cbb05e01d4d",
+            "size": 1623,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "c6e3275fd053afda36af61e8ebd9483298cde15edfa02bf20eeb6bdff93dfe3d",
+        "Created": "2026-12-13T18:04:45.788663441Z",
+        "Path": "python3",
+        "Args": [
+            "-u",
+            "hmi_app.py"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 930,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-14T08:38:16.733605276Z",
+            "FinishedAt": "2026-12-14T08:38:13.797007419Z"
+        },
+        "Image": "sha256:2cb333c18c0edfc07247db913362312076ab813adee9656451b0081735ca467c",
+        "ResolvConfPath": "/var/lib/docker/containers/c6e3275fd053afda36af61e8ebd9483298cde15edfa02bf20eeb6bdff93dfe3d/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/c6e3275fd053afda36af61e8ebd9483298cde15edfa02bf20eeb6bdff93dfe3d/hostname",
+        "HostsPath": "/var/lib/docker/containers/c6e3275fd053afda36af61e8ebd9483298cde15edfa02bf20eeb6bdff93dfe3d/hosts",
+        "LogPath": "/var/lib/docker/containers/c6e3275fd053afda36af61e8ebd9483298cde15edfa02bf20eeb6bdff93dfe3d/c6e3275fd053afda36af61e8ebd9483298cde15edfa02bf20eeb6bdff93dfe3d-json.log",
+        "Name": "/n2-hmi-sim",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "purdue_l2",
+            "PortBindings": {
+                "8081/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "8081"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [
+                "host.docker.internal:host-gateway"
+            ],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "n2-hmi-sim",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "8081/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "HMI_PORT=8081",
+                "PLC_HOST=host.docker.internal",
+                "PLC_PORT=502",
+                "UNIT_ID=1",
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.12.16",
+                "PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c"
+            ],
+            "Cmd": [
+                "python3",
+                "-u",
+                "hmi_app.py"
+            ],
+            "Image": "fase3-supervision-historizacion-n2-hmi-sim",
+            "Volumes": null,
+            "WorkingDir": "/app",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "cf8a2a8b04439f210c855a9c3b595d4635fd58f876365b545917c868dfab3eb5",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:0e8754812fb1f4acc631387fde10c9b931c24406e8a9f43f1ed8cff137750af0",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "fase3-supervision-historizacion",
+                "com.docker.compose.project.config_files": "/mnt/c/tmp/CS_OT/LAB/fase3-supervision-historizacion/docker-compose.yml",
+                "com.docker.compose.project.working_dir": "/mnt/c/tmp/CS_OT/LAB/fase3-supervision-historizacion",
+                "com.docker.compose.replace": "n2-hmi-sim",
+                "com.docker.compose.service": "n2-hmi-sim",
+                "com.docker.compose.version": "5.8.0"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "3cedac8cef936fc1b43648b0c101b4ee941e2ef0bf1485e4d1bfe013bb353671",
+            "SandboxKey": "/var/run/docker/netns/3cedac8cef93",
+            "Ports": {
+                "8081/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "8081"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "8081"
+                    }
+                ]
+            },
+            "Networks": {
+                "purdue_l2": {
+                    "IPAMConfig": {
+                        "IPv4Address": "10.10.20.11"
+                    },
+                    "Links": null,
+                    "Aliases": [
+                        "n2-hmi-sim",
+                        "n2-hmi-sim"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "c614da2a4f9f1a14f6ce7d114609092e1028a91686add796e40d4c8a0896c679",
+                    "EndpointID": "a29ce91e00253620e6adafb041b29846073ad9bb041082b02c14c4c273994c33",
+                    "Gateway": "10.10.20.1",
+                    "IPAddress": "10.10.20.11",
+                    "MacAddress": "f2:41:a7:34:60:61",
+                    "IPPrefixLen": 24,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "n2-hmi-sim",
+                        "c6e3275fd053"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:0e8754812fb1f4acc631387fde10c9b931c24406e8a9f43f1ed8cff137750af0",
+            "size": 1623,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "4eeddc3dd20b8ed6132c27aa2a5317cb9a0bec398f56d882730ef92b63356910",
+        "Created": "2026-12-13T18:04:11.711692356Z",
+        "Path": "python3",
+        "Args": [
+            "-u",
+            "n1_plc_sim.py"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 2461,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-14T08:42:46.438082849Z",
+            "FinishedAt": "2026-12-14T08:38:13.797275541Z"
+        },
+        "Image": "sha256:940d695997b90f7c87223b9661e034718df13f1e3ea3c958b3031f0460d833a2",
+        "ResolvConfPath": "/var/lib/docker/containers/4eeddc3dd20b8ed6132c27aa2a5317cb9a0bec398f56d882730ef92b63356910/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/4eeddc3dd20b8ed6132c27aa2a5317cb9a0bec398f56d882730ef92b63356910/hostname",
+        "HostsPath": "/var/lib/docker/containers/4eeddc3dd20b8ed6132c27aa2a5317cb9a0bec398f56d882730ef92b63356910/hosts",
+        "LogPath": "/var/lib/docker/containers/4eeddc3dd20b8ed6132c27aa2a5317cb9a0bec398f56d882730ef92b63356910/4eeddc3dd20b8ed6132c27aa2a5317cb9a0bec398f56d882730ef92b63356910-json.log",
+        "Name": "/n1-plc-sim",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "purdue_l1",
+            "PortBindings": {
+                "502/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "502"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "n1-plc-sim",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "502/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.12.16",
+                "PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c"
+            ],
+            "Cmd": [
+                "python3",
+                "-u",
+                "n1_plc_sim.py"
+            ],
+            "Image": "ot-gemelo-fase2:latest",
+            "Volumes": null,
+            "WorkingDir": "/app",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "39b21a68d995e8a97c37fc632dec690fad1a529477224be4cad796b3145d3e01",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:f2ee237a334b973daac8a9de65dee01ed092bda38c2075ace5fe8161a9d47dd8",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "ot_gemelo_fase2",
+                "com.docker.compose.project.config_files": "/mnt/c/tmp/CS_OT/LAB/fase2-control-campo/docker-compose.yml",
+                "com.docker.compose.project.working_dir": "/mnt/c/tmp/CS_OT/LAB/fase2-control-campo",
+                "com.docker.compose.replace": "n1-plc-sim",
+                "com.docker.compose.service": "n1-plc-sim",
+                "com.docker.compose.version": "5.8.0"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "4eb6ac91fe25219e6dd378851474c23d70f297afb2a3d51c8d72ffcf2f694f1c",
+            "SandboxKey": "/var/run/docker/netns/4eb6ac91fe25",
+            "Ports": {
+                "502/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "502"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "502"
+                    }
+                ]
+            },
+            "Networks": {
+                "purdue_l1": {
+                    "IPAMConfig": {
+                        "IPv4Address": "10.10.10.11"
+                    },
+                    "Links": null,
+                    "Aliases": [
+                        "n1-plc-sim",
+                        "n1-plc-sim"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "69b576663f16ca8f21e24a7051811dd590f74eb9e09c6c24912258898f5f7d6b",
+                    "EndpointID": "977a7dd0187a8131b05ecb9e2a308f7ce0f831a9c371c059f0a53f02e133a943",
+                    "Gateway": "10.10.10.1",
+                    "IPAddress": "10.10.10.11",
+                    "MacAddress": "d2:0f:3f:e8:e4:cb",
+                    "IPPrefixLen": 24,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "n1-plc-sim",
+                        "4eeddc3dd20b"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:f2ee237a334b973daac8a9de65dee01ed092bda38c2075ace5fe8161a9d47dd8",
+            "size": 1623,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "76946179adf319c2f17927a70c1c312aa388ecbd8fce8434c5b9c86a1736293e",
+        "Created": "2026-12-13T17:38:02.924334952Z",
+        "Path": "/usr/bin/dumb-init",
+        "Args": [
+            "--",
+            "node",
+            "server/server.js"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 939,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-14T08:38:16.75325946Z",
+            "FinishedAt": "2026-12-14T08:37:43.901225247Z",
+            "Health": {
+                "Status": "healthy",
+                "FailingStreak": 0,
+                "Log": [
+                    {
+                        "Start": "2026-12-14T08:59:30.006394113Z",
+                        "End": "2026-12-14T08:59:30.091682185Z",
+                        "ExitCode": 0,
+                        "Output": "2026/12/14 08:59:30 Checking http://127.0.0.1:3001\n2026/12/14 08:59:30 Health Check OK [Res Code: 200]\n"
+                    },
+                    {
+                        "Start": "2026-12-14T09:00:30.09269012Z",
+                        "End": "2026-12-14T09:00:30.190371032Z",
+                        "ExitCode": 0,
+                        "Output": "2026/12/14 09:00:30 Checking http://127.0.0.1:3001\n2026/12/14 09:00:30 Health Check OK [Res Code: 200]\n"
+                    },
+                    {
+                        "Start": "2026-12-14T09:01:30.19153493Z",
+                        "End": "2026-12-14T09:01:30.285413871Z",
+                        "ExitCode": 0,
+                        "Output": "2026/12/14 09:01:30 Checking http://127.0.0.1:3001\n2026/12/14 09:01:30 Health Check OK [Res Code: 200]\n"
+                    },
+                    {
+                        "Start": "2026-12-14T09:02:30.286633239Z",
+                        "End": "2026-12-14T09:02:30.406814958Z",
+                        "ExitCode": 0,
+                        "Output": "2026/12/14 09:02:30 Checking http://127.0.0.1:3001\n2026/12/14 09:02:30 Health Check OK [Res Code: 200]\n"
+                    },
+                    {
+                        "Start": "2026-12-14T09:03:30.408702176Z",
+                        "End": "2026-12-14T09:03:30.505991782Z",
+                        "ExitCode": 0,
+                        "Output": "2026/12/14 09:03:30 Checking http://127.0.0.1:3001\n2026/12/14 09:03:30 Health Check OK [Res Code: 200]\n"
+                    }
+                ]
+            }
+        },
+        "Image": "sha256:d4cc60d8f4f2b103425ae4206ddbb2f2cc8f01b3280c7b9f9b4f1a5dc9eb279e",
+        "ResolvConfPath": "/var/lib/docker/containers/76946179adf319c2f17927a70c1c312aa388ecbd8fce8434c5b9c86a1736293e/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/76946179adf319c2f17927a70c1c312aa388ecbd8fce8434c5b9c86a1736293e/hostname",
+        "HostsPath": "/var/lib/docker/containers/76946179adf319c2f17927a70c1c312aa388ecbd8fce8434c5b9c86a1736293e/hosts",
+        "LogPath": "/var/lib/docker/containers/76946179adf319c2f17927a70c1c312aa388ecbd8fce8434c5b9c86a1736293e/76946179adf319c2f17927a70c1c312aa388ecbd8fce8434c5b9c86a1736293e-json.log",
+        "Name": "/n3-uptime-kuma",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": [
+                "fase1_uptime_kuma_data:/app/data:rw"
+            ],
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "purdue_dmz",
+            "PortBindings": {
+                "3001/tcp": [
+                    {
+                        "HostIp": "",
+                        "HostPort": "3001"
+                    }
+                ]
+            },
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [
+            {
+                "Type": "volume",
+                "Name": "fase1_uptime_kuma_data",
+                "Source": "/var/lib/docker/volumes/fase1_uptime_kuma_data/_data",
+                "Destination": "/app/data",
+                "Driver": "local",
+                "Mode": "rw",
+                "RW": true,
+                "Propagation": ""
+            }
+        ],
+        "Config": {
+            "Hostname": "n3-uptime-kuma",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "ExposedPorts": {
+                "3001/tcp": {}
+            },
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "NODE_VERSION=22.23.5",
+                "YARN_VERSION=1.22.22",
+                "UPTIME_KUMA_ENABLE_EMBEDDED_MARIADB=1",
+                "UPTIME_KUMA_IS_CONTAINER=1"
+            ],
+            "Cmd": [
+                "node",
+                "server/server.js"
+            ],
+            "Healthcheck": {
+                "Test": [
+                    "CMD-SHELL",
+                    "extra/healthcheck"
+                ],
+                "Interval": 60000000000,
+                "Timeout": 30000000000,
+                "StartPeriod": 180000000000,
+                "Retries": 5
+            },
+            "Image": "louislam/uptime-kuma:2",
+            "Volumes": null,
+            "WorkingDir": "/app",
+            "Entrypoint": [
+                "/usr/bin/dumb-init",
+                "--"
+            ],
+            "Labels": {
+                "com.docker.compose.config-hash": "c0163bf98d060b634ef528efb89683448eeca842bb9d7e3130951f843e220297",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:42cb991ea7745dfe700576731794746bc625b7a694ebd2eb0c7e75cd3c120a2f",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "ot_gemelo_fase1",
+                "com.docker.compose.project.config_files": "/mnt/c/tmp/CS_OT/LAB/fase1-infra-purdue/docker-compose.yml",
+                "com.docker.compose.project.working_dir": "/mnt/c/tmp/CS_OT/LAB/fase1-infra-purdue",
+                "com.docker.compose.service": "n3-uptime-kuma",
+                "com.docker.compose.version": "5.8.0",
+                "org.opencontainers.image.source": "https://github.com/louislam/uptime-kuma"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "991807e68a26b2b5b413cfcef246b75687c554aaf83385191fe8226f27fbe697",
+            "SandboxKey": "/var/run/docker/netns/991807e68a26",
+            "Ports": {
+                "3001/tcp": [
+                    {
+                        "HostIp": "0.0.0.0",
+                        "HostPort": "3001"
+                    },
+                    {
+                        "HostIp": "::",
+                        "HostPort": "3001"
+                    }
+                ]
+            },
+            "Networks": {
+                "purdue_dmz": {
+                    "IPAMConfig": {
+                        "IPv4Address": "10.10.30.30"
+                    },
+                    "Links": null,
+                    "Aliases": [
+                        "n3-uptime-kuma",
+                        "n3-uptime-kuma"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "2bb5b200c7e127626e4fee505ab7079eeb5080e83f2653f6e30ce09060a79cf9",
+                    "EndpointID": "afef89b9b277af8ed7ed1dfb6ff6ab124aa6b007196242fb0f8eca1cf70f4876",
+                    "Gateway": "10.10.30.1",
+                    "IPAddress": "10.10.30.30",
+                    "MacAddress": "4a:0b:e6:a2:66:90",
+                    "IPPrefixLen": 24,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "n3-uptime-kuma",
+                        "76946179adf3"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:42cb991ea7745dfe700576731794746bc625b7a694ebd2eb0c7e75cd3c120a2f",
+            "size": 3156,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "fb7a1adbbe58f1d5dff5d90d4b591547f596e4a6be9d94ef76dd86b82ead4e61",
+        "Created": "2026-12-13T17:34:37.951108541Z",
+        "Path": "python3",
+        "Args": [
+            "-u",
+            "z0_sensores_sim.py"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 2574,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-14T08:42:47.858821211Z",
+            "FinishedAt": "2026-12-14T08:38:13.798268244Z"
+        },
+        "Image": "sha256:940d695997b90f7c87223b9661e034718df13f1e3ea3c958b3031f0460d833a2",
+        "ResolvConfPath": "/var/lib/docker/containers/fb7a1adbbe58f1d5dff5d90d4b591547f596e4a6be9d94ef76dd86b82ead4e61/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/fb7a1adbbe58f1d5dff5d90d4b591547f596e4a6be9d94ef76dd86b82ead4e61/hostname",
+        "HostsPath": "/var/lib/docker/containers/fb7a1adbbe58f1d5dff5d90d4b591547f596e4a6be9d94ef76dd86b82ead4e61/hosts",
+        "LogPath": "/var/lib/docker/containers/fb7a1adbbe58f1d5dff5d90d4b591547f596e4a6be9d94ef76dd86b82ead4e61/fb7a1adbbe58f1d5dff5d90d4b591547f596e4a6be9d94ef76dd86b82ead4e61-json.log",
+        "Name": "/z0-sensores-sim",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "purdue_l1",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "z0-sensores-sim",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PLC_HOST=10.10.10.11",
+                "PLC_PORT=502",
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.12.16",
+                "PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c"
+            ],
+            "Cmd": [
+                "python3",
+                "-u",
+                "z0_sensores_sim.py"
+            ],
+            "Image": "ot-gemelo-fase2:latest",
+            "Volumes": null,
+            "WorkingDir": "/app",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "4bde9f94d6a68dbd395fa461e7dfcafeb11648aa478376abc5bc7716cbde856d",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "n1-plc-sim:service_started:false",
+                "com.docker.compose.image": "sha256:f2ee237a334b973daac8a9de65dee01ed092bda38c2075ace5fe8161a9d47dd8",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "ot_gemelo_fase2",
+                "com.docker.compose.project.config_files": "/mnt/c/tmp/CS_OT/LAB/fase2-control-campo/docker-compose.yml",
+                "com.docker.compose.project.working_dir": "/mnt/c/tmp/CS_OT/LAB/fase2-control-campo",
+                "com.docker.compose.replace": "z0-sensores-sim",
+                "com.docker.compose.service": "z0-sensores-sim",
+                "com.docker.compose.version": "5.8.0"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "ff027796a98de3fbaddb9dd76ebce1ecef492a77aa301670d246c7fa192928dd",
+            "SandboxKey": "/var/run/docker/netns/ff027796a98d",
+            "Ports": {},
+            "Networks": {
+                "purdue_l1": {
+                    "IPAMConfig": {
+                        "IPv4Address": "10.10.10.15"
+                    },
+                    "Links": null,
+                    "Aliases": [
+                        "z0-sensores-sim",
+                        "z0-sensores-sim"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "69b576663f16ca8f21e24a7051811dd590f74eb9e09c6c24912258898f5f7d6b",
+                    "EndpointID": "b35a028c8f7cb56bf62cf471e2d4afda4afc8893009f9d430e8d71782b576b7f",
+                    "Gateway": "10.10.10.1",
+                    "IPAddress": "10.10.10.15",
+                    "MacAddress": "9a:5a:79:48:13:24",
+                    "IPPrefixLen": 24,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "z0-sensores-sim",
+                        "fb7a1adbbe58"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:f2ee237a334b973daac8a9de65dee01ed092bda38c2075ace5fe8161a9d47dd8",
+            "size": 1623,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "06b07b47efb893d181d63b724041c586e9bb4497a3d467f2cfcf4ec547fe8c3f",
+        "Created": "2026-12-13T17:34:37.949813299Z",
+        "Path": "python3",
+        "Args": [
+            "-u",
+            "z0_actuadores_sim.py"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 2664,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-14T08:42:49.205069843Z",
+            "FinishedAt": "2026-12-14T08:38:13.79732861Z"
+        },
+        "Image": "sha256:940d695997b90f7c87223b9661e034718df13f1e3ea3c958b3031f0460d833a2",
+        "ResolvConfPath": "/var/lib/docker/containers/06b07b47efb893d181d63b724041c586e9bb4497a3d467f2cfcf4ec547fe8c3f/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/06b07b47efb893d181d63b724041c586e9bb4497a3d467f2cfcf4ec547fe8c3f/hostname",
+        "HostsPath": "/var/lib/docker/containers/06b07b47efb893d181d63b724041c586e9bb4497a3d467f2cfcf4ec547fe8c3f/hosts",
+        "LogPath": "/var/lib/docker/containers/06b07b47efb893d181d63b724041c586e9bb4497a3d467f2cfcf4ec547fe8c3f/06b07b47efb893d181d63b724041c586e9bb4497a3d467f2cfcf4ec547fe8c3f-json.log",
+        "Name": "/z0-actuadores-sim",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "purdue_l1",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": null,
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "z0-actuadores-sim",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PLC_HOST=10.10.10.11",
+                "PLC_PORT=502",
+                "PATH=/usr/local/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+                "LANG=C.UTF-8",
+                "GPG_KEY=7169605F62C751356D054A26A821E680E5FA6305",
+                "PYTHON_VERSION=3.12.16",
+                "PYTHON_SHA256=b5796915dc45ff745cfb4e990a7e7c93d6f546328a102ce31448d69ebc37575c"
+            ],
+            "Cmd": [
+                "python3",
+                "-u",
+                "z0_actuadores_sim.py"
+            ],
+            "Image": "ot-gemelo-fase2:latest",
+            "Volumes": null,
+            "WorkingDir": "/app",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "2c5b30bd546e7a30518c964ca70f4bf442a2bc774b7993d96e7b814c478f5c5b",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "n1-plc-sim:service_started:false",
+                "com.docker.compose.image": "sha256:f2ee237a334b973daac8a9de65dee01ed092bda38c2075ace5fe8161a9d47dd8",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "ot_gemelo_fase2",
+                "com.docker.compose.project.config_files": "/mnt/c/tmp/CS_OT/LAB/fase2-control-campo/docker-compose.yml",
+                "com.docker.compose.project.working_dir": "/mnt/c/tmp/CS_OT/LAB/fase2-control-campo",
+                "com.docker.compose.replace": "z0-actuadores-sim",
+                "com.docker.compose.service": "z0-actuadores-sim",
+                "com.docker.compose.version": "5.8.0"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "91ff872011c6cc30c4d99a1f2ad5115eaf41760c47fb94e388b00b1af7748daa",
+            "SandboxKey": "/var/run/docker/netns/91ff872011c6",
+            "Ports": {},
+            "Networks": {
+                "purdue_l1": {
+                    "IPAMConfig": {
+                        "IPv4Address": "10.10.10.16"
+                    },
+                    "Links": null,
+                    "Aliases": [
+                        "z0-actuadores-sim",
+                        "z0-actuadores-sim"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "69b576663f16ca8f21e24a7051811dd590f74eb9e09c6c24912258898f5f7d6b",
+                    "EndpointID": "a0da9cf2ec8eb299e4fb2f52bede2786088ff17888c09e77ca072fb384b1494f",
+                    "Gateway": "10.10.10.1",
+                    "IPAddress": "10.10.10.16",
+                    "MacAddress": "6e:e5:5e:cd:ac:97",
+                    "IPPrefixLen": 24,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "z0-actuadores-sim",
+                        "06b07b47efb8"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:f2ee237a334b973daac8a9de65dee01ed092bda38c2075ace5fe8161a9d47dd8",
+            "size": 1623,
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "a1a5ef6acf7766adb26cff03e753b0600dad6b70a5c4faec422fe15e426e7b5c",
+        "Created": "2026-12-13T17:27:45.424154281Z",
+        "Path": "sh",
+        "Args": [
+            "-c",
+            "apk add --no-cache iproute2 >/dev/null 2>&1 && ip route replace default via 10.10.10.254 && sleep infinity"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 2728,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-14T08:42:50.482060614Z",
+            "FinishedAt": "2026-12-14T08:38:13.797097708Z"
+        },
+        "Image": "sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc",
+        "ResolvConfPath": "/var/lib/docker/containers/a1a5ef6acf7766adb26cff03e753b0600dad6b70a5c4faec422fe15e426e7b5c/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/a1a5ef6acf7766adb26cff03e753b0600dad6b70a5c4faec422fe15e426e7b5c/hostname",
+        "HostsPath": "/var/lib/docker/containers/a1a5ef6acf7766adb26cff03e753b0600dad6b70a5c4faec422fe15e426e7b5c/hosts",
+        "LogPath": "/var/lib/docker/containers/a1a5ef6acf7766adb26cff03e753b0600dad6b70a5c4faec422fe15e426e7b5c/a1a5ef6acf7766adb26cff03e753b0600dad6b70a5c4faec422fe15e426e7b5c-json.log",
+        "Name": "/z0-celda-proceso",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "purdue_l1",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": [
+                "CAP_NET_ADMIN"
+            ],
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "z0-celda-proceso",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PLANTA_ACTIVOS=SENSOR_CAUDAL_FT101,SENSOR_PRESION_PT102,SENSOR_NIVEL_LT103,MOTOR_BOMBA_M101_VFD,VALVULA_DOSIFICACION_XV104",
+                "PURDUE_LEVEL=Z0",
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Cmd": [
+                "sh",
+                "-c",
+                "apk add --no-cache iproute2 >/dev/null 2>&1 && ip route replace default via 10.10.10.254 && sleep infinity"
+            ],
+            "Image": "alpine:3.20",
+            "Volumes": null,
+            "WorkingDir": "/",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "251d0df1fb3bdbb43a8df5b18c311dc402f339347c689193ae75880caf05de4d",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:c64c687cbea9300178b30c95835354e34c4e4febc4badfe27102879de0483b5e",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "ot_gemelo_fase1",
+                "com.docker.compose.project.config_files": "/mnt/c/tmp/CS_OT/LAB/fase1-infra-purdue/docker-compose.yml",
+                "com.docker.compose.project.working_dir": "/mnt/c/tmp/CS_OT/LAB/fase1-infra-purdue",
+                "com.docker.compose.service": "z0-celda-proceso",
+                "com.docker.compose.version": "5.8.0"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "364f7f992d6b21bca238aeab7342fc1bf2f2a0631138df614a295db981c7ffc8",
+            "SandboxKey": "/var/run/docker/netns/364f7f992d6b",
+            "Ports": {},
+            "Networks": {
+                "purdue_l1": {
+                    "IPAMConfig": {
+                        "IPv4Address": "10.10.10.5"
+                    },
+                    "Links": null,
+                    "Aliases": [
+                        "z0-celda-proceso",
+                        "z0-celda-proceso"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "69b576663f16ca8f21e24a7051811dd590f74eb9e09c6c24912258898f5f7d6b",
+                    "EndpointID": "73268e3acff5ef4e1a2d7f384b362f4041e88c250c7f5eed00cba8b9e4a16b8c",
+                    "Gateway": "10.10.10.1",
+                    "IPAddress": "10.10.10.5",
+                    "MacAddress": "de:51:85:f0:1b:6e",
+                    "IPPrefixLen": 24,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "z0-celda-proceso",
+                        "a1a5ef6acf77"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:c64c687cbea9300178b30c95835354e34c4e4febc4badfe27102879de0483b5e",
+            "size": 1023,
+            "annotations": {
+                "com.docker.official-images.bashbrew.arch": "amd64",
+                "org.opencontainers.image.base.name": "scratch",
+                "org.opencontainers.image.created": "2026-04-16T23:53:23Z",
+                "org.opencontainers.image.revision": "0db70ae354ee747109ce0b9a0cfbcd3c907bc822",
+                "org.opencontainers.image.source": "https://github.com/alpinelinux/docker-alpine.git#0db70ae354ee747109ce0b9a0cfbcd3c907bc822:x86_64",
+                "org.opencontainers.image.url": "https://hub.docker.com/_/alpine",
+                "org.opencontainers.image.version": "3.20.10"
+            },
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "83461dc20ba9b58cc5f2ef48ce48c3817875a1bac00be25884aa2ef4c60f3942",
+        "Created": "2026-12-13T17:27:45.424110549Z",
+        "Path": "sh",
+        "Args": [
+            "-c",
+            "apk add --no-cache iproute2 >/dev/null 2>&1 && ip route replace default via 10.10.20.254 && sleep infinity"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 2791,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-14T08:42:50.877071108Z",
+            "FinishedAt": "2026-12-14T08:38:13.798288753Z"
+        },
+        "Image": "sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc",
+        "ResolvConfPath": "/var/lib/docker/containers/83461dc20ba9b58cc5f2ef48ce48c3817875a1bac00be25884aa2ef4c60f3942/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/83461dc20ba9b58cc5f2ef48ce48c3817875a1bac00be25884aa2ef4c60f3942/hostname",
+        "HostsPath": "/var/lib/docker/containers/83461dc20ba9b58cc5f2ef48ce48c3817875a1bac00be25884aa2ef4c60f3942/hosts",
+        "LogPath": "/var/lib/docker/containers/83461dc20ba9b58cc5f2ef48ce48c3817875a1bac00be25884aa2ef4c60f3942/83461dc20ba9b58cc5f2ef48ce48c3817875a1bac00be25884aa2ef4c60f3942-json.log",
+        "Name": "/n2-eng-workstation",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "purdue_l2",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": [
+                "CAP_NET_ADMIN"
+            ],
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "n2-eng-workstation",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Cmd": [
+                "sh",
+                "-c",
+                "apk add --no-cache iproute2 >/dev/null 2>&1 && ip route replace default via 10.10.20.254 && sleep infinity"
+            ],
+            "Image": "alpine:3.20",
+            "Volumes": null,
+            "WorkingDir": "/",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "ab17d5ebcbda9bc449c8e3bd2de8a9bb60b38fc27ace9ce095e7ee3be732fc3e",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:c64c687cbea9300178b30c95835354e34c4e4febc4badfe27102879de0483b5e",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "ot_gemelo_fase1",
+                "com.docker.compose.project.config_files": "/mnt/c/tmp/CS_OT/LAB/fase1-infra-purdue/docker-compose.yml",
+                "com.docker.compose.project.working_dir": "/mnt/c/tmp/CS_OT/LAB/fase1-infra-purdue",
+                "com.docker.compose.service": "n2-eng-workstation",
+                "com.docker.compose.version": "5.8.0"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "2ae593dd56f92994fbe74a851d5f268b2a9625f2ff7288fa257e31bcd83bd11e",
+            "SandboxKey": "/var/run/docker/netns/2ae593dd56f9",
+            "Ports": {},
+            "Networks": {
+                "purdue_l2": {
+                    "IPAMConfig": {
+                        "IPv4Address": "10.10.20.20"
+                    },
+                    "Links": null,
+                    "Aliases": [
+                        "n2-eng-workstation",
+                        "n2-eng-workstation"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "c614da2a4f9f1a14f6ce7d114609092e1028a91686add796e40d4c8a0896c679",
+                    "EndpointID": "1e0299c301e3abfcc8b94ea257819dfe38989c3e83a0005b53c70ae05649e887",
+                    "Gateway": "10.10.20.1",
+                    "IPAddress": "10.10.20.20",
+                    "MacAddress": "4e:48:2c:53:1d:82",
+                    "IPPrefixLen": 24,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "n2-eng-workstation",
+                        "83461dc20ba9"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:c64c687cbea9300178b30c95835354e34c4e4febc4badfe27102879de0483b5e",
+            "size": 1023,
+            "annotations": {
+                "com.docker.official-images.bashbrew.arch": "amd64",
+                "org.opencontainers.image.base.name": "scratch",
+                "org.opencontainers.image.created": "2026-04-16T23:53:23Z",
+                "org.opencontainers.image.revision": "0db70ae354ee747109ce0b9a0cfbcd3c907bc822",
+                "org.opencontainers.image.source": "https://github.com/alpinelinux/docker-alpine.git#0db70ae354ee747109ce0b9a0cfbcd3c907bc822:x86_64",
+                "org.opencontainers.image.url": "https://hub.docker.com/_/alpine",
+                "org.opencontainers.image.version": "3.20.10"
+            },
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "d565a2152427113ee3978f1a104bea3afa18e8f1bcbd70096cec6a31c59fb21a",
+        "Created": "2026-12-13T17:27:45.424084751Z",
+        "Path": "sh",
+        "Args": [
+            "-c",
+            "apk add --no-cache iptables iproute2 tcpdump >/dev/null 2>&1 && sleep infinity"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 2326,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-14T08:42:42.580884661Z",
+            "FinishedAt": "2026-12-14T08:38:13.797260423Z"
+        },
+        "Image": "sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc",
+        "ResolvConfPath": "/var/lib/docker/containers/d565a2152427113ee3978f1a104bea3afa18e8f1bcbd70096cec6a31c59fb21a/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/d565a2152427113ee3978f1a104bea3afa18e8f1bcbd70096cec6a31c59fb21a/hostname",
+        "HostsPath": "/var/lib/docker/containers/d565a2152427113ee3978f1a104bea3afa18e8f1bcbd70096cec6a31c59fb21a/hosts",
+        "LogPath": "/var/lib/docker/containers/d565a2152427113ee3978f1a104bea3afa18e8f1bcbd70096cec6a31c59fb21a/d565a2152427113ee3978f1a104bea3afa18e8f1bcbd70096cec6a31c59fb21a-json.log",
+        "Name": "/gw-purdue-fw",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "purdue_dmz",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": [
+                "CAP_NET_ADMIN",
+                "CAP_NET_RAW"
+            ],
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Sysctls": {
+                "net.ipv4.ip_forward": "1"
+            },
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "gw-purdue-fw",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Cmd": [
+                "sh",
+                "-c",
+                "apk add --no-cache iptables iproute2 tcpdump >/dev/null 2>&1 && sleep infinity"
+            ],
+            "Image": "alpine:3.20",
+            "Volumes": null,
+            "WorkingDir": "/",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "02b5311cd86fc30d8e978c113c9f98af2503ccbdbd527887e8c64de30ac9db8d",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:c64c687cbea9300178b30c95835354e34c4e4febc4badfe27102879de0483b5e",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "ot_gemelo_fase1",
+                "com.docker.compose.project.config_files": "/mnt/c/tmp/CS_OT/LAB/fase1-infra-purdue/docker-compose.yml",
+                "com.docker.compose.project.working_dir": "/mnt/c/tmp/CS_OT/LAB/fase1-infra-purdue",
+                "com.docker.compose.service": "gw-purdue-fw",
+                "com.docker.compose.version": "5.8.0"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "99a5854bac2135ad6e8730759c2b6ebede1a9cd3acae14475d84287816c28cc9",
+            "SandboxKey": "/var/run/docker/netns/99a5854bac21",
+            "Ports": {},
+            "Networks": {
+                "purdue_dmz": {
+                    "IPAMConfig": {
+                        "IPv4Address": "10.10.30.254"
+                    },
+                    "Links": null,
+                    "Aliases": [
+                        "gw-purdue-fw",
+                        "gw-purdue-fw"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "2bb5b200c7e127626e4fee505ab7079eeb5080e83f2653f6e30ce09060a79cf9",
+                    "EndpointID": "e27d4d9678e65537d9807e8fcd137ae505b27b46fdef5cbcfd279acb9470e69b",
+                    "Gateway": "10.10.30.1",
+                    "IPAddress": "10.10.30.254",
+                    "MacAddress": "ee:c9:ff:7a:ad:61",
+                    "IPPrefixLen": 24,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "gw-purdue-fw",
+                        "d565a2152427"
+                    ]
+                },
+                "purdue_it": {
+                    "IPAMConfig": {
+                        "IPv4Address": "10.10.40.254"
+                    },
+                    "Links": null,
+                    "Aliases": [
+                        "gw-purdue-fw",
+                        "gw-purdue-fw"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "47b17af32751f28ee73d4e112984c7c5dd1af1427f2f8a5f5a1b6e42bfc11f55",
+                    "EndpointID": "bdf5128fb69694422797208bf78ff4062d010f54bf6e7d5450eb9f69a31cc14c",
+                    "Gateway": "10.10.40.1",
+                    "IPAddress": "10.10.40.254",
+                    "MacAddress": "d2:44:73:56:fd:08",
+                    "IPPrefixLen": 24,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "gw-purdue-fw",
+                        "d565a2152427"
+                    ]
+                },
+                "purdue_l1": {
+                    "IPAMConfig": {
+                        "IPv4Address": "10.10.10.254"
+                    },
+                    "Links": null,
+                    "Aliases": [
+                        "gw-purdue-fw",
+                        "gw-purdue-fw"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "69b576663f16ca8f21e24a7051811dd590f74eb9e09c6c24912258898f5f7d6b",
+                    "EndpointID": "29f55707fa90951f622fd2be4f16d071a83194bce77c7eab8ddec198c91d549a",
+                    "Gateway": "10.10.10.1",
+                    "IPAddress": "10.10.10.254",
+                    "MacAddress": "f2:22:f9:4b:9b:ad",
+                    "IPPrefixLen": 24,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "gw-purdue-fw",
+                        "d565a2152427"
+                    ]
+                },
+                "purdue_l2": {
+                    "IPAMConfig": {
+                        "IPv4Address": "10.10.20.254"
+                    },
+                    "Links": null,
+                    "Aliases": [
+                        "gw-purdue-fw",
+                        "gw-purdue-fw"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "c614da2a4f9f1a14f6ce7d114609092e1028a91686add796e40d4c8a0896c679",
+                    "EndpointID": "0f223466fac1b1b9a6d3cb1baa98d846000b0e7d0e53cbc17315c2fbc1342fa8",
+                    "Gateway": "10.10.20.1",
+                    "IPAddress": "10.10.20.254",
+                    "MacAddress": "a2:fd:96:d3:a1:a4",
+                    "IPPrefixLen": 24,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "gw-purdue-fw",
+                        "d565a2152427"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:c64c687cbea9300178b30c95835354e34c4e4febc4badfe27102879de0483b5e",
+            "size": 1023,
+            "annotations": {
+                "com.docker.official-images.bashbrew.arch": "amd64",
+                "org.opencontainers.image.base.name": "scratch",
+                "org.opencontainers.image.created": "2026-04-16T23:53:23Z",
+                "org.opencontainers.image.revision": "0db70ae354ee747109ce0b9a0cfbcd3c907bc822",
+                "org.opencontainers.image.source": "https://github.com/alpinelinux/docker-alpine.git#0db70ae354ee747109ce0b9a0cfbcd3c907bc822:x86_64",
+                "org.opencontainers.image.url": "https://hub.docker.com/_/alpine",
+                "org.opencontainers.image.version": "3.20.10"
+            },
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "e3ee38d9ab2133b9d92a55820a0f0ffadbad466235046de401a25abca04175a1",
+        "Created": "2026-12-13T17:27:45.42400463Z",
+        "Path": "sh",
+        "Args": [
+            "-c",
+            "apk add --no-cache iproute2 >/dev/null 2>&1 && ip route replace default via 10.10.30.254 && sleep infinity"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 1896,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-14T08:40:58.154087805Z",
+            "FinishedAt": "2026-12-14T08:38:13.797423043Z"
+        },
+        "Image": "sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc",
+        "ResolvConfPath": "/var/lib/docker/containers/e3ee38d9ab2133b9d92a55820a0f0ffadbad466235046de401a25abca04175a1/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/e3ee38d9ab2133b9d92a55820a0f0ffadbad466235046de401a25abca04175a1/hostname",
+        "HostsPath": "/var/lib/docker/containers/e3ee38d9ab2133b9d92a55820a0f0ffadbad466235046de401a25abca04175a1/hosts",
+        "LogPath": "/var/lib/docker/containers/e3ee38d9ab2133b9d92a55820a0f0ffadbad466235046de401a25abca04175a1/e3ee38d9ab2133b9d92a55820a0f0ffadbad466235046de401a25abca04175a1-json.log",
+        "Name": "/n3-jump-host",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "purdue_dmz",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": [
+                "CAP_NET_ADMIN"
+            ],
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "n3-jump-host",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Cmd": [
+                "sh",
+                "-c",
+                "apk add --no-cache iproute2 >/dev/null 2>&1 && ip route replace default via 10.10.30.254 && sleep infinity"
+            ],
+            "Image": "alpine:3.20",
+            "Volumes": null,
+            "WorkingDir": "/",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "247744cf96d3efaaf8deea0b11f817db4ed63f6cc8a0597e3335de2eb7e3df84",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:c64c687cbea9300178b30c95835354e34c4e4febc4badfe27102879de0483b5e",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "ot_gemelo_fase1",
+                "com.docker.compose.project.config_files": "/mnt/c/tmp/CS_OT/LAB/fase1-infra-purdue/docker-compose.yml",
+                "com.docker.compose.project.working_dir": "/mnt/c/tmp/CS_OT/LAB/fase1-infra-purdue",
+                "com.docker.compose.service": "n3-jump-host",
+                "com.docker.compose.version": "5.8.0"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "6363f7c325d1483d8a25ac9af298a2f6f41ff4622f8a35ca26c81cb3850720df",
+            "SandboxKey": "/var/run/docker/netns/6363f7c325d1",
+            "Ports": {},
+            "Networks": {
+                "purdue_dmz": {
+                    "IPAMConfig": {
+                        "IPv4Address": "10.10.30.20"
+                    },
+                    "Links": null,
+                    "Aliases": [
+                        "n3-jump-host",
+                        "n3-jump-host"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "2bb5b200c7e127626e4fee505ab7079eeb5080e83f2653f6e30ce09060a79cf9",
+                    "EndpointID": "1f0a8588fa7f6e8ae8dc72e50c8685aaab0dcc4ed08fa5041f6d5c8dc8b8c527",
+                    "Gateway": "10.10.30.1",
+                    "IPAddress": "10.10.30.20",
+                    "MacAddress": "1e:ac:e1:ba:c1:54",
+                    "IPPrefixLen": 24,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "n3-jump-host",
+                        "e3ee38d9ab21"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:c64c687cbea9300178b30c95835354e34c4e4febc4badfe27102879de0483b5e",
+            "size": 1023,
+            "annotations": {
+                "com.docker.official-images.bashbrew.arch": "amd64",
+                "org.opencontainers.image.base.name": "scratch",
+                "org.opencontainers.image.created": "2026-04-16T23:53:23Z",
+                "org.opencontainers.image.revision": "0db70ae354ee747109ce0b9a0cfbcd3c907bc822",
+                "org.opencontainers.image.source": "https://github.com/alpinelinux/docker-alpine.git#0db70ae354ee747109ce0b9a0cfbcd3c907bc822:x86_64",
+                "org.opencontainers.image.url": "https://hub.docker.com/_/alpine",
+                "org.opencontainers.image.version": "3.20.10"
+            },
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "098921136dffc2304732523ec4939108a9e69661adf3ab14b23a451345047b8c",
+        "Created": "2026-12-13T17:27:45.423916686Z",
+        "Path": "sh",
+        "Args": [
+            "-c",
+            "apk add --no-cache iproute2 >/dev/null 2>&1 && ip route replace default via 10.10.10.254 && sleep infinity"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 2854,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-14T08:42:51.195951716Z",
+            "FinishedAt": "2026-12-14T08:38:13.797292042Z"
+        },
+        "Image": "sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc",
+        "ResolvConfPath": "/var/lib/docker/containers/098921136dffc2304732523ec4939108a9e69661adf3ab14b23a451345047b8c/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/098921136dffc2304732523ec4939108a9e69661adf3ab14b23a451345047b8c/hostname",
+        "HostsPath": "/var/lib/docker/containers/098921136dffc2304732523ec4939108a9e69661adf3ab14b23a451345047b8c/hosts",
+        "LogPath": "/var/lib/docker/containers/098921136dffc2304732523ec4939108a9e69661adf3ab14b23a451345047b8c/098921136dffc2304732523ec4939108a9e69661adf3ab14b23a451345047b8c-json.log",
+        "Name": "/n1-plc-linea1",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "purdue_l1",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": [
+                "CAP_NET_ADMIN"
+            ],
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "n1-plc-linea1",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Cmd": [
+                "sh",
+                "-c",
+                "apk add --no-cache iproute2 >/dev/null 2>&1 && ip route replace default via 10.10.10.254 && sleep infinity"
+            ],
+            "Image": "alpine:3.20",
+            "Volumes": null,
+            "WorkingDir": "/",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "baddd7d53d33b0623402067334955cffc12b7064d4305becc6d97a1cbb335aa7",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:c64c687cbea9300178b30c95835354e34c4e4febc4badfe27102879de0483b5e",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "ot_gemelo_fase1",
+                "com.docker.compose.project.config_files": "/mnt/c/tmp/CS_OT/LAB/fase1-infra-purdue/docker-compose.yml",
+                "com.docker.compose.project.working_dir": "/mnt/c/tmp/CS_OT/LAB/fase1-infra-purdue",
+                "com.docker.compose.service": "n1-plc-linea1",
+                "com.docker.compose.version": "5.8.0"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "4b2cb7a57d68d257cc4e46673c1ac1c2112faaef06e9d7c36414121c21445c82",
+            "SandboxKey": "/var/run/docker/netns/4b2cb7a57d68",
+            "Ports": {},
+            "Networks": {
+                "purdue_l1": {
+                    "IPAMConfig": {
+                        "IPv4Address": "10.10.10.10"
+                    },
+                    "Links": null,
+                    "Aliases": [
+                        "n1-plc-linea1",
+                        "n1-plc-linea1"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "69b576663f16ca8f21e24a7051811dd590f74eb9e09c6c24912258898f5f7d6b",
+                    "EndpointID": "809aa56b4b29bfb850742b82db378a4ca00e8d71d70c3b5af88b256e4cf55bd1",
+                    "Gateway": "10.10.10.1",
+                    "IPAddress": "10.10.10.10",
+                    "MacAddress": "4e:09:20:ba:67:fb",
+                    "IPPrefixLen": 24,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "n1-plc-linea1",
+                        "098921136dff"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:c64c687cbea9300178b30c95835354e34c4e4febc4badfe27102879de0483b5e",
+            "size": 1023,
+            "annotations": {
+                "com.docker.official-images.bashbrew.arch": "amd64",
+                "org.opencontainers.image.base.name": "scratch",
+                "org.opencontainers.image.created": "2026-04-16T23:53:23Z",
+                "org.opencontainers.image.revision": "0db70ae354ee747109ce0b9a0cfbcd3c907bc822",
+                "org.opencontainers.image.source": "https://github.com/alpinelinux/docker-alpine.git#0db70ae354ee747109ce0b9a0cfbcd3c907bc822:x86_64",
+                "org.opencontainers.image.url": "https://hub.docker.com/_/alpine",
+                "org.opencontainers.image.version": "3.20.10"
+            },
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "a8023877feb8a4dec78247380233f49829580ad9ae18f76a611c645cb06c1b4b",
+        "Created": "2026-12-13T17:27:45.423580707Z",
+        "Path": "sh",
+        "Args": [
+            "-c",
+            "apk add --no-cache iproute2 >/dev/null 2>&1 && ip route replace default via 10.10.40.254 && sleep infinity"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 2920,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-14T08:42:52.525389266Z",
+            "FinishedAt": "2026-12-14T08:38:13.797218666Z"
+        },
+        "Image": "sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc",
+        "ResolvConfPath": "/var/lib/docker/containers/a8023877feb8a4dec78247380233f49829580ad9ae18f76a611c645cb06c1b4b/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/a8023877feb8a4dec78247380233f49829580ad9ae18f76a611c645cb06c1b4b/hostname",
+        "HostsPath": "/var/lib/docker/containers/a8023877feb8a4dec78247380233f49829580ad9ae18f76a611c645cb06c1b4b/hosts",
+        "LogPath": "/var/lib/docker/containers/a8023877feb8a4dec78247380233f49829580ad9ae18f76a611c645cb06c1b4b/a8023877feb8a4dec78247380233f49829580ad9ae18f76a611c645cb06c1b4b-json.log",
+        "Name": "/n4-admin-it",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "purdue_it",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": [
+                "CAP_NET_ADMIN"
+            ],
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "n4-admin-it",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Cmd": [
+                "sh",
+                "-c",
+                "apk add --no-cache iproute2 >/dev/null 2>&1 && ip route replace default via 10.10.40.254 && sleep infinity"
+            ],
+            "Image": "alpine:3.20",
+            "Volumes": null,
+            "WorkingDir": "/",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "646b85a0cf9b6e55595756df9cfb69fac68065124893a8403ca62f0d5504a0d3",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:c64c687cbea9300178b30c95835354e34c4e4febc4badfe27102879de0483b5e",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "ot_gemelo_fase1",
+                "com.docker.compose.project.config_files": "/mnt/c/tmp/CS_OT/LAB/fase1-infra-purdue/docker-compose.yml",
+                "com.docker.compose.project.working_dir": "/mnt/c/tmp/CS_OT/LAB/fase1-infra-purdue",
+                "com.docker.compose.service": "n4-admin-it",
+                "com.docker.compose.version": "5.8.0"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "f9dc4636508eaeb30ceb9a441aae6e860b9f404235c86cd7e7d5801424635c41",
+            "SandboxKey": "/var/run/docker/netns/f9dc4636508e",
+            "Ports": {},
+            "Networks": {
+                "purdue_it": {
+                    "IPAMConfig": {
+                        "IPv4Address": "10.10.40.20"
+                    },
+                    "Links": null,
+                    "Aliases": [
+                        "n4-admin-it",
+                        "n4-admin-it"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "47b17af32751f28ee73d4e112984c7c5dd1af1427f2f8a5f5a1b6e42bfc11f55",
+                    "EndpointID": "e4359491ea0b4e5ea19850fb791de73e45d58070cd31edd6e42836b64ea8f515",
+                    "Gateway": "10.10.40.1",
+                    "IPAddress": "10.10.40.20",
+                    "MacAddress": "ee:11:08:2c:14:de",
+                    "IPPrefixLen": 24,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "n4-admin-it",
+                        "a8023877feb8"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:c64c687cbea9300178b30c95835354e34c4e4febc4badfe27102879de0483b5e",
+            "size": 1023,
+            "annotations": {
+                "com.docker.official-images.bashbrew.arch": "amd64",
+                "org.opencontainers.image.base.name": "scratch",
+                "org.opencontainers.image.created": "2026-04-16T23:53:23Z",
+                "org.opencontainers.image.revision": "0db70ae354ee747109ce0b9a0cfbcd3c907bc822",
+                "org.opencontainers.image.source": "https://github.com/alpinelinux/docker-alpine.git#0db70ae354ee747109ce0b9a0cfbcd3c907bc822:x86_64",
+                "org.opencontainers.image.url": "https://hub.docker.com/_/alpine",
+                "org.opencontainers.image.version": "3.20.10"
+            },
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "df546eedc2a85785f8d9e7b56c89300ec13cc764a10725e101a6bbaf0aec1ec3",
+        "Created": "2026-12-13T17:27:45.423296401Z",
+        "Path": "sh",
+        "Args": [
+            "-c",
+            "apk add --no-cache iproute2 >/dev/null 2>&1 && ip route replace default via 10.10.30.254 && sleep infinity"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 1656,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-14T08:40:12.304800775Z",
+            "FinishedAt": "2026-12-14T08:38:13.797300389Z"
+        },
+        "Image": "sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc",
+        "ResolvConfPath": "/var/lib/docker/containers/df546eedc2a85785f8d9e7b56c89300ec13cc764a10725e101a6bbaf0aec1ec3/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/df546eedc2a85785f8d9e7b56c89300ec13cc764a10725e101a6bbaf0aec1ec3/hostname",
+        "HostsPath": "/var/lib/docker/containers/df546eedc2a85785f8d9e7b56c89300ec13cc764a10725e101a6bbaf0aec1ec3/hosts",
+        "LogPath": "/var/lib/docker/containers/df546eedc2a85785f8d9e7b56c89300ec13cc764a10725e101a6bbaf0aec1ec3/df546eedc2a85785f8d9e7b56c89300ec13cc764a10725e101a6bbaf0aec1ec3-json.log",
+        "Name": "/n3-historian",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "purdue_dmz",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": [
+                "CAP_NET_ADMIN"
+            ],
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "n3-historian",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Cmd": [
+                "sh",
+                "-c",
+                "apk add --no-cache iproute2 >/dev/null 2>&1 && ip route replace default via 10.10.30.254 && sleep infinity"
+            ],
+            "Image": "alpine:3.20",
+            "Volumes": null,
+            "WorkingDir": "/",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "5ae890dfe78f55652d09d7df07194ee43c87cb660422fb80dbd2474030b03f05",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:c64c687cbea9300178b30c95835354e34c4e4febc4badfe27102879de0483b5e",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "ot_gemelo_fase1",
+                "com.docker.compose.project.config_files": "/mnt/c/tmp/CS_OT/LAB/fase1-infra-purdue/docker-compose.yml",
+                "com.docker.compose.project.working_dir": "/mnt/c/tmp/CS_OT/LAB/fase1-infra-purdue",
+                "com.docker.compose.service": "n3-historian",
+                "com.docker.compose.version": "5.8.0"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "8698fa5500aae4bcf1328e7a50944003317f19180ee0d1b8831a5bc2024cce56",
+            "SandboxKey": "/var/run/docker/netns/8698fa5500aa",
+            "Ports": {},
+            "Networks": {
+                "purdue_dmz": {
+                    "IPAMConfig": {
+                        "IPv4Address": "10.10.30.10"
+                    },
+                    "Links": null,
+                    "Aliases": [
+                        "n3-historian",
+                        "n3-historian"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "2bb5b200c7e127626e4fee505ab7079eeb5080e83f2653f6e30ce09060a79cf9",
+                    "EndpointID": "c90fd0d58bf7490a0b819d88fb4aa42e0b6e0c0ff1cee58c9f235feb54b4956b",
+                    "Gateway": "10.10.30.1",
+                    "IPAddress": "10.10.30.10",
+                    "MacAddress": "9e:63:07:e4:18:2b",
+                    "IPPrefixLen": 24,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "n3-historian",
+                        "df546eedc2a8"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:c64c687cbea9300178b30c95835354e34c4e4febc4badfe27102879de0483b5e",
+            "size": 1023,
+            "annotations": {
+                "com.docker.official-images.bashbrew.arch": "amd64",
+                "org.opencontainers.image.base.name": "scratch",
+                "org.opencontainers.image.created": "2026-04-16T23:53:23Z",
+                "org.opencontainers.image.revision": "0db70ae354ee747109ce0b9a0cfbcd3c907bc822",
+                "org.opencontainers.image.source": "https://github.com/alpinelinux/docker-alpine.git#0db70ae354ee747109ce0b9a0cfbcd3c907bc822:x86_64",
+                "org.opencontainers.image.url": "https://hub.docker.com/_/alpine",
+                "org.opencontainers.image.version": "3.20.10"
+            },
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "842f1971fe6a1db99f504e3e867a14f8f705fb650af25649c2657a99ac69d245",
+        "Created": "2026-12-13T17:27:45.423179492Z",
+        "Path": "sh",
+        "Args": [
+            "-c",
+            "apk add --no-cache iproute2 >/dev/null 2>&1 && ip route replace default via 10.10.40.254 && sleep infinity"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 2985,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-14T08:42:53.228488271Z",
+            "FinishedAt": "2026-12-14T08:38:13.798076339Z"
+        },
+        "Image": "sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc",
+        "ResolvConfPath": "/var/lib/docker/containers/842f1971fe6a1db99f504e3e867a14f8f705fb650af25649c2657a99ac69d245/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/842f1971fe6a1db99f504e3e867a14f8f705fb650af25649c2657a99ac69d245/hostname",
+        "HostsPath": "/var/lib/docker/containers/842f1971fe6a1db99f504e3e867a14f8f705fb650af25649c2657a99ac69d245/hosts",
+        "LogPath": "/var/lib/docker/containers/842f1971fe6a1db99f504e3e867a14f8f705fb650af25649c2657a99ac69d245/842f1971fe6a1db99f504e3e867a14f8f705fb650af25649c2657a99ac69d245-json.log",
+        "Name": "/n4-erp-mes",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "purdue_it",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": [
+                "CAP_NET_ADMIN"
+            ],
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "n4-erp-mes",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Cmd": [
+                "sh",
+                "-c",
+                "apk add --no-cache iproute2 >/dev/null 2>&1 && ip route replace default via 10.10.40.254 && sleep infinity"
+            ],
+            "Image": "alpine:3.20",
+            "Volumes": null,
+            "WorkingDir": "/",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "77a6a9e18f748c96533e9a1197c5c64c02363962bb3e3ab7624d2d0de5d179d5",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:c64c687cbea9300178b30c95835354e34c4e4febc4badfe27102879de0483b5e",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "ot_gemelo_fase1",
+                "com.docker.compose.project.config_files": "/mnt/c/tmp/CS_OT/LAB/fase1-infra-purdue/docker-compose.yml",
+                "com.docker.compose.project.working_dir": "/mnt/c/tmp/CS_OT/LAB/fase1-infra-purdue",
+                "com.docker.compose.service": "n4-erp-mes",
+                "com.docker.compose.version": "5.8.0"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "9f060e2a0aa1cad4c1d92dad80afd37a99c838305b5cf56cef8c4131ab058fab",
+            "SandboxKey": "/var/run/docker/netns/9f060e2a0aa1",
+            "Ports": {},
+            "Networks": {
+                "purdue_it": {
+                    "IPAMConfig": {
+                        "IPv4Address": "10.10.40.10"
+                    },
+                    "Links": null,
+                    "Aliases": [
+                        "n4-erp-mes",
+                        "n4-erp-mes"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "47b17af32751f28ee73d4e112984c7c5dd1af1427f2f8a5f5a1b6e42bfc11f55",
+                    "EndpointID": "3313c4753976baa5bdf030d7554c3a7f5d873eba34289624eeeeeca69ebdb3d9",
+                    "Gateway": "10.10.40.1",
+                    "IPAddress": "10.10.40.10",
+                    "MacAddress": "3a:b0:25:89:82:19",
+                    "IPPrefixLen": 24,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "n4-erp-mes",
+                        "842f1971fe6a"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:c64c687cbea9300178b30c95835354e34c4e4febc4badfe27102879de0483b5e",
+            "size": 1023,
+            "annotations": {
+                "com.docker.official-images.bashbrew.arch": "amd64",
+                "org.opencontainers.image.base.name": "scratch",
+                "org.opencontainers.image.created": "2026-04-16T23:53:23Z",
+                "org.opencontainers.image.revision": "0db70ae354ee747109ce0b9a0cfbcd3c907bc822",
+                "org.opencontainers.image.source": "https://github.com/alpinelinux/docker-alpine.git#0db70ae354ee747109ce0b9a0cfbcd3c907bc822:x86_64",
+                "org.opencontainers.image.url": "https://hub.docker.com/_/alpine",
+                "org.opencontainers.image.version": "3.20.10"
+            },
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "2dd763b63eb97d95d8e50054f4d96cdc1d81ee78fd018bc034f9171925dea5e8",
+        "Created": "2026-12-13T17:27:45.423114777Z",
+        "Path": "sh",
+        "Args": [
+            "-c",
+            "apk add --no-cache iproute2 >/dev/null 2>&1 && ip route replace default via 10.10.10.254 && sleep infinity"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 3049,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-14T08:42:53.93739583Z",
+            "FinishedAt": "2026-12-14T08:38:13.798241408Z"
+        },
+        "Image": "sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc",
+        "ResolvConfPath": "/var/lib/docker/containers/2dd763b63eb97d95d8e50054f4d96cdc1d81ee78fd018bc034f9171925dea5e8/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/2dd763b63eb97d95d8e50054f4d96cdc1d81ee78fd018bc034f9171925dea5e8/hostname",
+        "HostsPath": "/var/lib/docker/containers/2dd763b63eb97d95d8e50054f4d96cdc1d81ee78fd018bc034f9171925dea5e8/hosts",
+        "LogPath": "/var/lib/docker/containers/2dd763b63eb97d95d8e50054f4d96cdc1d81ee78fd018bc034f9171925dea5e8/2dd763b63eb97d95d8e50054f4d96cdc1d81ee78fd018bc034f9171925dea5e8-json.log",
+        "Name": "/n1-sw-industrial",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "purdue_l1",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": [
+                "CAP_NET_ADMIN"
+            ],
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "n1-sw-industrial",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Cmd": [
+                "sh",
+                "-c",
+                "apk add --no-cache iproute2 >/dev/null 2>&1 && ip route replace default via 10.10.10.254 && sleep infinity"
+            ],
+            "Image": "alpine:3.20",
+            "Volumes": null,
+            "WorkingDir": "/",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "721e4e233b8a109256bd5c37beefa4f23850bd5110d335d4f0b5fcfbfc012549",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:c64c687cbea9300178b30c95835354e34c4e4febc4badfe27102879de0483b5e",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "ot_gemelo_fase1",
+                "com.docker.compose.project.config_files": "/mnt/c/tmp/CS_OT/LAB/fase1-infra-purdue/docker-compose.yml",
+                "com.docker.compose.project.working_dir": "/mnt/c/tmp/CS_OT/LAB/fase1-infra-purdue",
+                "com.docker.compose.service": "n1-sw-industrial",
+                "com.docker.compose.version": "5.8.0"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "80f8f68a874737ad1cb27f7fc3131a26835a633ec4a3157613ee4bd2d8e9e424",
+            "SandboxKey": "/var/run/docker/netns/80f8f68a8747",
+            "Ports": {},
+            "Networks": {
+                "purdue_l1": {
+                    "IPAMConfig": {
+                        "IPv4Address": "10.10.10.2"
+                    },
+                    "Links": null,
+                    "Aliases": [
+                        "n1-sw-industrial",
+                        "n1-sw-industrial"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "69b576663f16ca8f21e24a7051811dd590f74eb9e09c6c24912258898f5f7d6b",
+                    "EndpointID": "9bba678058db4baf09ea1d7114f06e1a3e4cba94668823240512d3e57c5eb29f",
+                    "Gateway": "10.10.10.1",
+                    "IPAddress": "10.10.10.2",
+                    "MacAddress": "b6:6f:80:d1:af:63",
+                    "IPPrefixLen": 24,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "n1-sw-industrial",
+                        "2dd763b63eb9"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:c64c687cbea9300178b30c95835354e34c4e4febc4badfe27102879de0483b5e",
+            "size": 1023,
+            "annotations": {
+                "com.docker.official-images.bashbrew.arch": "amd64",
+                "org.opencontainers.image.base.name": "scratch",
+                "org.opencontainers.image.created": "2026-04-16T23:53:23Z",
+                "org.opencontainers.image.revision": "0db70ae354ee747109ce0b9a0cfbcd3c907bc822",
+                "org.opencontainers.image.source": "https://github.com/alpinelinux/docker-alpine.git#0db70ae354ee747109ce0b9a0cfbcd3c907bc822:x86_64",
+                "org.opencontainers.image.url": "https://hub.docker.com/_/alpine",
+                "org.opencontainers.image.version": "3.20.10"
+            },
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    },
+    {
+        "Id": "50ad985fc7a43d8daabbecc877ebdc19c663bb596b66919c1ce0a21e62c65e03",
+        "Created": "2026-12-13T17:27:45.423071069Z",
+        "Path": "sh",
+        "Args": [
+            "-c",
+            "apk add --no-cache iproute2 >/dev/null 2>&1 && ip route replace default via 10.10.20.254 && sleep infinity"
+        ],
+        "State": {
+            "Status": "running",
+            "Running": true,
+            "Paused": false,
+            "Restarting": false,
+            "OOMKilled": false,
+            "Dead": false,
+            "Pid": 3117,
+            "ExitCode": 0,
+            "Error": "",
+            "StartedAt": "2026-12-14T08:42:54.484607099Z",
+            "FinishedAt": "2026-12-14T08:38:13.79706848Z"
+        },
+        "Image": "sha256:d9e853e87e55526f6b2917df91a2115c36dd7c696a35be12163d44e6e2a4b6bc",
+        "ResolvConfPath": "/var/lib/docker/containers/50ad985fc7a43d8daabbecc877ebdc19c663bb596b66919c1ce0a21e62c65e03/resolv.conf",
+        "HostnamePath": "/var/lib/docker/containers/50ad985fc7a43d8daabbecc877ebdc19c663bb596b66919c1ce0a21e62c65e03/hostname",
+        "HostsPath": "/var/lib/docker/containers/50ad985fc7a43d8daabbecc877ebdc19c663bb596b66919c1ce0a21e62c65e03/hosts",
+        "LogPath": "/var/lib/docker/containers/50ad985fc7a43d8daabbecc877ebdc19c663bb596b66919c1ce0a21e62c65e03/50ad985fc7a43d8daabbecc877ebdc19c663bb596b66919c1ce0a21e62c65e03-json.log",
+        "Name": "/n2-hmi-estacion1",
+        "RestartCount": 0,
+        "Driver": "overlayfs",
+        "Platform": "linux",
+        "MountLabel": "",
+        "ProcessLabel": "",
+        "AppArmorProfile": "",
+        "ExecIDs": null,
+        "HostConfig": {
+            "Binds": null,
+            "ContainerIDFile": "",
+            "LogConfig": {
+                "Type": "json-file",
+                "Config": {}
+            },
+            "NetworkMode": "purdue_l2",
+            "PortBindings": {},
+            "RestartPolicy": {
+                "Name": "unless-stopped",
+                "MaximumRetryCount": 0
+            },
+            "AutoRemove": false,
+            "VolumeDriver": "",
+            "VolumesFrom": null,
+            "ConsoleSize": [
+                0,
+                0
+            ],
+            "CapAdd": [
+                "CAP_NET_ADMIN"
+            ],
+            "CapDrop": null,
+            "CgroupnsMode": "private",
+            "Dns": [],
+            "DnsOptions": [],
+            "DnsSearch": [],
+            "ExtraHosts": [],
+            "GroupAdd": null,
+            "IpcMode": "private",
+            "Cgroup": "",
+            "Links": null,
+            "OomScoreAdj": 0,
+            "PidMode": "",
+            "Privileged": false,
+            "PublishAllPorts": false,
+            "ReadonlyRootfs": false,
+            "SecurityOpt": null,
+            "UTSMode": "",
+            "UsernsMode": "",
+            "ShmSize": 67108864,
+            "Runtime": "runc",
+            "Isolation": "",
+            "CpuShares": 0,
+            "Memory": 0,
+            "NanoCpus": 0,
+            "CgroupParent": "",
+            "BlkioWeight": 0,
+            "BlkioWeightDevice": null,
+            "BlkioDeviceReadBps": null,
+            "BlkioDeviceWriteBps": null,
+            "BlkioDeviceReadIOps": null,
+            "BlkioDeviceWriteIOps": null,
+            "CpuPeriod": 0,
+            "CpuQuota": 0,
+            "CpuRealtimePeriod": 0,
+            "CpuRealtimeRuntime": 0,
+            "CpusetCpus": "",
+            "CpusetMems": "",
+            "Devices": null,
+            "DeviceCgroupRules": null,
+            "DeviceRequests": null,
+            "MemoryReservation": 0,
+            "MemorySwap": 0,
+            "MemorySwappiness": null,
+            "OomKillDisable": null,
+            "PidsLimit": null,
+            "Ulimits": null,
+            "CpuCount": 0,
+            "CpuPercent": 0,
+            "IOMaximumIOps": 0,
+            "IOMaximumBandwidth": 0,
+            "MaskedPaths": [
+                "/proc/acpi",
+                "/proc/asound",
+                "/proc/interrupts",
+                "/proc/kcore",
+                "/proc/keys",
+                "/proc/latency_stats",
+                "/proc/sched_debug",
+                "/proc/scsi",
+                "/proc/timer_list",
+                "/proc/timer_stats",
+                "/sys/devices/virtual/powercap",
+                "/sys/firmware"
+            ],
+            "ReadonlyPaths": [
+                "/proc/bus",
+                "/proc/fs",
+                "/proc/irq",
+                "/proc/sys",
+                "/proc/sysrq-trigger"
+            ]
+        },
+        "Storage": {
+            "RootFS": {
+                "Snapshot": {
+                    "Name": "overlayfs"
+                }
+            }
+        },
+        "Mounts": [],
+        "Config": {
+            "Hostname": "n2-hmi-estacion1",
+            "Domainname": "",
+            "User": "",
+            "AttachStdin": false,
+            "AttachStdout": true,
+            "AttachStderr": true,
+            "Tty": false,
+            "OpenStdin": false,
+            "StdinOnce": false,
+            "Env": [
+                "PATH=/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin"
+            ],
+            "Cmd": [
+                "sh",
+                "-c",
+                "apk add --no-cache iproute2 >/dev/null 2>&1 && ip route replace default via 10.10.20.254 && sleep infinity"
+            ],
+            "Image": "alpine:3.20",
+            "Volumes": null,
+            "WorkingDir": "/",
+            "Entrypoint": null,
+            "Labels": {
+                "com.docker.compose.config-hash": "ac5d04f6b5932c7e94325ef974f1899d65bba0babe97b5d39538a678d9e0277a",
+                "com.docker.compose.container-number": "1",
+                "com.docker.compose.depends_on": "",
+                "com.docker.compose.image": "sha256:c64c687cbea9300178b30c95835354e34c4e4febc4badfe27102879de0483b5e",
+                "com.docker.compose.oneoff": "False",
+                "com.docker.compose.project": "ot_gemelo_fase1",
+                "com.docker.compose.project.config_files": "/mnt/c/tmp/CS_OT/LAB/fase1-infra-purdue/docker-compose.yml",
+                "com.docker.compose.project.working_dir": "/mnt/c/tmp/CS_OT/LAB/fase1-infra-purdue",
+                "com.docker.compose.service": "n2-hmi-estacion1",
+                "com.docker.compose.version": "5.8.0"
+            }
+        },
+        "NetworkSettings": {
+            "SandboxID": "b2a84d1c86ae63e3a973b3162eb2f4a2fd0f4da9d5d336a84b9a1468f9325542",
+            "SandboxKey": "/var/run/docker/netns/b2a84d1c86ae",
+            "Ports": {},
+            "Networks": {
+                "purdue_l2": {
+                    "IPAMConfig": {
+                        "IPv4Address": "10.10.20.10"
+                    },
+                    "Links": null,
+                    "Aliases": [
+                        "n2-hmi-estacion1",
+                        "n2-hmi-estacion1"
+                    ],
+                    "DriverOpts": null,
+                    "GwPriority": 0,
+                    "NetworkID": "c614da2a4f9f1a14f6ce7d114609092e1028a91686add796e40d4c8a0896c679",
+                    "EndpointID": "71206d9ba1bd9d670e44f5a0bc523eb893d90826d015d87a1d950bf8cc4a74e3",
+                    "Gateway": "10.10.20.1",
+                    "IPAddress": "10.10.20.10",
+                    "MacAddress": "5e:e5:e2:1d:9d:b2",
+                    "IPPrefixLen": 24,
+                    "IPv6Gateway": "",
+                    "GlobalIPv6Address": "",
+                    "GlobalIPv6PrefixLen": 0,
+                    "DNSNames": [
+                        "n2-hmi-estacion1",
+                        "50ad985fc7a4"
+                    ]
+                }
+            }
+        },
+        "ImageManifestDescriptor": {
+            "mediaType": "application/vnd.oci.image.manifest.v1+json",
+            "digest": "sha256:c64c687cbea9300178b30c95835354e34c4e4febc4badfe27102879de0483b5e",
+            "size": 1023,
+            "annotations": {
+                "com.docker.official-images.bashbrew.arch": "amd64",
+                "org.opencontainers.image.base.name": "scratch",
+                "org.opencontainers.image.created": "2026-04-16T23:53:23Z",
+                "org.opencontainers.image.revision": "0db70ae354ee747109ce0b9a0cfbcd3c907bc822",
+                "org.opencontainers.image.source": "https://github.com/alpinelinux/docker-alpine.git#0db70ae354ee747109ce0b9a0cfbcd3c907bc822:x86_64",
+                "org.opencontainers.image.url": "https://hub.docker.com/_/alpine",
+                "org.opencontainers.image.version": "3.20.10"
+            },
+            "platform": {
+                "architecture": "amd64",
+                "os": "linux"
+            }
+        }
+    }
+]

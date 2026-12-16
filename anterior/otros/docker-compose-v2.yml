@@ -1,0 +1,304 @@
+# ==============================================================================
+# Laboratorio OT / Ciberseguridad Industrial (Arquitectura Purdue L1-L4 + SOC)
+# Versión 2: Adaptada a los contenedores e imágenes reales del laboratorio
+# Incluye: ot-firewall, PLC L1 (Línea 1 + Bombas), HMI/FUXA/EWS L2,
+#          Historian/Suricata/EveBox L3, Jumphost/Patch Server L3.5 (DMZ),
+#          ERP/IT Client L4, Portainer y ntopng (mapa gráfico de tráfico).
+# ==============================================================================
+
+services:
+  # ----------------------------------------------------------------------------
+  # ENRUTAMIENTO Y SEGMENTACIÓN PURDUE (CONEXIÓN ENTRE TODAS LAS SUBREDES)
+  # ----------------------------------------------------------------------------
+  ot-firewall:
+    image: alpine:latest
+    container_name: ot-firewall
+    hostname: ot-firewall
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    sysctls:
+      - net.ipv4.ip_forward=1
+    ports:
+      - "3000:3000"   # Interfaz web de ntopng (comparte pila de red con ot-firewall)
+    command: >
+      sh -c "
+        apk add --no-cache iptables iproute2 tcpdump &&
+        iptables -t nat -F &&
+        iptables -F &&
+        iptables -t nat -A PREROUTING -s 10.10.20.0/24 -d 10.10.20.254 -p tcp --dport 502 -j DNAT --to-destination 10.10.10.10:502 &&
+        iptables -t nat -A PREROUTING -s 10.10.40.0/24 -d 10.10.40.254 -p tcp --dport 22 -j DNAT --to-destination 10.10.35.10:22 &&
+        iptables -t nat -A POSTROUTING -j MASQUERADE &&
+        tail -f /dev/null
+      "
+    networks:
+      net_l1_control:
+        ipv4_address: 10.10.10.254
+      net_l2_supervision:
+        ipv4_address: 10.10.20.254
+      net_l3_operaciones:
+        ipv4_address: 10.10.30.254
+      net_l35_dmz:
+        ipv4_address: 10.10.35.254
+      net_l4_it:
+        ipv4_address: 10.10.40.254
+    restart: unless-stopped
+
+  # ----------------------------------------------------------------------------
+  # NIVEL 1 (CONTROL / PLCs) - 10.10.10.0/24
+  # ----------------------------------------------------------------------------
+  plc-linea1-l1:
+    image: python:3.12-slim
+    container_name: plc-linea1-l1
+    hostname: plc-linea1-l1
+    volumes:
+      - ./plc_linea1:/app          # Ajusta a la carpeta donde está tu script del PLC Línea 1
+    working_dir: /app
+    command: ["sh", "-c", "pip install --no-cache-dir pymodbus && python3 plc_linea1.py"]
+    networks:
+      net_l1_control:
+        ipv4_address: 10.10.10.10
+    restart: unless-stopped
+
+  plc-bombas-l1:
+    image: python:3.12-slim
+    container_name: plc-bombas-l1
+    hostname: plc-bombas-l1
+    volumes:
+      - ./plc_bombas:/app          # Ajusta a la carpeta donde está tu script del PLC Bombas
+    working_dir: /app
+    command: ["sh", "-c", "pip install --no-cache-dir pymodbus && python3 plc_bombas.py"]
+    networks:
+      net_l1_control:
+        ipv4_address: 10.10.10.11
+    restart: unless-stopped
+
+  # ----------------------------------------------------------------------------
+  # NIVEL 2 (SUPERVISIÓN / SCADA / HMI / EWS) - 10.10.20.0/24
+  # ----------------------------------------------------------------------------
+  hmi-operador-l2:
+    image: python:3.12-slim
+    container_name: hmi-operador-l2
+    hostname: hmi-operador-l2
+    depends_on:
+      - ot-firewall
+      - plc-linea1-l1
+    command: ["sh", "-c", "pip install --no-cache-dir pymodbus && tail -f /dev/null"]
+    networks:
+      net_l2_supervision:
+        ipv4_address: 10.10.20.20
+    restart: unless-stopped
+
+  fuxa-l2:
+    image: frangoteam/fuxa:latest
+    container_name: fuxa-l2
+    hostname: fuxa-l2
+    depends_on:
+      - ot-firewall
+      - plc-linea1-l1
+    ports:
+      - "1881:1881"
+    volumes:
+      - fuxa_appdata:/usr/src/app/FUXA/server/_appdata
+      - fuxa_db:/usr/src/app/FUXA/server/_db
+      - fuxa_logs:/usr/src/app/FUXA/server/_logs
+      - fuxa_images:/usr/src/app/FUXA/server/_images
+    networks:
+      net_l2_supervision:
+        ipv4_address: 10.10.20.30
+    restart: unless-stopped
+
+  ews-ingenieria-l2:
+    image: alpine:latest
+    container_name: ews-ingenieria-l2
+    hostname: ews-ingenieria-l2
+    command: ["sh", "-c", "apk add --no-cache curl nmap openssh-client && tail -f /dev/null"]
+    networks:
+      net_l2_supervision:
+        ipv4_address: 10.10.20.40
+    restart: unless-stopped
+
+  # ----------------------------------------------------------------------------
+  # NIVEL 3 (OPERACIONES / HISTORIAN / SOC OT) - 10.10.30.0/24
+  # ----------------------------------------------------------------------------
+  historian-l3:
+    image: nginx:alpine
+    container_name: historian-l3
+    hostname: historian-l3
+    networks:
+      net_l3_operaciones:
+        ipv4_address: 10.10.30.10
+    restart: unless-stopped
+
+  suricata-l3:
+    image: jasonish/suricata:latest
+    container_name: suricata-l3
+    # Acoplado a ot-firewall para capturar todo el tráfico inter-subred (incluido Modbus 502)
+    network_mode: "service:ot-firewall"
+    depends_on:
+      - ot-firewall
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - SYS_NICE
+    command: ["-i", "any", "-S", "/etc/suricata/rules/local.rules"]
+    volumes:
+      - ./suricata/rules/local.rules:/etc/suricata/rules/local.rules
+      - suricata_logs:/var/log/suricata
+    restart: unless-stopped
+
+  evebox-l3:
+      image: jasonish/evebox:latest
+      container_name: evebox-l3
+      hostname: evebox-l3
+      depends_on:
+        - suricata-l3
+      ports:
+        - "5636:5636"
+      command:
+        - "evebox"
+        - "server"
+        - "--host"
+        - "0.0.0.0"
+        - "--no-tls"
+        - "--no-auth"
+        - "--datastore"
+        - "sqlite"
+        - "--data-directory"
+        - "/var/lib/evebox"
+        - "--input"
+        - "/var/log/suricata/eve.json"
+      volumes:
+        - suricata_logs:/var/log/suricata:ro
+        - evebox_data:/var/lib/evebox
+      networks:
+        net_l3_operaciones:
+          ipv4_address: 10.10.30.20
+      restart: unless-stopped
+
+  # ----------------------------------------------------------------------------
+  # NIVEL 3.5 (DMZ INDUSTRIAL) - 10.10.35.0/24
+  # ----------------------------------------------------------------------------
+  jumphost-l35:
+    image: alpine:latest
+    container_name: jumphost-l35
+    hostname: jumphost-l35
+    command: >
+      sh -c "
+        apk add --no-cache openssh &&
+        ssh-keygen -A &&
+        echo 'root:otlab123' | chpasswd &&
+        sed -i 's/#PermitRootLogin.*/PermitRootLogin yes/' /etc/ssh/sshd_config &&
+        /usr/sbin/sshd -D
+      "
+    networks:
+      net_l35_dmz:
+        ipv4_address: 10.10.35.10
+    restart: unless-stopped
+
+  patch-server-l35:
+    image: nginx:alpine
+    container_name: patch-server-l35
+    hostname: patch-server-l35
+    networks:
+      net_l35_dmz:
+        ipv4_address: 10.10.35.20
+    restart: unless-stopped
+
+  # ----------------------------------------------------------------------------
+  # NIVEL 4 (RED CORPORATIVA IT) - 10.10.40.0/24
+  # ----------------------------------------------------------------------------
+  it-client-l4:
+    image: alpine:latest
+    container_name: it-client-l4
+    hostname: it-client-l4
+    command: ["sh", "-c", "apk add --no-cache openssh-client curl nmap && tail -f /dev/null"]
+    networks:
+      net_l4_it:
+        ipv4_address: 10.10.40.10
+    restart: unless-stopped
+
+  erp-corp-l4:
+    image: nginx:alpine
+    container_name: erp-corp-l4
+    hostname: erp-corp-l4
+    networks:
+      net_l4_it:
+        ipv4_address: 10.10.40.20
+    restart: unless-stopped
+
+  # ----------------------------------------------------------------------------
+  # VISIBILIDAD DE TRÁFICO Y GESTIÓN DEL LABORATORIO
+  # ----------------------------------------------------------------------------
+  ntopng:
+    image: ntop/ntopng:latest
+    container_name: ntopng-ot
+    network_mode: "service:ot-firewall"
+    depends_on:
+      - ot-firewall
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    command:
+      - "--community"
+      - "-i"
+      - "any"
+      - "-m"
+      - "10.10.0.0/16"
+      - "--http-port"
+      - "3000"
+    restart: unless-stopped
+
+  portainer-lab:
+    image: portainer/portainer-ce:latest
+    container_name: portainer-lab
+    hostname: portainer-lab
+    ports:
+      - "9000:9000"
+      - "9443:9443"
+    volumes:
+      - /var/run/docker.sock:/var/run/docker.sock
+      - portainer_data:/data
+    restart: unless-stopped
+
+# ==============================================================================
+# SUBREDES PURDUE (L1, L2, L3, L3.5 DMZ, L4 IT)
+# ==============================================================================
+networks:
+  net_l1_control:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.10.0/24
+  net_l2_supervision:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.20.0/24
+  net_l3_operaciones:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.30.0/24
+  net_l35_dmz:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.35.0/24
+  net_l4_it:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.40.0/24
+
+# ==============================================================================
+# VOLÚMENES PERSISTENTES
+# ==============================================================================
+volumes:
+  fuxa_appdata:
+  fuxa_db:
+  fuxa_logs:
+  fuxa_images:
+  suricata_logs:
+  evebox_data:
+  portainer_data:
