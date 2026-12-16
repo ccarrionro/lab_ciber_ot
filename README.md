@@ -118,3 +118,20 @@ Durante la construcción y validación de las distintas fases del laboratorio se
 * **Resolución:**
   * Incorporar seguimiento de estado (`-m conntrack --ctstate ESTABLISHED,RELATED`) en `gw-purdue-fw` para autorizar de forma automática el tráfico de retorno de sesiones legítimas ya establecidas.
   * Segmentar las operaciones a nivel de aplicación (inspección de cabecera MBAP y código de función Modbus) para distinguir consultas de solo lectura (`FC 01`, `FC 02`, `FC 03`, `FC 04`) frente a comandos de escritura o diagnóstico (`FC 05`, `FC 06`, `FC 08`, `FC 15`, `FC 16`), restringiendo las operaciones de escritura exclusivamente a la estación de supervisión autorizada en `purdue_l2`.
+
+---
+
+## 5. Matriz de Reglas de Firewall por Zonas y Conductos (`gw-purdue-fw`)
+
+Siguiendo el modelo de **Zonas y Conductos de ISA/IEC 62443-3-2**, el contenedor **`gw-purdue-fw`** aplica una política de **denegación por defecto (*Implicit Deny*)** sobre la cadena `DOCKER-USER` / `FORWARD`. Solo se autorizan los flujos estrictamente necesarios entre zonas adyacentes, registrando (`LOG`) todo intento no autorizado antes de descartarlo (`DROP`).
+
+| Conducto | Zona Origen | Zona Destino | Puerto / Protocolo | Acción | Justificación Técnica y Control Aplicado |
+| :--- | :--- | :--- | :--- | :--- | :--- |
+| **C-00** | `ANY` | `ANY` | `ESTABLISHED,RELATED` | `ACCEPT` | Seguimiento de estado (*stateful*): permite únicamente paquetes de respuesta de sesiones legítimas ya iniciadas. |
+| **C-01** | **Nivel 4 — IT**<br>`purdue_it` (`10.10.4.0/24`) | **Nivel 3.5 — IDMZ**<br>`purdue_dmz` (`10.10.35.0/24`) | `TCP 22, 443, 3001`<br>(SSH / HTTPS / HTTP) | `ACCEPT` | Acceso administrativo al *Jump Host* y consulta de paneles de estado (Uptime Kuma y visor topológico). |
+| **C-02** | **Nivel 4 — IT**<br>`purdue_it` (`10.10.4.0/24`) | **Niveles 1–2 — OT**<br>`purdue_l2` / `purdue_l1` | `ANY`<br>(`IP / TCP / UDP / ICMP`) | `LOG + DROP` | **Regla de oro Purdue:** prohíbe cualquier salto directo desde la red corporativa hacia planta o control básico. |
+| **C-03** | **Nivel 3.5 — IDMZ**<br>`purdue_dmz` (`10.10.35.0/24`) | **Nivel 2–3 — SCADA/HMI**<br>`purdue_l2` (`10.10.2.0/24`) | `ICMP` / `TCP 80, 443, 1880` | `ACCEPT` | Sondeo controlado de disponibilidad (*health checks*) desde Uptime Kuma y recolección de telemetría replicada. |
+| **C-04** | **Nivel 3.5 — IDMZ**<br>`purdue_dmz` (`10.10.35.0/24`) | **Nivel 0–1 — Campo/PLC**<br>`purdue_l1` (`10.10.1.0/24`) | `TCP 502` / `ANY` | `LOG + DROP` | Impide que servicios expuestos en la DMZ industrial interroguen o escriban directamente sobre los PLCs. |
+| **C-05** | **Nivel 2–3 — SCADA/HMI**<br>`purdue_l2` (`n2-hmi-estacion1`) | **Nivel 0–1 — Campo/PLC**<br>`purdue_l1` (`n1-plc-linea1`) | `TCP 502`<br>(Modbus/TCP) | `ACCEPT` | Sondeo operativo HMI → PLC (`FC 01–04`) y envío autorizado de consignas (`FC 06, 16`) bajo inspección pasiva. |
+| **C-06** | **Nivel 0–1 — Campo/PLC**<br>`purdue_l1` (`10.10.1.0/24`) | **Niveles 3.5 y 4**<br>`purdue_dmz` / `purdue_it` | `ANY` | `LOG + DROP` | Bloquea conexiones salientes iniciadas desde controladores de campo hacia niveles superiores o redes externas. |
+| **C-99** | `ANY` | `ANY` | `ANY` | `LOG + DROP` | Política residual de cierre por defecto conforme a **ISA/IEC 62443-3-3 (SR 5.1 — Segmentación de red)**. |
