@@ -187,3 +187,9 @@ docker exec z0-atacante-ot python3 /opt/simulador_ataques.py recon
 docker exec z0-atacante-ot python3 /opt/simulador_ataques.py tamper
 docker exec z0-atacante-ot python3 /opt/simulador_ataques.py fc08
 docker exec z0-atacante-ot python3 /opt/simulador_ataques.py s7opcua
+
+### Consola Visual de Simulación de Amenazas y Análisis de Tráfico (`:8080`)
+El contenedor `z0-atacante-ot` (`10.10.10.99`) ejecuta la interfaz web **`http://localhost:8080`** para lanzar incidentes en un clic o activar el **Piloto Automático**, visualizando en tiempo real:
+* Telemetría física del reactor (Nivel, Temperatura y Presión) con gráfica temporal.
+* Registro vivo de tramas industriales con inspección hexadecimal/ASCII.
+* Enlaces directos a **Wireshark Web (`:3000`)**, **EveBox IDS (`:5636`)** y **FUXA SCADA (`:1881`)**.

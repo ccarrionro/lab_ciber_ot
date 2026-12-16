@@ -47,9 +47,12 @@ services:
     restart: unless-stopped
     depends_on:
       - z0-plc-proceso
+    ports:
+      - "8080:8080"   # Consola Visual de Amenazas y Trafico OT
     volumes:
       - ./simulador_ataques.py:/opt/simulador_ataques.py:ro
-    command: ["tail", "-f", "/dev/null"]
+      - ./consola_visual_ot.py:/opt/consola_visual_ot.py:ro
+    command: ["python3", "/opt/consola_visual_ot.py"]
     networks:
       zona0_campo:
         ipv4_address: 10.10.10.99

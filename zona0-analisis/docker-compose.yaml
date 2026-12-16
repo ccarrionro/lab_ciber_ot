@@ -1,0 +1,95 @@
+services:
+  # 1. PLC y Proceso Físico (ancla de red para el TAP pasivo y puertos web)
+  z0-plc-proceso:
+    image: python:3.11-alpine
+    container_name: z0-plc-proceso
+    restart: unless-stopped
+    volumes:
+      - ./plc_proceso_fisico.py:/opt/plc_proceso_fisico.py:ro
+    command: ["python3", "/opt/plc_proceso_fisico.py"]
+    ports:
+      - "3000:3000"   # Wireshark Web
+      - "5636:5636"   # EveBox Web (Alertas Suricata)
+    networks:
+      zona0_campo:
+        ipv4_address: 10.10.10.10
+
+  # 2. Maestro Industrial Normal (sondeo cíclico Modbus FC 03 cada 2s)
+  z0-maestro-normal:
+    image: python:3.11-alpine
+    container_name: z0-maestro-normal
+    restart: unless-stopped
+    depends_on:
+      - z0-plc-proceso
+    volumes:
+      - ./trafico_normal.py:/opt/trafico_normal.py:ro
+    command: ["python3", "/opt/trafico_normal.py"]
+    networks:
+      zona0_campo:
+        ipv4_address: 10.10.10.15
+
+  # 3. Nodo de Simulación de Incidentes (en reposo hasta ejecución manual)
+  z0-atacante-ot:
+    image: python:3.11-alpine
+    container_name: z0-atacante-ot
+    restart: unless-stopped
+    depends_on:
+      - z0-plc-proceso
+    volumes:
+      - ./simulador_ataques.py:/opt/simulador_ataques.py:ro
+    command: ["tail", "-f", "/dev/null"]
+    networks:
+      zona0_campo:
+        ipv4_address: 10.10.10.99
+
+  # 4. Wireshark Web conectado en modo TAP a eth0 del PLC
+  z0-wireshark-web:
+    image: lscr.io/linuxserver/wireshark:latest
+    container_name: z0-wireshark-web
+    restart: unless-stopped
+    network_mode: "service:z0-plc-proceso"
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    environment:
+      - PUID=1000
+      - PGID=1000
+      - TZ=Atlantic/Canary
+
+  # 5. Sensor IDS Pasivo Suricata sobre eth0 del PLC
+  z0-suricata:
+    image: jasonish/suricata:latest
+    container_name: z0-suricata
+    restart: unless-stopped
+    network_mode: "service:z0-plc-proceso"
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+      - SYS_NICE
+    volumes:
+      - ./suricata/rules:/var/lib/suricata/rules:ro
+      - ./suricata/logs:/var/log/suricata
+    command: ["-i", "eth0", "-S", "/var/lib/suricata/rules/zona0.rules"]
+
+  # 6. Visor Web de Alertas EveBox
+  z0-evebox-web:
+    image: jasonish/evebox:latest
+    container_name: z0-evebox-web
+    restart: unless-stopped
+    network_mode: "service:z0-plc-proceso"
+    depends_on:
+      - z0-suricata
+    volumes:
+      - ./suricata/logs:/var/log/suricata:ro
+      - evebox_db:/var/lib/evebox
+    command: ["evebox", "server", "--no-auth", "--datastore", "sqlite", "-D", "/var/lib/evebox", "--input", "/var/log/suricata/eve.json"]
+
+volumes:
+  evebox_db:
+
+networks:
+  zona0_campo:
+    driver: bridge
+    ipam:
+      config:
+        - subnet: 10.10.10.0/24
