@@ -1,2 +1,96 @@
-# lab_ciber_ot
-Gemelo digital de una industria, para el aprendizaje de ciberseguridad en OT
+# Laboratorio de Ciberseguridad OT / ICS — Arquitectura Purdue
+
+Entorno virtualizado desplegado sobre **WSL2 y Docker Compose** para el diseño, segmentación, simulación, monitorización y defensa de redes industriales (**OT / ICS / SCADA**).
+
+El proyecto reproduce una infraestructura industrial segmentada bajo el **Modelo Purdue (ISA-95 / ISA-99)** y el enfoque de **Zonas y Conductos de ISA/IEC 62443**, permitiendo estudiar el comportamiento de los protocolos industriales y validar controles de seguridad sin comprometer activos físicos en producción.
+
+---
+
+## 1. Arquitectura de Red y Segmentación (Modelo Purdue)
+
+El núcleo de enrutamiento y control de acceso del laboratorio es el contenedor **`gw-purdue-fw`**, que actúa como enrutador de Capa 3 y firewall perimetral/interno con interfaces estáticas (`.254`) en cada segmento de red:
+
+| Nivel Purdue | Red Docker | Subred | Gateway (`gw-purdue-fw`) | Activos y Función Principal |
+| :--- | :--- | :--- | :--- | :--- |
+| **Nivel 4 (IT)** | `purdue_it` | `10.10.4.0/24` | `10.10.4.254` | Entorno corporativo, herramientas de gestión, auditoría y simulación de tráfico externo. |
+| **Nivel 3.5 (IDMZ)** | `purdue_dmz` | `10.10.35.0/24` | `10.10.35.254` | Zona Desmilitarizada Industrial: intermediación de datos, *Jump Hosts* y monitorización (**Uptime Kuma** / visor topológico). |
+| **Nivel 2–3 (Control / SCADA)** | `purdue_l2` | `10.10.2.0/24` | `10.10.2.254` | Supervisión y operación de planta: estaciones **HMI / SCADA** (`n2-hmi-estacion1`), historiadores y estaciones de ingeniería. |
+| **Nivel 0–1 (Campo / PLC)** | `purdue_l1` | `10.10.1.0/24` | `10.10.1.254` | Control básico y proceso físico: simuladores de **PLC** (`n1-plc-linea1`), servidores **Modbus/TCP** y variables de campo. |
+
+### Principios de Diseño Aplicados
+* **Aislamiento estricto IT/OT:** No existe comunicación directa entre `purdue_it` (Nivel 4) y `purdue_l1` / `purdue_l2` (Niveles 1–2). Todo intercambio de información debe atravesar la **IDMZ (Nivel 3.5)**.
+* **Denegación por defecto (*Implicit Deny*):** Las políticas de reenvío (`FORWARD`) en `gw-purdue-fw` bloquean todo el tráfico inter-zona salvo los conductos explícitamente autorizados por IP origen, IP destino y puerto industrial.
+* **Prioridad operacional OT:** Diseño orientado a preservar la **Seguridad Física (*Safety*)**, la **Disponibilidad** y la **Integridad** del proceso industrial por encima de la confidencialidad tradicional de IT (**NIST SP 800-82 Rev. 3**).
+
+---
+
+## 2. Fases de Desarrollo, Procesos y Pruebas Realizadas
+
+El laboratorio se construye de forma incremental en **cuatro fases**, documentando los pasos técnicos ejecutados y las pruebas de validación asociadas a cada etapa.
+
+### Fase 1: Infraestructura Base, Segmentación de Red y Firewall Central
+**Objetivo:** Establecer las zonas de seguridad de red y garantizar el aislamiento perimetral e interno.
+
+* **Procesos y pasos realizados:**
+  1. **Definición de topología en Docker Compose:** Creación de las cuatro redes aisladas (`purdue_it`, `purdue_dmz`, `purdue_l2`, `purdue_l1`) con direccionamiento IP estático para evitar colisiones y facilitar la trazabilidad.
+  2. **Despliegue del nodo cortafuegos (`gw-purdue-fw`):** Configuración de un contenedor Linux con capacidades de red (`NET_ADMIN`) conectado simultáneamente a todas las subredes Purdue y con reenvío IPv4 habilitado.
+  3. **Implementación de reglas `iptables`:** Establecimiento de política por defecto `DROP` en la cadena `FORWARD`, habilitando únicamente el tráfico de retorno (`ESTABLISHED,RELATED`) y los conductos autorizados entre zonas adyacentes.
+  4. **Persistencia de configuración:** Creación de scripts de arranque para asegurar que las tablas de enrutamiento y las reglas de firewall se restauren automáticamente tras reiniciar Docker o el entorno WSL2.
+* **Pruebas de validación de la Fase 1:**
+  * **Verificación de bloqueo directo IT hacia OT:** Ejecución de pruebas de conectividad (`ping` y apertura de sockets TCP) desde `purdue_it` hacia `purdue_l1`, confirmando el descarte de paquetes en `gw-purdue-fw`.
+  * **Auditoría de políticas de firewall:** Revisión de las reglas activas en `gw-purdue-fw` para verificar la ausencia de permisos genéricos (`ANY-ANY`) y comprobar el registro (*logging*) de intentos bloqueados.
+  * **Prueba de persistencia:** Reinicio completo de los contenedores y validación de que las rutas estáticas y las reglas de aislamiento permanecen operativas sin intervención manual.
+
+---
+
+### Fase 2: Control Básico y Simulación de Proceso Físico (Niveles 0 y 1)
+**Objetivo:** Simular controladores industriales reales y validar el control de acceso sobre protocolos de campo.
+
+* **Procesos y pasos realizados:**
+  1. **Despliegue de simuladores PLC (`n1-plc-linea1`):** Puesta en marcha de servidores **Modbus/TCP (puerto 502)** en la red `purdue_l1` representando sensores, actuadores y registros de proceso.
+  2. **Definición del mapa de memoria industrial:** Configuración de bloques de *Coils* (salidas digitales), *Discrete Inputs* (entradas digitales), *Holding Registers* (consignas y parámetros) e *Input Registers* (lecturas analógicas).
+  3. **Restricción de conducto hacia Nivel 1:** Apertura controlada del puerto TCP 502 exclusivamente desde los equipos autorizados de supervisión en `purdue_l2`.
+* **Pruebas de validación de la Fase 2:**
+  * **Operación funcional de lectura y escritura:** Envío de peticiones Modbus desde un cliente autorizado utilizando códigos de función estándar (`FC 01`, `FC 03`, `FC 06` y `FC 16`), verificando la correcta actualización de valores en el PLC simulado.
+  * **Prueba de acceso no autorizado:** Intento de consulta o escritura Modbus desde un contenedor ubicado en `purdue_it`, confirmando el rechazo por política de segmentación.
+  * **Inspección de tramas a nivel de paquete:** Captura de tráfico en la interfaz de `purdue_l1` y análisis en **Wireshark** para verificar cabeceras MBAP, identificadores de unidad y códigos de función Modbus.
+
+---
+
+### Fase 3: Supervisión HMI, Operaciones de Planta y Monitorización de Estado (Niveles 2, 3 y 3.5)
+**Objetivo:** Integrar la capa de operación visual del proceso y la supervisión centralizada de disponibilidad.
+
+* **Procesos y pasos realizados:**
+  1. **Despliegue de estación HMI/SCADA (`n2-hmi-estacion1`):** Configuración de interfaces gráficas de operador en `purdue_l2` conectadas mediante sondeo periódico al simulador PLC de Nivel 1.
+  2. **Monitorización de disponibilidad en IDMZ:** Integración de **Uptime Kuma** en la zona de servicios para supervisar en tiempo real el estado y latencia de los nodos críticos del laboratorio.
+  3. **Visor topológico de red industrial:** Incorporación de una interfaz gráfica estilo arquitectura industrial para visualizar enlaces, estados de subred y flujo entre zonas Purdue.
+  4. **Separación de consultas operativas:** Configuración de acceso a paneles de supervisión desde niveles superiores a través de la IDMZ (`10.10.35.0/24`) sin exponer directamente los controladores de campo.
+* **Pruebas de validación de la Fase 3:**
+  * **Sincronización HMI con proceso:** Modificación de variables en el simulador de Nivel 1 y verificación de su reflejo en tiempo real en la pantalla del HMI, así como el envío de comandos de control desde el operador.
+  * **Simulación de caída de servicio:** Detención controlada de un nodo de planta para verificar la detección inmediata y la generación de alerta en Uptime Kuma.
+  * **Verificación de aislamiento de consultas:** Comprobación de que los usuarios en `purdue_it` acceden únicamente a los servicios publicados en `purdue_dmz` sin visibilidad directa sobre `10.10.1.0/24`.
+
+---
+
+### Fase 4: Visibilidad Pasiva (IDS/NDR), Hardening y Respuesta a Incidentes (SOC OT)
+**Objetivo:** Incorporar detección pasiva de anomalías sin impactar en los tiempos de ciclo de planta y aplicar medidas de bastionado.
+
+* **Procesos y pasos realizados:**
+  1. **Monitorización pasiva de tráfico (concepto SPAN / Network TAP):** Captura silenciosa del tráfico que circula por `purdue_l1` y `purdue_l2` evitando escaneos activos agresivos que puedan bloquear PLCs.
+  2. **Inspección Profunda de Paquetes (DPI) industrial:** Análisis de protocolos OT con **Wireshark / TShark**, **Suricata** (detección basada en firmas) y **Zeek** (telemetría estructurada en JSON) para identificar comandos críticos (como escrituras en registros o reinicios).
+  3. **Correlación de eventos y mapeo MITRE ATT&CK for ICS:** Clasificación de alertas detectadas (reconocimiento activo, manipulación de parámetros de control) para su integración en un SIEM (**Wazuh / Graylog**).
+  4. **Bastionado (*Hardening*) y Procedimientos Operativos (SOP):** Reducción de superficie de ataque en contenedores y servicios (mínimo privilegio, deshabilitación de servicios innecesarios y protocolos de contención en `gw-purdue-fw`).
+* **Pruebas de validación de la Fase 4:**
+  * **Detección de reconocimiento no autorizado:** Ejecución controlada de un escaneo de puertos hacia `purdue_l1` verificando la generación de alerta en el sensor IDS sin degradar la comunicación HMI–PLC.
+  * **Detección de escritura anómala (MITRE ATT&CK ICS – *Impair Process Control*):** Envío de una trama de escritura Modbus (`FC 06` / `FC 16`) fuera del patrón normal y comprobación de la alerta DPI correspondiente.
+  * **Simulacro de aislamiento de emergencia:** Aplicación de bloqueo preventivo en el conducto `purdue_dmz` <-> `purdue_l2` en `gw-purdue-fw`, verificando que la célula de control (`purdue_l1` + `purdue_l2`) sigue operando en modo isla de forma segura.
+
+---
+
+## 3. Marco Normativo y Estándares de Referencia
+
+* **ISA/IEC 62443 (2-1, 3-2, 3-3):** Modelo de Zonas y Conductos, evaluación de riesgos OT y Niveles de Seguridad (SL).
+* **Modelo Purdue (ISA-95 / ISA-99):** Jerarquía funcional de redes industriales y diseño de DMZ Industrial (Nivel 3.5).
+* **NIST SP 800-82 Rev. 3:** *Guide to Operational Technology (OT) Security*.
+* **MITRE ATT&CK for ICS:** Matriz de tácticas y técnicas aplicadas a entornos de control industrial.
+* **Directiva NIS2:** Requisitos de gestión de riesgos, segmentación y resiliencia en infraestructuras críticas.
