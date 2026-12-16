@@ -193,3 +193,8 @@ El contenedor `z0-atacante-ot` (`10.10.10.99`) ejecuta la interfaz web **`http:/
 * Telemetría física del reactor (Nivel, Temperatura y Presión) con gráfica temporal.
 * Registro vivo de tramas industriales con inspección hexadecimal/ASCII.
 * Enlaces directos a **Wireshark Web (`:3000`)**, **EveBox IDS (`:5636`)** y **FUXA SCADA (`:1881`)**.
+
+---
+
+### Defensa Activa OT e Informes Técnicos Automatizados (`:8080`)
+Desde **`http://localhost:8080`** es posible activar en caliente la **Defensa Activa (IPS / DPI L7)** del PLC (`10.10.10.10`) y exportar informes técnicos de auditoría a **`docs/informe_auditoria_zona0_*.md`** con cronología de incidentes, mapeo MITRE ATT&CK for ICS y volcados hexadecimales.

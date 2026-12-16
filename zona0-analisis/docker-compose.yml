@@ -7,8 +7,8 @@ services:
       - ./plc_proceso_fisico.py:/opt/plc_proceso_fisico.py:ro
     command: ["python3", "/opt/plc_proceso_fisico.py"]
     ports:
-      - "3000:3000"   # Wireshark Web
-      - "5636:5636"   # EveBox Web (Suricata)
+      - "3000:3000"
+      - "5636:5636"
     networks:
       zona0_campo:
         ipv4_address: 10.10.10.10
@@ -33,7 +33,7 @@ services:
     depends_on:
       - z0-plc-proceso
     ports:
-      - "1881:1881"   # Interfaz Web SCADA / HMI FUXA
+      - "1881:1881"
     volumes:
       - fuxa_appdata:/usr/src/app/FUXA/server/_appdata
       - fuxa_db:/usr/src/app/FUXA/server/_db
@@ -48,10 +48,11 @@ services:
     depends_on:
       - z0-plc-proceso
     ports:
-      - "8080:8080"   # Consola Visual de Amenazas y Trafico OT
+      - "8080:8080"
     volumes:
       - ./simulador_ataques.py:/opt/simulador_ataques.py:ro
       - ./consola_visual_ot.py:/opt/consola_visual_ot.py:ro
+      - ../docs:/opt/docs
     command: ["python3", "/opt/consola_visual_ot.py"]
     networks:
       zona0_campo:
