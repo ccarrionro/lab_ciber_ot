@@ -6,3 +6,11 @@ Bitácora automatizada de avances, configuraciones y pruebas realizadas en `lab_
 - **Modificado:** `.gitignore`
 - **Modificado:** `1.sh`
 - **Nuevo:** `scripts/`
+
+### 2026-12-17 (08:58)
+- **Modificado:** `.gitignore`
+- **Modificado:** `docker-compose.fase1-pro.yml`
+- **Modificado:** `firewall/apply_fase1_pro_rules.sh`
+- **Modificado:** `scripts/validate_fase1_pro.py`
+- **Nuevo:** `docs/`
+- **Nuevo:** `scripts/switch_zone.sh`

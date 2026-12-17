@@ -1,17 +1,10 @@
 #!/usr/bin/env python3
-"""
-Validacion de Fase 1 Reforzada:
-1. Handshake OPC UA (HEL -> ACK) en TCP 4840
-2. Handshake Siemens S7comm / COTP (CR -> CC) en TCP 102
-3. Zona SIS (10.10.0.10): lectura FC 03 permitida y bloqueo de escritura
-"""
-
 import socket
 import struct
 import sys
 
 
-def check_opcua(host="10.10.1.20", port=4840):
+def check_opcua(host="10.10.10.50", port=4840):
     hel_body = struct.pack("<IIIII", 0, 65536, 65536, 16777216, 0) + b"\x00\x00\x00\x00"
     hel_pkt = b"HELF" + struct.pack("<I", 8 + len(hel_body)) + hel_body
     with socket.create_connection((host, port), timeout=3.0) as s:
@@ -20,8 +13,7 @@ def check_opcua(host="10.10.1.20", port=4840):
         return resp.startswith(b"ACKF")
 
 
-def check_s7comm(host="10.10.1.20", port=102):
-    # TPKT + COTP Connection Request (CR)
+def check_s7comm(host="10.10.10.50", port=102):
     cotp_cr = bytes([0x11, 0xE0, 0x00, 0x00, 0x00, 0x01, 0x00, 0xC1, 0x02, 0x01, 0x00, 0xC2, 0x02, 0x01, 0x02, 0xC0, 0x01, 0x0A])
     tpkt = bytes([0x03, 0x00]) + struct.pack(">H", 4 + len(cotp_cr))
     with socket.create_connection((host, port), timeout=3.0) as s:
@@ -30,15 +22,13 @@ def check_s7comm(host="10.10.1.20", port=102):
         return len(resp) >= 6 and resp[0] == 0x03 and resp[5] == 0xD0
 
 
-def check_sis_read_only(host="10.10.0.10", port=502):
-    # Lectura FC 03 debe funcionar
+def check_sis_read_only(host="10.10.50.10", port=502):
     read_pdu = struct.pack(">HHHBBHH", 1, 0, 6, 1, 0x03, 0, 2)
     with socket.create_connection((host, port), timeout=3.0) as s:
         s.sendall(read_pdu)
         r_resp = s.recv(256)
         read_ok = len(r_resp) >= 9 and r_resp[7] == 0x03
 
-    # Escritura FC 06 debe quedar bloqueada (timeout o excepcion)
     write_pdu = struct.pack(">HHHBBHH", 2, 0, 6, 1, 0x06, 0, 99)
     write_blocked = False
     try:

@@ -198,3 +198,11 @@ El contenedor `z0-atacante-ot` (`10.10.10.99`) ejecuta la interfaz web **`http:/
 
 ### Defensa Activa OT e Informes Técnicos Automatizados (`:8080`)
 Desde **`http://localhost:8080`** es posible activar en caliente la **Defensa Activa (IPS / DPI L7)** del PLC (`10.10.10.10`) y exportar informes técnicos de auditoría a **`docs/informe_auditoria_zona0_*.md`** con cronología de incidentes, mapeo MITRE ATT&CK for ICS y volcados hexadecimales.
+
+**2026-12-17 (08:58):**
+- **Modificado:** `.gitignore`
+- **Modificado:** `docker-compose.fase1-pro.yml`
+- **Modificado:** `firewall/apply_fase1_pro_rules.sh`
+- **Modificado:** `scripts/validate_fase1_pro.py`
+- **Nuevo:** `docs/`
+- **Nuevo:** `scripts/switch_zone.sh`
