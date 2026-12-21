@@ -1,10 +1,7 @@
-.env
+*.bak*
+*.log
+__pycache__/
+*.pyc
 *.pcap
 *.pcapng
-*.log
-*.key
-*.pem
-__pycache__/
 .DS_Store
-.auto_sync.log
-zona0-analisis/suricata/logs/

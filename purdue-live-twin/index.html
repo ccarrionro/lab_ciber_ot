@@ -2,638 +2,712 @@
 <html lang="es">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Gemelo Digital OT — Estado y Tráfico en Tiempo Real</title>
+  <title>Purdue Live Twin · Analizador OT & Simulador Wireshark</title>
   <style>
     :root {
-      --bg: #0b1120;
-      --panel: #111827;
-      --border: #1f2937;
-      --text: #f3f4f6;
-      --muted: #9ca3af;
+      --bg: #020617;
+      --panel: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
       --green: #10b981;
       --red: #ef4444;
+      --blue: #38bdf8;
       --amber: #f59e0b;
-      --blue: #3b82f6;
-      --purple: #8b5cf6;
+      --purple: #c084fc;
+      --rose: #fb7185;
+      --cyan: #22d3ee;
     }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
+    * { box-sizing: border-box; }
     body {
+      margin: 0;
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
       background: var(--bg);
       color: var(--text);
-      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
-      padding: 14px;
+      display: flex;
+      flex-direction: column;
+      height: 100vh;
+      overflow: hidden;
     }
     header {
       display: flex;
-      justify-content: space-between;
       align-items: center;
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 18px;
-      margin-bottom: 12px;
-      flex-wrap: wrap;
-      gap: 10px;
-    }
-    .title-group h1 { font-size: 17px; font-weight: 700; letter-spacing: 0.3px; }
-    .title-group p { font-size: 12px; color: var(--muted); margin-top: 2px; }
-    .kpis { display: flex; gap: 14px; align-items: center; flex-wrap: wrap; }
-    .kpi {
-      background: #0f172a;
-      border: 1px solid var(--border);
-      padding: 6px 12px;
-      border-radius: 8px;
-      font-size: 12px;
-    }
-    .kpi strong { font-size: 14px; margin-left: 4px; }
-    .pulse-dot {
-      display: inline-block; width: 9px; height: 9px; border-radius: 50%;
-      background: var(--green); margin-right: 6px;
-      box-shadow: 0 0 8px var(--green);
-      animation: blink 1.5s infinite;
-    }
-    @keyframes blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.35; } }
-    @keyframes flowDash { to { stroke-dashoffset: -24; } }
-    .traffic-active {
-      stroke-dasharray: 8 4;
-      animation: flowDash 0.7s linear infinite;
-    }
-    .diagram-card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 10px;
-      margin-bottom: 12px;
-      overflow-x: auto;
-    }
-    svg { width: 100%; min-width: 1040px; height: auto; display: block; }
-    .node-box { cursor: pointer; transition: opacity 0.2s; }
-    .node-box:hover { opacity: 0.88; }
-    .bottom-grid {
-      display: grid;
-      grid-template-columns: 1fr 1.45fr;
-      gap: 12px;
-    }
-    @media (max-width: 1024px) { .bottom-grid { grid-template-columns: 1fr; } }
-    .card {
-      background: var(--panel);
-      border: 1px solid var(--border);
-      border-radius: 10px;
-      padding: 12px 14px;
-    }
-    .card-header {
-      display: flex;
       justify-content: space-between;
-      align-items: center;
-      margin-bottom: 10px;
-      gap: 8px;
-      flex-wrap: wrap;
+      padding: 8px 16px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
     }
-    .card-header h2 { font-size: 14px; font-weight: 700; }
-    .filters button {
-      background: #1e293b;
+    .title-group h1 { margin: 0; font-size: 15px; }
+    .title-group span { font-size: 11px; color: var(--muted); }
+    .global-actions { display: flex; gap: 6px; align-items: center; }
+    .btn {
+      border: 1px solid var(--border);
+      background: var(--card);
       color: var(--text);
-      border: 1px solid #334155;
       padding: 4px 9px;
-      border-radius: 6px;
+      border-radius: 5px;
       font-size: 11px;
+      font-weight: 600;
       cursor: pointer;
     }
-    .filters button.active { background: var(--blue); border-color: var(--blue); font-weight: 600; }
-    table { width: 100%; border-collapse: collapse; font-size: 12px; }
-    th, td { text-align: left; padding: 6px 8px; border-bottom: 1px solid #1f2937; font-family: ui-monospace, SFMono-Regular, Menlo, monospace; }
-    th { color: var(--muted); font-family: system-ui, sans-serif; font-weight: 600; font-size: 11px; }
-    .badge {
-      padding: 2px 6px; border-radius: 4px; font-size: 10px; font-weight: 700;
+    .btn:hover { filter: brightness(1.15); }
+    .btn-on { background: #065f46; border-color: var(--green); color: #d1fae5; }
+    .btn-off { background: #7f1d1d; border-color: var(--red); color: #fecaca; }
+    .btn-phase1 { background: #1e3a8a; border-color: var(--blue); color: #dbeafe; }
+
+    /* Pestañas compactas */
+    .tabs {
+      display: flex;
+      gap: 4px;
+      padding: 6px 16px 0 16px;
+      background: var(--panel);
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
     }
-    .b-modbus { background: rgba(245,158,11,0.2); color: #fbbf24; }
-    .b-http { background: rgba(59,130,246,0.2); color: #60a5fa; }
-    .b-icmp { background: rgba(16,185,129,0.2); color: #34d399; }
-    .b-drop { background: rgba(239,68,68,0.2); color: #f87171; }
-    .scroll-box { max-height: 250px; overflow-y: auto; }
+    .tab {
+      padding: 6px 12px;
+      font-size: 11.5px;
+      font-weight: 600;
+      color: var(--muted);
+      background: transparent;
+      border: 1px solid transparent;
+      border-bottom: none;
+      border-radius: 6px 6px 0 0;
+      cursor: pointer;
+    }
+    .tab.active {
+      color: var(--text);
+      background: var(--bg);
+      border-color: var(--border);
+    }
+    .tab .dot {
+      display: inline-block;
+      width: 7px; height: 7px;
+      border-radius: 50%;
+      margin-right: 5px;
+      background: #475569;
+    }
+    .tab.has-active .dot { background: var(--green); }
+
+    /* Zona superior de tarjetas: compacta */
+    #zone-content {
+      padding: 10px 16px;
+      background: #060b16;
+      border-bottom: 2px solid var(--border);
+      flex-shrink: 0;
+    }
+    .grid {
+      display: flex;
+      gap: 10px;
+      overflow-x: auto;
+      padding-bottom: 2px;
+    }
+    .card {
+      display: flex;
+      gap: 9px;
+      align-items: center;
+      padding: 8px 10px;
+      border-radius: 8px;
+      background: var(--panel);
+      border: 1.5px solid var(--border);
+      min-width: 245px;
+      flex-shrink: 0;
+    }
+    .card.on { border-color: var(--green); }
+    .card.off { border-color: #7f1d1d; background: #1c1013; }
+    .card img {
+      width: 40px; height: 40px;
+      object-fit: contain;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 6px;
+      padding: 3px;
+      flex-shrink: 0;
+    }
+    .card.off img { opacity: 0.45; }
+    .card-info { flex: 1; min-width: 0; }
+    .card-title { font-size: 11.5px; font-weight: 700; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .card-ip { font-family: monospace; font-size: 10px; color: var(--blue); }
+    .card-proto { font-family: monospace; font-size: 9.5px; color: var(--muted); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+    .power-dot {
+      width: 14px; height: 14px;
+      border-radius: 50%;
+      border: 2px solid #020617;
+      cursor: pointer;
+      flex-shrink: 0;
+      box-shadow: 0 0 0 1px #475569;
+    }
+    .power-dot.is-on { background: var(--red); }
+    .power-dot.is-off { background: var(--green); }
+
+    /* Analizador Wireshark: ocupa TODO el resto de la pantalla */
+    .wireshark-wrap {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      background: #020617;
+    }
+    .ws-toolbar {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 14px;
+      background: #0f172a;
+      border-bottom: 1px solid var(--border);
+      flex-shrink: 0;
+    }
+    .ws-filter {
+      flex: 1;
+      background: #020617;
+      color: #d1fae5;
+      border: 1px solid #334155;
+      border-radius: 5px;
+      padding: 5px 10px;
+      font-family: monospace;
+      font-size: 11.5px;
+      outline: none;
+    }
+    .ws-filter:focus { border-color: var(--green); }
+    .ws-chips { display: flex; gap: 5px; flex-wrap: wrap; }
+    .chip {
+      font-size: 10px;
+      font-family: monospace;
+      padding: 3px 7px;
+      border-radius: 4px;
+      background: var(--card);
+      border: 1px solid var(--border);
+      color: var(--muted);
+      cursor: pointer;
+    }
+    .chip.active { color: var(--text); border-color: var(--blue); background: #1e3a8a; }
+
+    /* Panel 1: Lista de paquetes */
+    .ws-list {
+      flex: 1.4;
+      overflow-y: auto;
+      border-bottom: 2px solid var(--border);
+    }
+    table { width: 100%; border-collapse: collapse; font-family: monospace; font-size: 11px; }
+    th, td { padding: 4px 8px; text-align: left; border-bottom: 1px solid #1e293b; white-space: nowrap; }
+    th {
+      position: sticky; top: 0;
+      background: #1e293b;
+      color: #e2e8f0;
+      font-weight: 600;
+      z-index: 2;
+    }
+    tbody tr { cursor: pointer; }
+    tbody tr:hover { filter: brightness(1.2); }
+    tbody tr.selected { outline: 1px solid #f8fafc; filter: brightness(1.25); }
+    .row-modbus   { background: rgba(16, 185, 129, 0.12); color: #a7f3d0; }
+    .row-profinet { background: rgba(56, 189, 248, 0.12); color: #bae6fd; }
+    .row-s7       { background: rgba(245, 158, 11, 0.14); color: #fde68a; }
+    .row-opcua    { background: rgba(192, 132, 252, 0.14); color: #e9d5ff; }
+    .row-enip     { background: rgba(251, 113, 133, 0.14); color: #fecdd3; }
+    .row-mqtt     { background: rgba(34, 211, 238, 0.12); color: #a5f3fc; }
+
+    /* Panel inferior dividido: Disección + Hex Dump */
+    .ws-bottom {
+      flex: 0.9;
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      min-height: 150px;
+      background: #060b16;
+    }
+    .ws-details, .ws-hex {
+      padding: 8px 12px;
+      overflow-y: auto;
+      font-family: monospace;
+      font-size: 11px;
+    }
+    .ws-details { border-right: 1px solid var(--border); }
+    .ws-pane-title {
+      font-size: 10px;
+      text-transform: uppercase;
+      color: var(--muted);
+      letter-spacing: 0.5px;
+      margin-bottom: 6px;
+      font-weight: 700;
+    }
+    details { margin-bottom: 4px; }
+    summary { cursor: pointer; color: #e2e8f0; font-weight: 600; }
+    .kv { padding-left: 16px; color: #94a3b8; line-height: 1.45; }
+    .kv b { color: #38bdf8; font-weight: 600; }
+    pre.hex { margin: 0; color: #cbd5e1; line-height: 1.5; font-size: 10.5px; }
+  
+    :root { --ws-font-size: 11px; }
+    .ws-list table { font-size: var(--ws-font-size) !important; }
+    .ws-details, .ws-hex { font-size: var(--ws-font-size) !important; }
+    pre.hex { font-size: calc(var(--ws-font-size) - 0.5px) !important; }
+    .font-ctrl { display: flex; gap: 3px; align-items: center; margin-left: 4px; }
+    .font-btn {
+      background: #1e293b; color: #e2e8f0; border: 1px solid #475569;
+      border-radius: 4px; padding: 2px 6px; font-family: monospace;
+      font-size: 11px; font-weight: 700; cursor: pointer;
+    }
+    .font-btn:hover { background: #334155; border-color: #38bdf8; }
+  
+    .tabs { align-items: center; }
+    .zone-actions {
+      margin-left: auto;
+      display: flex;
+      gap: 6px;
+      align-items: center;
+      padding-bottom: 5px;
+    }
+    .zone-status-msg {
+      font-family: monospace;
+      font-size: 10.5px;
+      color: #94a3b8;
+      margin-right: 4px;
+    }
+  
+    .toggle-switch {
+      position: relative;
+      width: 34px;
+      height: 18px;
+      border-radius: 99px;
+      background: #7f1d1d;
+      border: 1px solid #ef4444;
+      cursor: pointer;
+      flex-shrink: 0;
+      transition: background 0.2s, border-color 0.2s;
+    }
+    .toggle-switch::after {
+      content: "";
+      position: absolute;
+      top: 2px;
+      left: 2px;
+      width: 12px;
+      height: 12px;
+      border-radius: 50%;
+      background: #f8fafc;
+      transition: transform 0.2s;
+    }
+    .toggle-switch.is-on {
+      background: #065f46;
+      border-color: #10b981;
+    }
+    .toggle-switch.is-on::after {
+      transform: translateX(16px);
+    }
   </style>
 </head>
 <body>
+
   <header>
     <div class="title-group">
-      <h1><span class="pulse-dot"></span>GEMELO DIGITAL OT — SUPERVISIÓN EN TIEMPO REAL (ARQUITECTURA PURDUE)</h1>
-      <p>Topología viva, estado de contenedores Docker, métricas de enlace y captura de paquetes en gw-purdue-fw</p>
+      <h1>Purdue Live Twin · Analizador de Tráfico OT (Simulador Wireshark)</h1>
+      <span>Fase 1: 1 PLC activo (S7-1200) · Switch Industrial · Tráfico multiprotocolo continuo</span>
     </div>
-    <div class="kpis">
-      <div class="kpi">Nodos Activos: <strong id="kpi-active" style="color:var(--green)">--/18</strong></div>
-      <div class="kpi">Tráfico Total FW: <strong id="kpi-pps" style="color:var(--blue)">0.0 pps</strong></div>
-      <div class="kpi">Último sondeo: <strong id="kpi-time">--:--:--</strong></div>
+    <div class="global-actions">
+      <button class="btn btn-phase1" onclick="activatePhase1()">⚡ Solo Fase 1 (Z0+N1)</button>
+      <button class="btn" id="btn-pause" onclick="togglePause()">⏸ Pausar</button>
+      <button class="btn" onclick="clearPackets()">🗑 Limpiar</button>
+      <button class="btn btn-on" onclick="dockerCtrl('start','ALL')">▶ TODO ON</button>
+      <button class="btn btn-off" onclick="dockerCtrl('stop','ALL')">■ TODO OFF</button>
     </div>
   </header>
 
-  <div class="diagram-card">
-    <svg id="purdue-svg" viewBox="0 0 1160 760" xmlns="http://www.w3.org/2000/svg">
-      <defs>
-        <marker id="arr-g" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M0 1 L10 5 L0 9 z" fill="#10b981"/>
-        </marker>
-        <marker id="arr-b" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M0 1 L10 5 L0 9 z" fill="#3b82f6"/>
-        </marker>
-        <marker id="arr-a" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M0 1 L10 5 L0 9 z" fill="#f59e0b"/>
-        </marker>
-        <marker id="arr-p" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
-          <path d="M0 1 L10 5 L0 9 z" fill="#8b5cf6"/>
-        </marker>
-      </defs>
+  <nav class="tabs" id="zone-tabs"></nav>
+  <section id="zone-content"></section>
 
-      <!-- ZONA N4 -->
-      <rect x="16" y="14" width="760" height="122" rx="10" fill="#8b5cf6" fill-opacity="0.08" stroke="#8b5cf6" stroke-width="1.8"/>
-      <text x="32" y="36" fill="#a78bfa" font-size="13" font-weight="700">NIVEL 4 — RED CORPORATIVA IT (purdue_it · 10.10.40.0/24)</text>
-      <g id="zone-N4"></g>
-      <line id="link-eth3" x1="776" y1="75" x2="862" y2="75" stroke="#8b5cf6" stroke-width="3" marker-start="url(#arr-p)" marker-end="url(#arr-p)"/>
-      <text id="lbl-eth3" x="819" y="64" text-anchor="middle" fill="#c4b5fd" font-family="monospace" font-size="11">0.0 pps</text>
-
-      <!-- ZONA N3 DMZ -->
-      <rect x="16" y="150" width="760" height="196" rx="10" fill="#3b82f6" fill-opacity="0.08" stroke="#3b82f6" stroke-width="1.8"/>
-      <text x="32" y="172" fill="#60a5fa" font-size="13" font-weight="700">NIVEL 3 — DMZ OT / OPERACIONES SCADA (purdue_dmz · 10.10.30.0/24)</text>
-      <g id="zone-N3"></g>
-      <line id="link-eth2" x1="776" y1="248" x2="862" y2="248" stroke="#3b82f6" stroke-width="3" marker-start="url(#arr-b)" marker-end="url(#arr-b)"/>
-      <text id="lbl-eth2" x="819" y="237" text-anchor="middle" fill="#93c5fd" font-family="monospace" font-size="11">0.0 pps</text>
-
-      <!-- ZONA N2 -->
-      <rect x="16" y="360" width="760" height="164" rx="10" fill="#10b981" fill-opacity="0.08" stroke="#10b981" stroke-width="1.8"/>
-      <text x="32" y="382" fill="#34d399" font-size="13" font-weight="700">NIVEL 2 — SUPERVISIÓN HMI E INGENIERÍA (purdue_l2 · 10.10.20.0/24)</text>
-      <g id="zone-N2"></g>
-      <line id="link-eth1" x1="776" y1="442" x2="862" y2="442" stroke="#10b981" stroke-width="3" marker-start="url(#arr-g)" marker-end="url(#arr-g)"/>
-      <text id="lbl-eth1" x="819" y="431" text-anchor="middle" fill="#6ee7b7" font-family="monospace" font-size="11">0.0 pps</text>
-
-      <!-- ZONA N1 / Z0 -->
-      <rect x="16" y="538" width="760" height="206" rx="10" fill="#f59e0b" fill-opacity="0.08" stroke="#f59e0b" stroke-width="1.8"/>
-      <text x="32" y="560" fill="#fbbf24" font-size="13" font-weight="700">NIVEL 1 Y ZONA 0 — CONTROL PLC Y CAMPO (purdue_l1 · 10.10.10.0/24)</text>
-      <!-- Bus Switch Industrial -->
-      <line x1="255" y1="642" x2="758" y2="642" stroke="#f59e0b" stroke-width="2" stroke-dasharray="5 3"/>
-      <g id="zone-N1Z0"></g>
-      <line id="link-eth0" x1="776" y1="642" x2="862" y2="642" stroke="#f59e0b" stroke-width="3" marker-start="url(#arr-a)" marker-end="url(#arr-a)"/>
-      <text id="lbl-eth0" x="819" y="631" text-anchor="middle" fill="#fcd34d" font-family="monospace" font-size="11">0.0 pps</text>
-
-      <!-- FIREWALL CENTRAL gw-purdue-fw -->
-      <rect id="fw-box" x="864" y="14" width="280" height="730" rx="10" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
-      <circle id="fw-led" cx="886" cy="38" r="7" fill="#10b981"/>
-      <text x="902" y="43" fill="#f8fafc" font-size="15" font-weight="700">gw-purdue-fw</text>
-      <text id="fw-status-lbl" x="1130" y="43" text-anchor="end" fill="#10b981" font-family="monospace" font-size="12" font-weight="700">ACTIVO</text>
-      <text x="880" y="62" fill="#94a3b8" font-size="11">Enrutador L3 + Firewall (iptables-nft)</text>
-
-      <!-- Interfaces del Firewall -->
-      <rect x="878" y="74" width="252" height="44" rx="6" fill="#8b5cf6" fill-opacity="0.16" stroke="#8b5cf6"/>
-      <text x="888" y="93" fill="#e9d5ff" font-family="monospace" font-size="12" font-weight="700">eth3 · 10.10.40.254 (N4)</text>
-      <text id="stat-eth3" x="888" y="110" fill="#cbd5e1" font-family="monospace" font-size="11">0.0 kbps | 0.0 pps</text>
-
-      <rect x="878" y="226" width="252" height="44" rx="6" fill="#3b82f6" fill-opacity="0.16" stroke="#3b82f6"/>
-      <text x="888" y="245" fill="#dbeafe" font-family="monospace" font-size="12" font-weight="700">eth2 · 10.10.30.254 (N3)</text>
-      <text id="stat-eth2" x="888" y="262" fill="#cbd5e1" font-family="monospace" font-size="11">0.0 kbps | 0.0 pps</text>
-
-      <rect x="878" y="420" width="252" height="44" rx="6" fill="#10b981" fill-opacity="0.16" stroke="#10b981"/>
-      <text x="888" y="439" fill="#d1fae5" font-family="monospace" font-size="12" font-weight="700">eth1 · 10.10.20.254 (N2)</text>
-      <text id="stat-eth1" x="888" y="456" fill="#cbd5e1" font-family="monospace" font-size="11">0.0 kbps | 0.0 pps</text>
-
-      <rect x="878" y="620" width="252" height="44" rx="6" fill="#f59e0b" fill-opacity="0.16" stroke="#f59e0b"/>
-      <text x="888" y="639" fill="#fef3c7" font-family="monospace" font-size="12" font-weight="700">eth0 · 10.10.10.254 (N1/Z0)</text>
-      <text id="stat-eth0" x="888" y="656" fill="#cbd5e1" font-family="monospace" font-size="11">0.0 kbps | 0.0 pps</text>
-
-      <!-- Estado de segmentación IEC 62443 -->
-      <rect x="878" y="132" width="252" height="78" rx="6" fill="#ef4444" fill-opacity="0.12" stroke="#ef4444" stroke-dasharray="4 3"/>
-      <text x="888" y="151" fill="#fca5a5" font-size="11" font-weight="700">AISLAMIENTO N4 <-> N1/N2</text>
-      <text x="888" y="169" fill="#e2e8f0" font-family="monospace" font-size="11">IT Corporativo aislado de PLC</text>
-      <text x="888" y="187" fill="#e2e8f0" font-family="monospace" font-size="11">Acceso permitido vía DMZ N3</text>
-
-      <rect x="878" y="286" width="252" height="118" rx="6" fill="#1e293b" stroke="#334155"/>
-      <text x="888" y="305" fill="#93c5fd" font-size="11" font-weight="700">CONDUCTOS ACTIVOS PURDUE</text>
-      <text x="888" y="324" fill="#e2e8f0" font-family="monospace" font-size="11">N3 Node-RED -> N1 :502 (Modbus)</text>
-      <text x="888" y="342" fill="#e2e8f0" font-family="monospace" font-size="11">N2 FUXA     -> N1 :502 (Modbus)</text>
-      <text x="888" y="360" fill="#e2e8f0" font-family="monospace" font-size="11">N3 Kuma     -> Todas (ICMP/TCP)</text>
-      <text x="888" y="378" fill="#e2e8f0" font-family="monospace" font-size="11">Host WSL2   -> raw + DOCKER-USER</text>
-
-      <rect x="878" y="482" width="252" height="120" rx="6" fill="#1e293b" stroke="#334155"/>
-      <text x="888" y="501" fill="#6ee7b7" font-size="11" font-weight="700">PUERTOS EXPUESTOS (LOCALHOST)</text>
-      <text x="888" y="520" fill="#e2e8f0" font-family="monospace" font-size="11">:3001 Uptime Kuma | :1880 Node-RED</text>
-      <text x="888" y="538" fill="#e2e8f0" font-family="monospace" font-size="11">:1881 FUXA HMI    | :8082 Historian</text>
-      <text x="888" y="556" fill="#e2e8f0" font-family="monospace" font-size="11">:8081 HMI Sim     | :8090 Live Twin</text>
-      <text x="888" y="576" fill="#94a3b8" font-family="monospace" font-size="10">Filtro activo: <tspan id="active-filter-lbl" fill="#38bdf8">TODOS</tspan></text>
-    </svg>
-  </div>
-
-  <div class="bottom-grid">
-    <div class="card">
-      <div class="card-header">
-        <h2>Reglas de Filtrado y Contadores (iptables-nft FORWARD)</h2>
+  <!-- Analizador estilo Wireshark: ocupa todo el espacio restante -->
+  <section class="wireshark-wrap">
+    <div class="ws-toolbar">
+      <span style="font-family:monospace;font-size:11px;color:#10b981;font-weight:700;">Filtro:</span>
+      <input id="ws-filter-input" class="ws-filter" type="text"
+             placeholder="Aplicar filtro de visualización... (ej: modbus, profinet, s7comm, opcua, enip, mqtt, 502)"
+             oninput="renderPackets()" />
+      <div class="ws-chips">
+        <span class="chip active" onclick="setQuickFilter('')">Todos</span>
+        <span class="chip" onclick="setQuickFilter('modbus')">modbus</span>
+        <span class="chip" onclick="setQuickFilter('profinet')">profinet</span>
+        <span class="chip" onclick="setQuickFilter('s7comm')">s7comm</span>
+        <span class="chip" onclick="setQuickFilter('opcua')">opcua</span>
+        <span class="chip" onclick="setQuickFilter('enip')">enip</span>
+        <span class="chip" onclick="setQuickFilter('mqtt')">mqtt</span>
       </div>
-      <div class="scroll-box">
-        <table>
-          <thead>
-            <tr><th>Acción</th><th>Paquetes</th><th>Bytes</th><th>Origen</th><th>Destino</th></tr>
-          </thead>
-          <tbody id="fw-table"></tbody>
-        </table>
+            <div class="font-ctrl" title="Tamaño de fuente en Wireshark">
+        <button class="font-btn" onclick="changeWsFont(-1)">A-</button>
+        <span id="ws-font-label" style="font-family:monospace;font-size:10px;color:#94a3b8;min-width:28px;text-align:center;">11px</span>
+        <button class="font-btn" onclick="changeWsFont(1)">A+</button>
       </div>
+      <span id="pkt-counter" style="font-family:monospace;font-size:10.5px;color:#94a3b8;min-width:85px;text-align:right;">0 pkts</span>
     </div>
 
-    <div class="card">
-      <div class="card-header">
-        <h2>Tráfico en Tiempo Real (gw-purdue-fw)</h2>
-        <div class="filters">
-          <button class="active" onclick="setFilter('ALL', this)">Todos</button>
-          <button onclick="setFilter('MODBUS-TCP', this)">Modbus :502</button>
-          <button onclick="setFilter('HTTP', this)">SCADA / HMI</button>
-          <button onclick="setFilter('ICMP', this)">ICMP</button>
-        </div>
+    <div class="ws-list">
+      <table>
+        <thead>
+          <tr>
+            <th style="width:52px">No.</th>
+            <th style="width:82px">Hora</th>
+            <th style="width:155px">Origen</th>
+            <th style="width:155px">Destino</th>
+            <th style="width:115px">Protocolo</th>
+            <th style="width:58px">Len</th>
+            <th>Info (Resumen de trama)</th>
+          </tr>
+        </thead>
+        <tbody id="ws-tbody"></tbody>
+      </table>
+    </div>
+
+    <div class="ws-bottom">
+      <div class="ws-details" id="ws-details">
+        <div class="ws-pane-title">Disección de Paquete (Packet Details)</div>
+        <div style="color:#64748b;">Haz clic en cualquier paquete de la tabla superior para inspeccionar sus capas.</div>
       </div>
-      <div class="scroll-box">
-        <table>
-          <thead>
-            <tr><th>Hora</th><th>IF</th><th>Protocolo</th><th>Origen</th><th>Destino</th><th>Detalle</th></tr>
-          </thead>
-          <tbody id="pkt-table"></tbody>
-        </table>
+      <div class="ws-hex" id="ws-hex">
+        <div class="ws-pane-title">Volcado Hexadecimal / ASCII (Packet Bytes)</div>
+        <pre class="hex" style="color:#64748b;">-- Sin paquete seleccionado --</pre>
       </div>
     </div>
-  </div>
+  </section>
 
   <script>
-    let currentFilter = 'ALL';
-    let selectedNodeIp = null;
+    const ZONES = [
+      {
+        id: 'z0', label: 'Zona 0 · Campo',
+        nodes: [
+          { id: 'z0-sensores-sim',   name: 'z0-sensores-sim',   ip: '10.10.10.15', port: ':502/:34964', proto: 'Modbus FC06 · PROFINET · MQTT', img: '/img/sensor.png' },
+          { id: 'z0-actuadores-sim', name: 'z0-actuadores-sim', ip: '10.10.10.16', port: ':502/:34964', proto: 'Modbus FC03/06 · PROFINET',     img: '/img/actuador.png' },
+          { id: 'z0-celda-proceso',  name: 'z0-celda-proceso',  ip: '10.10.10.17', port: ':502',        proto: 'Proceso I/O Campo',              img: '/img/actuador.png' }
+        ]
+      },
+      {
+        id: 'n1', label: 'Nivel 1 · Control',
+        nodes: [
+          { id: 'n1-plc-sim',       name: 'n1-plc-sim (S7-1200)', ip: '10.10.10.11', port: ':102/:502/:4840', proto: 'S7comm · Modbus · OPC UA · PROFINET', img: '/img/s7_1200.png' },
+          { id: 'n1-sw-industrial', name: 'n1-sw-industrial',     ip: '10.10.10.2',  port: ':2323',           proto: 'Cisco 2950 · Switch L2 Trunk',         img: '/img/cisco_2950.png' },
+          { id: 'n1-plc-linea1',    name: 'n1-plc-linea1',        ip: '10.10.10.12', port: ':502/:44818',     proto: 'Modbus · EtherNet/IP (Standby)',       img: '/img/s7_1200.png' }
+        ]
+      },
+      {
+        id: 'n2', label: 'Nivel 2 · HMI / Ing.',
+        nodes: [
+          { id: 'n2-hmi-sim',         name: 'n2-hmi-sim',         ip: '10.10.20.11', port: ':502/:102',  proto: 'Modbus · S7comm · OPC UA', img: '/img/hmi.png' },
+          { id: 'n2-fuxa-hmi',        name: 'n2-fuxa-hmi',        ip: '10.10.20.10', port: ':1881/:502', proto: 'HTTP · Modbus TCP',        img: '/img/hmi.png' },
+          { id: 'n2-hmi-estacion1',   name: 'n2-hmi-estacion1',   ip: '10.10.20.12', port: ':80',        proto: 'HMI Web',                  img: '/img/hmi.png' },
+          { id: 'n2-eng-workstation', name: 'n2-eng-workstation', ip: '10.10.20.20', port: ':22/:102',   proto: 'TIA / SSH / S7comm',       img: '/img/pc.png' }
+        ]
+      },
+      {
+        id: 'n3', label: 'Nivel 3 · SCADA / IIoT',
+        nodes: [
+          { id: 'gw-purdue-fw',     name: 'gw-purdue-fw (2811)', ip: '10.10.x.1',   port: ':2324', proto: 'Router/Firewall · iptables-nft', img: '/img/cisco_2811.png' },
+          { id: 'n3-nodered-scada', name: 'n3-nodered-scada',    ip: '10.10.30.12', port: ':1880', proto: 'HTTP · MQTT · Modbus · OPC UA',  img: '/img/server.png' },
+          { id: 'n3-historian-sim', name: 'n3-historian-sim',    ip: '10.10.30.13', port: ':8086', proto: 'Historian / Series Temporales',  img: '/img/server.png' },
+          { id: 'n3-historian',     name: 'n3-historian',        ip: '10.10.30.14', port: ':5432', proto: 'SQL / Historian',                img: '/img/server.png' },
+          { id: 'n3-uptime-kuma',   name: 'n3-uptime-kuma',      ip: '10.10.30.15', port: ':3001', proto: 'Monitorización HTTP/TCP',        img: '/img/server.png' },
+          { id: 'n3-jump-host',     name: 'n3-jump-host',        ip: '10.10.30.20', port: ':22',   proto: 'SSH Bastion',                    img: '/img/server.png' }
+        ]
+      },
+      {
+        id: 'n4', label: 'Nivel 4 · IT / ERP',
+        nodes: [
+          { id: 'n4-erp-mes',  name: 'n4-erp-mes',  ip: '10.10.40.10', port: ':8080', proto: 'HTTP / REST API', img: '/img/server.png' },
+          { id: 'n4-admin-it', name: 'n4-admin-it', ip: '10.10.40.20', port: ':443',  proto: 'Admin IT / Web',  img: '/img/pc.png' }
+        ]
+      }
+    ];
 
-    const LAYOUT = {
-      N4: [
-        { id: 'n4-erp-mes', x: 32, y: 48, w: 355, h: 72 },
-        { id: 'n4-admin-it', x: 405, y: 48, w: 355, h: 72 }
-      ],
-      N3: [
-        { id: 'n3-nodered-scada', x: 32, y: 184, w: 234, h: 70 },
-        { id: 'n3-historian-sim', x: 279, y: 184, w: 234, h: 70 },
-        { id: 'n3-uptime-kuma', x: 526, y: 184, w: 234, h: 70 },
-        { id: 'n3-historian', x: 32, y: 264, w: 355, h: 68 },
-        { id: 'n3-jump-host', x: 405, y: 264, w: 355, h: 68 }
-      ],
-      N2: [
-        { id: 'n2-fuxa-hmi', x: 32, y: 394, w: 355, h: 54 },
-        { id: 'n2-hmi-sim', x: 405, y: 394, w: 355, h: 54 },
-        { id: 'n2-hmi-estacion1', x: 32, y: 458, w: 355, h: 54 },
-        { id: 'n2-eng-workstation', x: 405, y: 458, w: 355, h: 54 }
-      ],
-      N1Z0: [
-        { id: 'n1-sw-industrial', x: 32, y: 576, w: 222, h: 152 },
-        { id: 'n1-plc-sim', x: 272, y: 574, w: 238, h: 52 },
-        { id: 'n1-plc-linea1', x: 524, y: 574, w: 236, h: 52 },
-        { id: 'z0-celda-proceso', x: 272, y: 678, w: 156, h: 52 },
-        { id: 'z0-sensores-sim', x: 438, y: 678, w: 156, h: 52 },
-        { id: 'z0-actuadores-sim', x: 604, y: 678, w: 156, h: 52 }
-      ]
+    const IP_MAP = {
+      'z0-sensores-sim': '10.10.10.15',
+      'z0-actuadores-sim': '10.10.10.16',
+      'n1-sw-industrial': '10.10.10.2',
+      'n1-plc-sim': '10.10.10.11',
+      'n1-plc-linea1': '10.10.10.12',
+      'n2-hmi-sim': '10.10.20.11',
+      'n2-fuxa-hmi': '10.10.20.10',
+      'n3-nodered-scada': '10.10.30.12'
     };
 
-    function setFilter(f, btn) {
-      currentFilter = f;
-      selectedNodeIp = null;
-      document.getElementById('active-filter-lbl').textContent = f;
-      document.querySelectorAll('.filters button').forEach(b => b.classList.remove('active'));
-      if (btn) btn.classList.add('active');
+    let currentZone = 'z0';
+    let statusMap = {};
+    let packets = [];
+    let pktSeq = 1;
+    let selectedNo = null;
+    let paused = false;
+
+    function rowClass(proto) {
+      const p = proto.toLowerCase();
+      if (p.includes('modbus')) return 'row-modbus';
+      if (p.includes('profinet')) return 'row-profinet';
+      if (p.includes('s7')) return 'row-s7';
+      if (p.includes('opc')) return 'row-opcua';
+      if (p.includes('ethernet') || p.includes('enip')) return 'row-enip';
+      return 'row-mqtt';
     }
 
-    function toggleNodeFilter(ip, name) {
-      if (selectedNodeIp === ip) {
-        selectedNodeIp = null;
-        document.getElementById('active-filter-lbl').textContent = currentFilter;
-      } else {
-        selectedNodeIp = ip;
-        document.getElementById('active-filter-lbl').textContent = name + ' (' + ip + ')';
-      }
+    function shortProto(proto) {
+      if (proto.includes('Modbus')) return 'Modbus/TCP';
+      if (proto.includes('PROFINET DCP')) return 'PN-DCP';
+      if (proto.includes('PROFINET')) return 'PROFINET';
+      if (proto.includes('S7comm')) return 'S7comm';
+      if (proto.includes('OPC UA')) return 'OPC UA';
+      if (proto.includes('EtherNet/IP')) return 'ENIP/CIP';
+      if (proto.includes('MQTT')) return 'MQTT';
+      return 'HTTP/REST';
     }
 
-    function renderNodeCard(node, pos) {
-      const active = node && node.active;
-      const stroke = active ? '#10b981' : '#ef4444';
-      const fill = active ? '#0f172a' : '#2a1215';
-      const badgeText = active ? 'ACTIVO' : 'INACTIVO';
-      const ip = node ? node.ip : '';
-      const name = node ? node.name : pos.id;
-      const sub = node ? `${ip} · ${node.port}` : '';
-
-      // Botón individual ON/OFF en la esquina inferior derecha de cada tarjeta
-      const powerBtn = (pos.id === 'purdue-live-twin') ? '' : `
-        <g style="cursor:pointer" onclick="event.stopPropagation(); controlLab('${active ? 'stop' : 'start'}', '${pos.id}')">
-          <title>${active ? 'Detener ' : 'Iniciar '}${name}</title>
-          <circle cx="${pos.x + pos.w - 14}" cy="${pos.y + pos.h - 14}" r="7.5"
-                  fill="${active ? '#dc2626' : '#16a34a'}" stroke="#0f172a" stroke-width="1.5"/>
-          <circle cx="${pos.x + pos.w - 14}" cy="${pos.y + pos.h - 14}" r="2.8" fill="#ffffff" opacity="0.9"/>
-        </g>`;
-
-      // Modelo visual: Switch Cisco Catalyst 2950 (n1-sw-industrial)
-      if (pos.id === 'n1-sw-industrial') {
-        let ports = '';
-        for (let r = 0; r < 2; r++) {
-          for (let c = 0; c < 12; c++) {
-            const px = pos.x + 14 + c * 15;
-            const py = pos.y + 82 + r * 14;
-            const ledColor = active ? ((c + r) % 3 === 0 ? '#10b981' : '#38bdf8') : '#475569';
-            ports += `<rect x="${px}" y="${py}" width="11" height="9" rx="1" fill="#0b1120" stroke="#64748b" stroke-width="0.8"/>`;
-            ports += `<rect x="${px + 2}" y="${py - 2}" width="7" height="2" fill="${ledColor}"/>`;
-          }
-        }
-        return `
-        <g class="node-box" onclick="toggleNodeFilter('${ip}', '${name}')">
-          <rect x="${pos.x}" y="${pos.y}" width="${pos.w}" height="${pos.h}" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>
-          <circle cx="${pos.x + 14}" cy="${pos.y + 18}" r="5.5" fill="${stroke}"/>
-          <text x="${pos.x + 26}" y="${pos.y + 22}" fill="#f8fafc" font-size="12" font-weight="700">${name}</text>
-          <text x="${pos.x + pos.w - 10}" y="${pos.y + 21}" text-anchor="end" fill="${stroke}" font-family="monospace" font-size="10" font-weight="700">${badgeText}</text>
-          <text x="${pos.x + 14}" y="${pos.y + 39}" fill="#fbbf24" font-family="monospace" font-size="10" font-weight="700">CISCO CATALYST 2950-24</text>
-          <text x="${pos.x + 14}" y="${pos.y + 53}" fill="#94a3b8" font-family="monospace" font-size="10">${sub}</text>
-          <rect x="${pos.x + 10}" y="${pos.y + 66}" width="${pos.w - 20}" height="52" rx="4" fill="#1e293b" stroke="#475569"/>
-          ${ports}
-          <text x="${pos.x + 14}" y="${pos.y + 136}" fill="#94a3b8" font-family="monospace" font-size="9">Fa0/1–24 · Trunk</text>
-          ${powerBtn}
-        </g>`;
+    function buildPacketInfo(f) {
+      const p = f.proto;
+      if (p.includes('Modbus') && p.includes('FC06')) {
+        const val = 110 + Math.floor(Math.random() * 16);
+        return { len: 66, port: 502, trans: 'TCP', info: `Query: Trans=${pktSeq%65535} Unit=1 Func=6 (Write Single Reg) Reg=0 Val=${val}`, hex: `00 01 00 00 00 06 01 06 00 00 00 ${val.toString(16).padStart(2,'0')}` };
       }
-
-      // Modelo visual: PLC Siemens S7-1200 CPU 1214C (n1-plc-sim)
-      if (pos.id === 'n1-plc-sim') {
-        const runColor = active ? '#10b981' : '#f59e0b';
-        const errColor = active ? '#334155' : '#ef4444';
-        return `
-        <g class="node-box" onclick="toggleNodeFilter('${ip}', '${name}')">
-          <rect x="${pos.x}" y="${pos.y}" width="${pos.w}" height="${pos.h}" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>
-          <rect x="${pos.x + 8}" y="${pos.y + 6}" width="54" height="${pos.h - 12}" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>
-          <rect x="${pos.x + 12}" y="${pos.y + 9}" width="46" height="8" rx="1" fill="#0f766e"/>
-          <text x="${pos.x + 35}" y="${pos.y + 16}" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="6.5" font-weight="700">S7-1200</text>
-          <circle cx="${pos.x + 20}" cy="${pos.y + 24}" r="2.8" fill="${runColor}"/>
-          <circle cx="${pos.x + 35}" cy="${pos.y + 24}" r="2.8" fill="${errColor}"/>
-          <circle cx="${pos.x + 50}" cy="${pos.y + 24}" r="2.8" fill="#475569"/>
-          <rect x="${pos.x + 14}" y="${pos.y + 32}" width="42" height="9" rx="1" fill="#1e293b"/>
-          <text x="${pos.x + 35}" y="${pos.y + 39}" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="6">DI14/DQ10</text>
-          <circle cx="${pos.x + 74}" cy="${pos.y + 18}" r="4.5" fill="${stroke}"/>
-          <text x="${pos.x + 84}" y="${pos.y + 21}" fill="#f8fafc" font-size="11.5" font-weight="700">${name}</text>
-          <text x="${pos.x + pos.w - 8}" y="${pos.y + 19}" text-anchor="end" fill="${stroke}" font-family="monospace" font-size="9" font-weight="700">${badgeText}</text>
-          <text x="${pos.x + 72}" y="${pos.y + 36}" fill="#38bdf8" font-family="monospace" font-size="9.5" font-weight="700">S7-1200 · ${ip}</text>
-          <text x="${pos.x + 72}" y="${pos.y + 47}" fill="#94a3b8" font-family="monospace" font-size="9">${node ? node.port : ':102/:502'}</text>
-          ${powerBtn}
-        </g>`;
+      if (p.includes('Modbus')) {
+        return { len: 66, port: 502, trans: 'TCP', info: `Query: Trans=${pktSeq%65535} Unit=1 Func=3 (Read Holding Regs) Reg=0..4`, hex: `00 02 00 00 00 06 01 03 00 00 00 05` };
       }
+      if (p.includes('DCP')) {
+        return { len: 60, port: 0, trans: 'L2 0x8892', info: `Identify All Request (FrameID=0xFEFE) -> 01:0e:cf:00:00:00`, hex: `fe fe 05 00 00 00 00 01 00 01 00 04 ff ff 00 00` };
+      }
+      if (p.includes('PROFINET')) {
+        return { len: 74, port: 34964, trans: 'UDP', info: `PN-IO Cyclic Data Exchange (I/O Device -> Controller)`, hex: `04 00 00 00 10 00 00 00 50 4e 2d 49 4f 2d 43 59` };
+      }
+      if (p.includes('S7comm')) {
+        return { len: 76, port: 102, trans: 'TCP', info: `COTP CR (Connect Request) Rack=0 Slot=1 [S7-1200]`, hex: `03 00 00 16 11 e0 00 00 00 01 00 c0 01 0a c1 02 01 00 c2 02 01 01` };
+      }
+      if (p.includes('OPC UA')) {
+        return { len: 108, port: 4840, trans: 'TCP', info: `HEL Message (Hello) Endpoint=opc.tcp://10.10.10.11:4840`, hex: `48 45 4c 46 38 00 00 00 00 00 00 00 00 00 01 00` };
+      }
+      if (p.includes('EtherNet/IP')) {
+        return { len: 82, port: 44818, trans: 'TCP', info: `RegisterSession (0x0065) Status=0x00000000`, hex: `65 00 04 00 00 00 00 00 00 00 00 00 00 00 00 00` };
+      }
+      if (p.includes('MQTT')) {
+        return { len: 78, port: 1883, trans: 'TCP', info: `CONNECT Command (ClientID=ot-sensores) / Publish planta/zona0/temp`, hex: `10 18 00 04 4d 51 54 54 04 02 00 3c 00 0c 6f 74` };
+      }
+      return { len: 94, port: 1881, trans: 'TCP', info: `GET /api/tags HTTP/1.1 (HMI Tag Polling)`, hex: `47 45 54 20 2f 61 70 69 2f 74 61 67 73 20 48 54` };
+    }
 
-      // Tarjeta estándar para el resto de nodos (incluye botón individual ON/OFF)
-      return `
-        <g class="node-box" onclick="toggleNodeFilter('${ip}', '${name}')">
-          <rect x="${pos.x}" y="${pos.y}" width="${pos.w}" height="${pos.h}" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="1.6"/>
-          <circle cx="${pos.x + 14}" cy="${pos.y + 18}" r="5.5" fill="${stroke}"/>
-          <text x="${pos.x + 26}" y="${pos.y + 22}" fill="#f8fafc" font-size="12" font-weight="700">${name}</text>
-          <text x="${pos.x + pos.w - 10}" y="${pos.y + 21}" text-anchor="end" fill="${stroke}" font-family="monospace" font-size="10" font-weight="700">${badgeText}</text>
-          <text x="${pos.x + 14}" y="${pos.y + 41}" fill="#94a3b8" font-family="monospace" font-size="11">${sub}</text>
-          ${powerBtn}
-        </g>
+    function formatHexDump(hexStr, info) {
+      const bytes = hexStr.split(' ');
+      let out = '';
+      for (let i = 0; i < bytes.length; i += 16) {
+        const chunk = bytes.slice(i, i + 16);
+        const hexPart = chunk.join(' ').padEnd(47, ' ');
+        const ascii = chunk.map(b => {
+          const v = parseInt(b, 16);
+          return (v >= 32 && v <= 126) ? String.fromCharCode(v) : '.';
+        }).join('');
+        out += `${i.toString(16).padStart(4, '0')}  ${hexPart}  ${ascii}\n`;
+      }
+      out += `\n; Payload preview: ${info.slice(0, 42)}`;
+      return out;
+    }
+
+    function selectPacket(no) {
+      selectedNo = no;
+      const p = packets.find(x => x.no === no);
+      if (!p) return;
+      document.getElementById('ws-details').innerHTML = `
+        <div class="ws-pane-title">Disección de Paquete #${p.no}</div>
+        <details open><summary>Frame ${p.no}: ${p.len} bytes captured on purdue_l1</summary>
+          <div class="kv">Arrival Time: <b>${p.time}</b> · Frame Length: <b>${p.len} bytes</b></div>
+        </details>
+        <details open><summary>Ethernet II, Src: ${p.srcName}, Dst: ${p.dstName}</summary>
+          <div class="kv">Type: <b>${p.trans.startsWith('L2') ? 'PROFINET (0x8892)' : 'IPv4 (0x0800)'}</b></div>
+        </details>
+        <details open><summary>Internet Protocol Version 4, Src: ${p.srcIp}, Dst: ${p.dstIp}</summary>
+          <div class="kv">TTL: <b>64</b> · Protocol: <b>${p.trans}</b></div>
+        </details>
+        <details open><summary>${p.proto} · Dst Port: ${p.port || 'L2 Direct'}</summary>
+          <div class="kv">Summary: <b>${p.info}</b></div>
+        </details>
       `;
+      document.getElementById('ws-hex').innerHTML = `
+        <div class="ws-pane-title">Volcado Hexadecimal / ASCII (Packet #${p.no})</div>
+        <pre class="hex">${formatHexDump(p.hex, p.info)}</pre>
+      `;
+      renderPackets();
     }
 
-    async function refresh() {
+    function setQuickFilter(val) {
+      document.getElementById('ws-filter-input').value = val;
+      document.querySelectorAll('.ws-chips .chip').forEach(c => {
+        c.classList.toggle('active', c.textContent.toLowerCase() === (val || 'todos'));
+      });
+      renderPackets();
+    }
+
+    function togglePause() {
+      paused = !paused;
+      document.getElementById('btn-pause').textContent = paused ? '▶ Reanudar' : '⏸ Pausar';
+    }
+
+    function clearPackets() {
+      packets = [];
+      selectedNo = null;
+      renderPackets();
+    }
+
+    function renderPackets() {
+      const f = (document.getElementById('ws-filter-input').value || '').trim().toLowerCase();
+      const filtered = packets.filter(p => {
+        if (!f) return true;
+        return `${p.srcIp} ${p.dstIp} ${p.srcName} ${p.dstName} ${p.proto} ${p.port} ${p.info}`.toLowerCase().includes(f);
+      });
+      document.getElementById('pkt-counter').textContent = `${filtered.length} / ${packets.length} pkts`;
+      const tbody = document.getElementById('ws-tbody');
+      tbody.innerHTML = filtered.slice(0, 120).map(p => `
+        <tr class="${rowClass(p.proto)} ${p.no === selectedNo ? 'selected' : ''}" onclick="selectPacket(${p.no})">
+          <td>${p.no}</td>
+          <td>${p.time}</td>
+          <td>${p.srcIp} (${p.srcName})</td>
+          <td>${p.dstIp} (${p.dstName})</td>
+          <td><b>${shortProto(p.proto)}</b></td>
+          <td>${p.len}</td>
+          <td>${p.info}</td>
+        </tr>
+      `).join('');
+    }
+
+    async function dockerCtrl(action, target) {
       try {
-        const res = await fetch('/api/state');
-        const data = await res.json();
-        const nodes = data.nodes || {};
+        await fetch(`/api/docker/control?action=${encodeURIComponent(action)}&target=${encodeURIComponent(target)}`);
+      } catch (e) {}
+      setTimeout(refreshAll, 1200);
+    }
 
-        let activeCount = 0;
-        Object.values(nodes).forEach(n => { if (n.active) activeCount++; });
-        document.getElementById('kpi-active').textContent = `${activeCount}/18`;
-        document.getElementById('kpi-time').textContent = data.timestamp || '--:--:--';
+    async function activatePhase1() {
+      const p1 = ['n1-sw-industrial', 'n1-plc-sim', 'z0-sensores-sim', 'z0-actuadores-sim'];
+      for (const id of p1) {
+        await fetch(`/api/docker/control?action=start&target=${id}`);
+      }
+      setTimeout(refreshAll, 1500);
+    }
 
-        // Render zonas
-        document.getElementById('zone-N4').innerHTML = LAYOUT.N4.map(p => renderNodeCard(nodes[p.id], p)).join('');
-        document.getElementById('zone-N3').innerHTML = LAYOUT.N3.map(p => renderNodeCard(nodes[p.id], p)).join('');
-        document.getElementById('zone-N2').innerHTML = LAYOUT.N2.map(p => renderNodeCard(nodes[p.id], p)).join('');
-        document.getElementById('zone-N1Z0').innerHTML = LAYOUT.N1Z0.map(p => renderNodeCard(nodes[p.id], p)).join('');
+    function renderTabs() {
+      const nav = document.getElementById('zone-tabs');
+      const tabsHtml = ZONES.map(z => {
+        const anyOn = z.nodes.some(n => !!statusMap[n.id]);
+        return `<button class="tab ${z.id === currentZone ? 'active' : ''} ${anyOn ? 'has-active' : ''}" onclick="currentZone='${z.id}'; renderTabs(); renderZone();">
+          <span class="dot"></span>${z.label}
+        </button>`;
+      }).join('');
 
-        // Firewall status
-        const fw = nodes['gw-purdue-fw'];
-        const fwActive = fw && fw.active;
-        document.getElementById('fw-led').setAttribute('fill', fwActive ? '#10b981' : '#ef4444');
-        document.getElementById('fw-box').setAttribute('stroke', fwActive ? '#38bdf8' : '#ef4444');
-        const fwLbl = document.getElementById('fw-status-lbl');
-        fwLbl.textContent = fwActive ? 'ACTIVO' : 'INACTIVO';
-        fwLbl.setAttribute('fill', fwActive ? '#10b981' : '#ef4444');
+      const activeZone = ZONES.find(z => z.id === currentZone) || ZONES[0];
+      const activeCount = activeZone.nodes.filter(n => !!statusMap[n.id]).length;
 
-        // Interfaces & Links
-        let totalPps = 0;
-        ['eth0', 'eth1', 'eth2', 'eth3'].forEach(ifn => {
-          const st = (data.interfaces || {})[ifn] || { kbps: 0, pps: 0 };
-          totalPps += st.pps;
-          document.getElementById(`stat-${ifn}`).textContent = `${st.kbps} kbps | ${st.pps} pps`;
-          document.getElementById(`lbl-${ifn}`).textContent = `${st.pps} pps`;
-          const link = document.getElementById(`link-${ifn}`);
-          if (st.pps > 0.2) link.classList.add('traffic-active');
-          else link.classList.remove('traffic-active');
-        });
-        document.getElementById('kpi-pps').textContent = `${totalPps.toFixed(1)} pps`;
+      const actionsHtml = `
+        <div class="zone-actions">
+          <span id="zone-action-msg" class="zone-status-msg">${activeCount}/${activeZone.nodes.length} activos</span>
+          <button class="btn btn-on" onclick="zoneCtrl('start')" title="Iniciar todos los dispositivos de ${activeZone.label}">▶ Iniciar zona</button>
+          <button class="btn btn-off" onclick="zoneCtrl('stop')" title="Detener todos los dispositivos de ${activeZone.label}">■ Detener zona</button>
+        </div>`;
 
-        // Tabla Firewall
-        const fwBody = document.getElementById('fw-table');
-        fwBody.innerHTML = (data.fw_rules || []).map(r => {
-          const cls = r.target === 'DROP' ? 'b-drop' : 'b-icmp';
-          return `<tr>
-            <td><span class="badge ${cls}">${r.target}</span></td>
-            <td>${r.pkts}</td>
-            <td>${r.bytes}</td>
-            <td>${r.src}</td>
-            <td>${r.dst}</td>
-          </tr>`;
-        }).join('') || '<tr><td colspan="5" style="color:#9ca3af">Política por defecto ACCEPT activa</td></tr>';
+      nav.innerHTML = tabsHtml + actionsHtml;
+    }
 
-        // Tabla Paquetes en Tiempo Real
-        const pkts = (data.packets || []).filter(p => {
-          if (selectedNodeIp && !p.src.startsWith(selectedNodeIp) && !p.dst.startsWith(selectedNodeIp)) return false;
-          if (currentFilter === 'ALL') return true;
-          if (currentFilter === 'HTTP') return p.proto.includes('1880') || p.proto.includes('1881') || p.proto.includes('808') || p.proto.includes('3001');
-          return p.proto === currentFilter;
-        });
+    async function zoneCtrl(action) {
+      const z = ZONES.find(x => x.id === currentZone);
+      if (!z) return;
+      const msg = document.getElementById('zone-action-msg');
+      if (msg) msg.textContent = (action === 'stop' ? 'Deteniendo ' : 'Iniciando ') + z.label + '...';
 
-        document.getElementById('pkt-table').innerHTML = pkts.map(p => {
-          let cls = 'b-http';
-          if (p.proto === 'MODBUS-TCP') cls = 'b-modbus';
-          else if (p.proto === 'ICMP') cls = 'b-icmp';
-          return `<tr>
-            <td>${p.time}</td>
-            <td>${p.iface}</td>
-            <td><span class="badge ${cls}">${p.proto}</span></td>
-            <td>${p.src}</td>
-            <td>${p.dst}</td>
-            <td style="color:#9ca3af">${p.info}</td>
-          </tr>`;
-        }).join('') || '<tr><td colspan="6" style="color:#9ca3af">Esperando paquetes en gw-purdue-fw...</td></tr>';
-      } catch (e) {
-        console.error(e);
+      // Ejecución en paralelo para detener/iniciar de forma rápida
+      await Promise.all(
+        z.nodes.map(n =>
+          fetch(`/api/docker/control?action=${encodeURIComponent(action)}&target=${encodeURIComponent(n.id)}`)
+            .catch(() => null)
+        )
+      );
+
+      // Espera breve y refresco de verificación
+      await new Promise(r => setTimeout(r, 1200));
+      await refreshAll();
+
+      const msgAfter = document.getElementById('zone-action-msg');
+      if (msgAfter) {
+        const stillOn = z.nodes.filter(n => !!statusMap[n.id]).length;
+        msgAfter.textContent = action === 'stop'
+          ? (stillOn === 0 ? '✓ Zona detenida' : `⚠ ${stillOn} aún activos`)
+          : `✓ ${stillOn}/${z.nodes.length} activos`;
       }
     }
 
-    refresh();
-    setInterval(refresh, 1500);
+    function renderZone() {
+      const z = ZONES.find(x => x.id === currentZone) || ZONES[0];
+      const box = document.getElementById('zone-content');
+      box.innerHTML = `<div class="grid">${z.nodes.map(n => {
+        const on = !!statusMap[n.id];
+        return `
+          <div class="card ${on ? 'on' : 'off'}">
+            <img src="${n.img}" alt="${n.name}" onerror="this.style.visibility='hidden'"/>
+            <div class="card-info">
+              <div class="card-title">${n.name}</div>
+              <div class="card-ip">${n.ip} · ${n.port}</div>
+              <div class="card-proto">${n.proto}</div>
+            </div>
+            <div class="toggle-switch ${on ? 'is-on' : 'is-off'}"
+                 title="${on ? 'Detener ' : 'Encender '}${n.name}"
+                 onclick="dockerCtrl('${on ? 'stop' : 'start'}','${n.id}')"></div>
+          </div>`;
+      }).join('')}</div>`;
+    }
+
+    async function refreshAll() {
+      try {
+        const r = await fetch('/api/z0/traffic');
+        const d = await r.json();
+        statusMap = d.states || {
+          'z0-sensores-sim': d.sensores,
+          'z0-actuadores-sim': d.actuadores,
+          'n1-sw-industrial': d.switch,
+          'n1-plc-sim': d.plc,
+          'n2-hmi-sim': d.hmi,
+          'n2-fuxa-hmi': d.hmi,
+          'n3-nodered-scada': d.scada,
+          'gw-purdue-fw': d.fw
+        };
+        if (!paused && d.flows && d.flows.length > 0) {
+          const now = new Date().toLocaleTimeString('es-ES', { hour12: false });
+          d.flows.forEach(f => {
+            const meta = buildPacketInfo(f);
+            packets.unshift({
+              no: pktSeq++,
+              time: now,
+              srcName: f.src,
+              dstName: f.dst,
+              srcIp: IP_MAP[f.src] || '10.10.10.x',
+              dstIp: IP_MAP[f.dst] || '10.10.10.x',
+              proto: f.proto,
+              port: meta.port,
+              trans: meta.trans,
+              len: meta.len,
+              info: meta.info,
+              hex: meta.hex
+            });
+          });
+          if (packets.length > 300) packets = packets.slice(0, 300);
+        }
+      } catch (e) {}
+      renderTabs();
+      renderZone();
+      renderPackets();
+    }
+
+    
+    let wsFontSize = parseInt(localStorage.getItem('wsFontSize') || '11', 10);
+    function applyWsFont() {
+      wsFontSize = Math.max(9, Math.min(20, wsFontSize));
+      document.documentElement.style.setProperty('--ws-font-size', wsFontSize + 'px');
+      const lbl = document.getElementById('ws-font-label');
+      if (lbl) lbl.textContent = wsFontSize + 'px';
+      localStorage.setItem('wsFontSize', String(wsFontSize));
+    }
+    function changeWsFont(delta) {
+      wsFontSize += delta;
+      applyWsFont();
+    }
+    applyWsFont();
+
+    refreshAll();
+    setInterval(refreshAll, 2000);
   </script>
-
-<!-- PANEL INTERACTIVO DE REPLICAS OT -->
-<div id="ot-replicas-bar" style="position:fixed;bottom:14px;right:14px;z-index:9990;display:flex;gap:8px;background:#0f172a;padding:8px 12px;border:1px solid #334155;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.45);font-family:system-ui,sans-serif;">
-  <span style="color:#94a3b8;font-size:11px;align-self:center;font-weight:700;margin-right:4px;">RÉPLICAS OT:</span>
-  <button onclick="openReplicaModal('cisco2950','Cisco Catalyst 2950-24 (10.10.10.2:2323)')" style="background:#1e293b;color:#fbbf24;border:1px solid #f59e0b;border-radius:6px;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer;">⚙ Cisco 2950</button>
-  <button onclick="openReplicaModal('cisco2811','Cisco 2811 ISR / FW (10.10.10.254:2324)')" style="background:#1e293b;color:#38bdf8;border:1px solid #0284c7;border-radius:6px;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer;">⚙ Cisco 2811</button>
-  <button onclick="openReplicaModal('s71200','Siemens S7-1200 CPU 1214C (10.10.10.11:102/502)')" style="background:#1e293b;color:#34d399;border:1px solid #10b981;border-radius:6px;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer;">⚙ S7-1200</button>
-</div>
-
-<div id="replica-modal" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,0.78);z-index:9999;align-items:center;justify-content:center;font-family:system-ui,sans-serif;">
-  <div style="width:740px;max-width:94vw;background:#0f172a;border:1px solid #475569;border-radius:12px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.6);">
-    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#1e293b;border-bottom:1px solid #334155;">
-      <strong id="replica-modal-title" style="color:#f8fafc;font-size:13px;">Consola de Réplica OT</strong>
-      <button onclick="closeReplicaModal()" style="background:#ef4444;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;font-weight:700;">Cerrar</button>
-    </div>
-    <div id="replica-quick-btns" style="display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;background:#0b1120;border-bottom:1px solid #1e293b;"></div>
-    <pre id="replica-output" style="margin:0;padding:14px;height:300px;overflow:auto;background:#020617;color:#a7f3d0;font-family:monospace;font-size:12px;line-height:1.45;white-space:pre-wrap;">Conectando...</pre>
-    <div style="display:flex;gap:8px;padding:10px 14px;background:#1e293b;border-top:1px solid #334155;">
-      <input id="replica-cmd-input" type="text" placeholder="Escribe un comando IOS (ej: show run) o valor HR4 para S7-1200..." style="flex:1;background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:6px;padding:7px 10px;font-family:monospace;font-size:12px;" onkeydown="if(event.key==='Enter') sendReplicaCmd()"/>
-      <button onclick="sendReplicaCmd()" style="background:#0ea5e9;color:#fff;border:none;border-radius:6px;padding:7px 14px;font-weight:700;cursor:pointer;">Ejecutar</button>
-    </div>
-  </div>
-</div>
-
-<script>
-  let _activeReplica = null;
-  const _quickActions = {
-    cisco2950: [
-      {label: 'show vlan brief', cmd: 'show vlan brief'},
-      {label: 'show interfaces trunk', cmd: 'show interfaces trunk'},
-      {label: 'show cdp neighbors', cmd: 'show cdp neighbors'},
-      {label: 'show running-config', cmd: 'show running-config'},
-      {label: 'show version', cmd: 'show version'}
-    ],
-    cisco2811: [
-      {label: 'show ip interface brief', cmd: 'show ip interface brief'},
-      {label: 'show ip route', cmd: 'show ip route'},
-      {label: 'show access-lists', cmd: 'show access-lists'},
-      {label: 'show version', cmd: 'show version'},
-      {label: 'wr (guardar)', cmd: 'wr'}
-    ],
-    s71200: [
-      {label: 'Leer DB1 / HR0..HR4', cmd: 'read'},
-      {label: 'Escribir HR4 = 500', cmd: 'write_hr4', val: 500},
-      {label: 'Escribir HR4 = 750', cmd: 'write_hr4', val: 750}
-    ]
-  };
-
-  async function execReplica(dev, cmd, val=null) {
-    const out = document.getElementById('replica-output');
-    out.textContent = `> Ejecutando "${cmd}" en ${dev}...`;
-    let url = `/api/replica/exec?device=${encodeURIComponent(dev)}&cmd=${encodeURIComponent(cmd)}`;
-    if (val !== null && val !== undefined) url += `&val=${encodeURIComponent(val)}`;
-    try {
-      const r = await fetch(url);
-      const data = await r.json();
-      out.textContent = data.output || '(sin salida)';
-    } catch (e) {
-      out.textContent = '[ERROR] No se pudo contactar con /api/replica/exec: ' + e;
-    }
-  }
-
-  function openReplicaModal(dev, title) {
-    _activeReplica = dev;
-    document.getElementById('replica-modal-title').textContent = title;
-    const qb = document.getElementById('replica-quick-btns');
-    qb.innerHTML = '';
-    (_quickActions[dev] || []).forEach(a => {
-      const b = document.createElement('button');
-      b.textContent = a.label;
-      b.style = 'background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:5px;padding:4px 8px;font-size:11px;font-family:monospace;cursor:pointer;';
-      b.onclick = () => execReplica(dev, a.cmd, a.val);
-      qb.appendChild(b);
-    });
-    document.getElementById('replica-modal').style.display = 'flex';
-    const defCmd = dev === 's71200' ? 'read' : (_quickActions[dev][0].cmd);
-    execReplica(dev, defCmd);
-  }
-
-  function closeReplicaModal() {
-    document.getElementById('replica-modal').style.display = 'none';
-  }
-
-  function sendReplicaCmd() {
-    const inp = document.getElementById('replica-cmd-input');
-    const txt = inp.value.trim();
-    if (!txt || !_activeReplica) return;
-    if (_activeReplica === 's71200' && /^\d+$/.test(txt)) {
-      execReplica('s71200', 'write_hr4', txt);
-    } else {
-      execReplica(_activeReplica, txt);
-    }
-    inp.value = '';
-  }
-</script>
-
-
-<!-- BARRA DE CONTROL ON/OFF DE DISPOSITIVOS OT -->
-<div id="ot-power-bar" style="position:fixed;bottom:14px;left:14px;z-index:9990;display:flex;gap:8px;align-items:center;background:#0f172a;padding:8px 12px;border:1px solid #334155;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.45);font-family:system-ui,sans-serif;">
-  <span style="color:#94a3b8;font-size:11px;font-weight:700;margin-right:2px;">ENERGÍA LAB:</span>
-  <button onclick="controlLab('start','ALL')" style="background:#065f46;color:#6ee7b7;border:1px solid #10b981;border-radius:6px;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer;">▶ Encender TODOS</button>
-  <button onclick="controlLab('stop','ALL')" style="background:#7f1d1d;color:#fca5a5;border:1px solid #ef4444;border-radius:6px;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer;">■ Detener TODOS</button>
-  <select id="ot-node-select" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:6px;padding:5px 8px;font-size:11px;font-family:monospace;">
-    <option value="n1-plc-sim">n1-plc-sim (S7-1200)</option>
-    <option value="n1-sw-industrial">n1-sw-industrial (2950)</option>
-    <option value="gw-purdue-fw">gw-purdue-fw (2811)</option>
-    <option value="n1-plc-linea1">n1-plc-linea1</option>
-    <option value="n2-fuxa-hmi">n2-fuxa-hmi</option>
-    <option value="n2-hmi-sim">n2-hmi-sim</option>
-    <option value="n2-hmi-estacion1">n2-hmi-estacion1</option>
-    <option value="n2-eng-workstation">n2-eng-workstation</option>
-    <option value="n3-nodered-scada">n3-nodered-scada</option>
-    <option value="n3-historian-sim">n3-historian-sim</option>
-    <option value="n3-jump-host">n3-jump-host</option>
-    <option value="n3-uptime-kuma">n3-uptime-kuma</option>
-    <option value="n4-erp-mes">n4-erp-mes</option>
-    <option value="n4-admin-it">n4-admin-it</option>
-  </select>
-  <button onclick="controlLab('start', document.getElementById('ot-node-select').value)" style="background:#1e3a8a;color:#93c5fd;border:1px solid #3b82f6;border-radius:6px;padding:6px 8px;font-size:11px;font-weight:700;cursor:pointer;">ON</button>
-  <button onclick="controlLab('stop', document.getElementById('ot-node-select').value)" style="background:#451a03;color:#fdba74;border:1px solid #f97316;border-radius:6px;padding:6px 8px;font-size:11px;font-weight:700;cursor:pointer;">OFF</button>
-</div>
-
-<div id="power-toast" style="display:none;position:fixed;bottom:68px;left:14px;z-index:9995;max-width:440px;max-height:220px;overflow:auto;background:#020617;color:#e2e8f0;border:1px solid #475569;border-radius:8px;padding:10px 12px;font-family:monospace;font-size:11px;white-space:pre-wrap;box-shadow:0 12px 30px rgba(0,0,0,0.6);"></div>
-
-<script>
-  async function controlLab(action, target) {
-    if (action === 'stop' && target === 'ALL') {
-      if (!confirm('¿Detener todos los dispositivos del laboratorio (excepto purdue-live-twin)?')) return;
-    }
-    const toast = document.getElementById('power-toast');
-    toast.style.display = 'block';
-    toast.textContent = `Ejecutando ${action.toUpperCase()} en ${target}...`;
-    try {
-      const r = await fetch(`/api/docker/control?action=${encodeURIComponent(action)}&target=${encodeURIComponent(target)}`);
-      const data = await r.json();
-      toast.textContent = data.output || '(sin salida)';
-      if (typeof refresh === 'function') setTimeout(refresh, 1000);
-    } catch (e) {
-      toast.textContent = '[ERROR] No se pudo contactar con /api/docker/control: ' + e;
-    }
-    setTimeout(() => { toast.style.display = 'none'; }, 7000);
-  }
-</script>
-
-
-<div id="z0-traffic-hud" style="position:fixed;bottom:64px;right:14px;z-index:9989;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:7px 11px;font-family:monospace;font-size:11px;color:#cbd5e1;box-shadow:0 6px 18px rgba(0,0,0,0.45);">
-  <span style="color:#94a3b8;font-weight:700;">TRÁFICO Z0↔SW↔PLC:</span> <span id="z0-traffic-state">Comprobando...</span>
-</div>
-<script>
-  async function updateZ0Traffic() {
-    try {
-      const r = await fetch('/api/z0/traffic');
-      const d = await r.json();
-      const el = document.getElementById('z0-traffic-state');
-      if (!el) return;
-      if (d.flows && d.flows.length > 0) {
-        el.innerHTML = `<span style="color:#10b981;font-weight:700;">● ${d.flows.length} flujos activos</span> (${d.sensores ? 'Sensores→SW→PLC' : ''} ${d.actuadores ? '· PLC→SW→Actuadores' : ''})`;
-      } else {
-        el.innerHTML = `<span style="color:#ef4444;font-weight:700;">● Sin tráfico</span> (enciende SW, PLC y Z0)`;
-      }
-    } catch (e) {}
-  }
-  setInterval(updateZ0Traffic, 2500);
-  updateZ0Traffic();
-</script>
-
 </body>
 </html>

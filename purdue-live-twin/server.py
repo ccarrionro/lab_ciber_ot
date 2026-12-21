@@ -3,20 +3,55 @@ def _z0_live_traffic():
     def _is_up(name):
         r = _subp.run(["docker", "inspect", "-f", "{{.State.Running}}", name], capture_output=True, text=True, timeout=3)
         return r.returncode == 0 and r.stdout.strip() == "true"
-    sens = _is_up("z0-sensores-sim")
-    act  = _is_up("z0-actuadores-sim")
-    sw   = _is_up("n1-sw-industrial")
-    plc  = _is_up("n1-plc-sim")
+
+    sens  = _is_up("z0-sensores-sim")
+    act   = _is_up("z0-actuadores-sim")
+    sw    = _is_up("n1-sw-industrial")
+    plc   = _is_up("n1-plc-sim")
+    plc2  = _is_up("n1-plc-linea1")
+    hmi   = _is_up("n2-hmi-sim")
+    fuxa  = _is_up("n2-fuxa-hmi")
+    fw    = _is_up("gw-purdue-fw")
+    scada = _is_up("n3-nodered-scada")
+
     flows = []
+    # Zona 0 <-> Switch <-> PLC (L1/L2)
     if sw and plc:
         if sens:
-            flows.append({"src": "z0-sensores-sim", "dst": "n1-sw-industrial", "proto": "Modbus/TCP :502"})
-            flows.append({"src": "n1-sw-industrial", "dst": "n1-plc-sim", "proto": "Modbus/TCP :502"})
+            flows.append({"src": "z0-sensores-sim", "dst": "n1-sw-industrial", "proto": "Modbus/TCP :502 (FC06)"})
+            flows.append({"src": "n1-sw-industrial", "dst": "n1-plc-sim", "proto": "PROFINET UDP/34964"})
         if act:
-            flows.append({"src": "n1-plc-sim", "dst": "n1-sw-industrial", "proto": "Modbus/TCP :502"})
-            flows.append({"src": "n1-sw-industrial", "dst": "z0-actuadores-sim", "proto": "Modbus/TCP :502"})
-    return {"sensores": sens, "actuadores": act, "switch": sw, "plc": plc, "flows": flows}
+            flows.append({"src": "n1-plc-sim", "dst": "n1-sw-industrial", "proto": "PROFINET DCP 0x8892"})
+            flows.append({"src": "n1-sw-industrial", "dst": "z0-actuadores-sim", "proto": "Modbus/TCP :502 (FC03/06)"})
+    # Nivel 2 -> Firewall -> Nivel 1
+    if fw and plc and (hmi or fuxa):
+        src_n2 = "n2-hmi-sim" if hmi else "n2-fuxa-hmi"
+        flows.append({"src": src_n2, "dst": "n1-plc-sim", "proto": "S7comm TCP/102"})
+        flows.append({"src": src_n2, "dst": "n1-plc-sim", "proto": "OPC UA TCP/4840"})
+        if plc2:
+            flows.append({"src": src_n2, "dst": "n1-plc-linea1", "proto": "EtherNet/IP TCP/44818"})
+    # Zona 0 / Nivel 3 (IIoT / SCADA)
+    if scada and fw:
+        if sens:
+            flows.append({"src": "z0-sensores-sim", "dst": "n3-nodered-scada", "proto": "MQTT TCP/1883"})
+        if plc:
+            flows.append({"src": "n3-nodered-scada", "dst": "n1-plc-sim", "proto": "Modbus/TCP :502 (Poll)"})
+        if fuxa:
+            flows.append({"src": "n3-nodered-scada", "dst": "n2-fuxa-hmi", "proto": "HTTP/REST :1881"})
 
+    all_nodes = [
+        "z0-sensores-sim", "z0-actuadores-sim", "z0-celda-proceso",
+        "n1-plc-sim", "n1-sw-industrial", "n1-plc-linea1",
+        "n2-hmi-sim", "n2-fuxa-hmi", "n2-hmi-estacion1", "n2-eng-workstation",
+        "gw-purdue-fw", "n3-nodered-scada", "n3-historian-sim", "n3-historian",
+        "n3-uptime-kuma", "n3-jump-host", "n4-erp-mes", "n4-admin-it"
+    ]
+    states = {n: _is_up(n) for n in all_nodes}
+    return {
+        "sensores": sens, "actuadores": act, "switch": sw, "plc": plc,
+        "hmi": (hmi or fuxa), "scada": scada, "fw": fw, "flows": flows,
+        "states": states
+    }
 
 # --- CONTROL ON/OFF DE CONTENEDORES OT ---
 import subprocess as _subp
@@ -35,8 +70,10 @@ _POST_START_HOOKS = {
     "n1-sw-industrial": "pgrep -f ios_2950_cli.py >/dev/null || (command -v python3 >/dev/null && python3 /tmp/ios_2950_cli.py > /tmp/ios_2950.log 2>&1)",
     "gw-purdue-fw":     "pgrep -f ios_2811_cli.py >/dev/null || (command -v python3 >/dev/null && python3 /tmp/ios_2811_cli.py > /tmp/ios_2811.log 2>&1)",
     "n1-plc-sim":       "pgrep -f s7_1200_server.py >/dev/null || (command -v python3 >/dev/null && python3 /tmp/s7_1200_server.py > /tmp/s7_1200.log 2>&1)",
-    "z0-sensores-sim":  "pgrep -f z0_sensores_loop.py >/dev/null || (command -v python3 >/dev/null && python3 /tmp/z0_sensores_loop.py > /tmp/z0_sensores.log 2>&1)",
-    "z0-actuadores-sim":"pgrep -f z0_actuadores_loop.py >/dev/null || (command -v python3 >/dev/null && python3 /tmp/z0_actuadores_loop.py > /tmp/z0_actuadores.log 2>&1)",
+    "z0-sensores-sim":  "pgrep -f ot_traffic_gen.py >/dev/null || (command -v python3 >/dev/null && python3 /tmp/ot_traffic_gen.py sensores > /tmp/ot_gen.log 2>&1)",
+    "z0-actuadores-sim":"pgrep -f ot_traffic_gen.py >/dev/null || (command -v python3 >/dev/null && python3 /tmp/ot_traffic_gen.py actuadores > /tmp/ot_gen.log 2>&1)",
+    "n2-hmi-sim":       "pgrep -f ot_traffic_gen.py >/dev/null || (command -v python3 >/dev/null && python3 /tmp/ot_traffic_gen.py hmi > /tmp/ot_gen.log 2>&1)",
+    "n3-nodered-scada": "pgrep -f ot_traffic_gen.py >/dev/null || (command -v python3 >/dev/null && python3 /tmp/ot_traffic_gen.py scada > /tmp/ot_gen.log 2>&1)",
 }
 
 def _docker_ctrl(action, target):
