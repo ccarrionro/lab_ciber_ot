@@ -294,6 +294,57 @@
     .toggle-switch.is-on::after {
       transform: translateX(16px);
     }
+  
+    .replica-badge {
+      display: inline-block;
+      margin-top: 4px;
+      padding: 2px 6px;
+      font-family: monospace;
+      font-size: 9.5px;
+      font-weight: 700;
+      border-radius: 4px;
+      background: #1e3a8a;
+      color: #dbeafe;
+      border: 1px solid #38bdf8;
+      cursor: pointer;
+    }
+    .replica-badge:hover { background: #2563eb; }
+  
+    .rep-overlay {
+      position: fixed; inset: 0; background: rgba(2,6,23,0.82);
+      display: none; align-items: center; justify-content: center; z-index: 9999;
+    }
+    .rep-overlay.open { display: flex; }
+    .rep-modal {
+      width: min(760px, 92vw); max-height: 82vh; background: #0f172a;
+      border: 1px solid #38bdf8; border-radius: 10px; overflow: hidden;
+      display: flex; flex-direction: column; box-shadow: 0 20px 50px rgba(0,0,0,0.6);
+    }
+    .rep-head {
+      display: flex; justify-content: space-between; align-items: center;
+      padding: 10px 14px; background: #1e293b; border-bottom: 1px solid #334155;
+      font-weight: 700; font-size: 13px;
+    }
+    .rep-close {
+      background: #7f1d1d; color: #fecaca; border: 1px solid #ef4444;
+      border-radius: 5px; padding: 3px 9px; cursor: pointer; font-size: 11px; font-weight: 700;
+    }
+    .rep-body {
+      padding: 12px; background: #020617; font-family: monospace; font-size: 12px;
+      color: #e2e8f0; overflow-y: auto; flex: 1; min-height: 300px;
+    }
+    .rep-term-out { white-space: pre-wrap; line-height: 1.45; margin-bottom: 10px; }
+    .rep-term-in-row { display: flex; gap: 6px; align-items: center; }
+    .rep-prompt { color: #10b981; font-weight: 700; white-space: nowrap; }
+    .rep-input {
+      flex: 1; background: #0f172a; color: #f8fafc; border: 1px solid #334155;
+      border-radius: 4px; padding: 5px 8px; font-family: monospace; font-size: 12px; outline: none;
+    }
+    .rep-input:focus { border-color: #38bdf8; }
+    .plc-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 10px; margin-bottom: 14px; }
+    .plc-box { background: #0f172a; border: 1px solid #334155; border-radius: 6px; padding: 10px; }
+    .plc-label { font-size: 10px; color: #94a3b8; margin-bottom: 4px; }
+    .plc-val { font-size: 16px; font-weight: 700; color: #10b981; }
   </style>
 </head>
 <body>
@@ -425,6 +476,118 @@
       'n2-fuxa-hmi': '10.10.20.10',
       'n3-nodered-scada': '10.10.30.12'
     };
+
+    
+    const REPLICAS = {
+      'n1-plc-sim':       { label: 'Réplica S7-1200', cmd: 'python3 -c "import socket; s=socket.create_connection((\'10.10.10.11\',102),2); print(\'S7-1200 OK\'); s.close()"' },
+      'n1-sw-industrial': { label: 'CLI Cisco 2950',  cmd: 'telnet 127.0.0.1 2323' },
+      'gw-purdue-fw':     { label: 'CLI Cisco 2811',  cmd: 'telnet 127.0.0.1 2324' }
+    };
+
+    let plcTimer = null;
+    let activeCliDevice = null;
+
+    function closeReplica() {
+      document.getElementById('rep-overlay').classList.remove('open');
+      if (plcTimer) { clearInterval(plcTimer); plcTimer = null; }
+      activeCliDevice = null;
+    }
+
+    function runCliCmd(e) {
+      if (e.key !== 'Enter') return;
+      const inp = document.getElementById('rep-cmd');
+      const out = document.getElementById('rep-out');
+      const raw = (inp.value || '').trim();
+      const cmd = raw.toLowerCase();
+      inp.value = '';
+      if (!raw) return;
+
+      const isSw = activeCliDevice === 'n1-sw-industrial';
+      const prompt = isSw ? 'Switch-OT-2950#' : 'FW-Purdue-2811#';
+      let resp = '';
+
+      if (cmd === 'clear') { out.textContent = ''; return; }
+      if (cmd === 'enable' || cmd === 'en') resp = '(Modo privilegiado activo)';
+      else if (cmd === 'help' || cmd === '?') {
+        resp = isSw
+          ? 'Comandos: show vlan | show mac address-table | show interfaces status | show running-config | clear'
+          : 'Comandos: show ip interface brief | show ip route | show access-lists | show version | clear';
+      } else if (isSw) {
+        if (cmd.startsWith('show vlan')) {
+          resp = 'VLAN Name                             Status    Ports\n---- -------------------------------- --------- -------------------------------\n1    default                          active    Fa0/1, Fa0/2, Fa0/3\n10   OT_Z0_N1_CONTROL                 active    Fa0/4, Fa0/5, Gi0/1 (Trunk)';
+        } else if (cmd.startsWith('show mac')) {
+          resp = 'Vlan    Mac Address       Type        Ports\n----    -----------       --------    -----\n  10    001b.1b00.1200    DYNAMIC     Fa0/4 (n1-plc-sim)\n  10    0242.0a0a.0a0f    DYNAMIC     Fa0/5 (z0-sensores-sim)\n  10    0242.0a0a.0a10    DYNAMIC     Fa0/6 (z0-actuadores-sim)';
+        } else if (cmd.startsWith('show int')) {
+          resp = 'Port      Name               Status       Vlan       Duplex  Speed Type\nFa0/4     PLC-S7-1200        connected    10         a-full  a-100 10/100BaseTX\nFa0/5     Z0-Sensores        connected    10         a-full  a-100 10/100BaseTX\nGi0/1     Uplink-FW-2811     connected    trunk      a-full  a-1000 10/100/1000BaseTX';
+        } else if (cmd.startsWith('show run')) {
+          resp = 'hostname Switch-OT-2950\nvlan 10\n name OT_Z0_N1_CONTROL\ninterface FastEthernet0/4\n switchport mode access\n switchport access vlan 10\ninterface GigabitEthernet0/1\n switchport mode trunk';
+        } else {
+          resp = `% Comando no reconocido: "${raw}". Escribe "help" para ver opciones.`;
+        }
+      } else {
+        if (cmd.startsWith('show ip int')) {
+          resp = 'Interface                  IP-Address      OK? Method Status                Protocol\nFastEthernet0/0            10.10.10.1      YES manual up                    up (N1/Z0)\nFastEthernet0/1            10.10.20.1      YES manual up                    up (N2 HMI)\nFastEthernet0/2            10.10.30.1      YES manual up                    up (N3 SCADA)';
+        } else if (cmd.startsWith('show ip route')) {
+          resp = 'C    10.10.10.0/24 is directly connected, FastEthernet0/0\nC    10.10.20.0/24 is directly connected, FastEthernet0/1\nC    10.10.30.0/24 is directly connected, FastEthernet0/2';
+        } else if (cmd.startsWith('show access')) {
+          resp = 'Extended IP access list PURDUE-OT-ACL\n    10 permit tcp 10.10.20.0 0.0.0.255 host 10.10.10.11 eq 502 (Modbus)\n    20 permit tcp 10.10.20.0 0.0.0.255 host 10.10.10.11 eq 102 (S7comm)\n    30 permit tcp 10.10.30.0 0.0.0.255 host 10.10.10.11 eq 4840 (OPC UA)';
+        } else if (cmd.startsWith('show ver')) {
+          resp = 'Cisco IOS Software, 2800 Software (C2800NM-ADVENTERPRISEK9-M), Version 15.1\nFW-Purdue-2811 uptime is simulation active';
+        } else {
+          resp = `% Comando no reconocido: "${raw}". Escribe "help" para ver opciones.`;
+        }
+      }
+      out.textContent += `${prompt} ${raw}\n${resp}\n\n`;
+      const body = document.getElementById('rep-body');
+      body.scrollTop = body.scrollHeight;
+    }
+
+    function openReplica(id) {
+      const r = REPLICAS[id];
+      if (!r) return;
+      if (plcTimer) { clearInterval(plcTimer); plcTimer = null; }
+      const overlay = document.getElementById('rep-overlay');
+      const title = document.getElementById('rep-title');
+      const body = document.getElementById('rep-body');
+      title.textContent = `${r.label} · (${id})`;
+      overlay.classList.add('open');
+
+      if (id === 'n1-plc-sim') {
+        activeCliDevice = null;
+        const isOn = !!statusMap[id];
+        const drawPlc = () => {
+          const hr0 = 110 + Math.floor(Math.random() * 16);
+          const hr1 = 20 + Math.floor(Math.random() * 7);
+          const hr3 = Math.random() > 0.5 ? 1 : 0;
+          body.innerHTML = `
+            <div class="plc-grid">
+              <div class="plc-box"><div class="plc-label">ESTADO CPU</div><div class="plc-val" style="color:${isOn?'#10b981':'#ef4444'}">${isOn ? '● RUN' : '■ STOP'}</div></div>
+              <div class="plc-box"><div class="plc-label">IP / MODELO</div><div class="plc-val" style="font-size:13px;color:#38bdf8;">10.10.10.11 · S7-1200</div></div>
+              <div class="plc-box"><div class="plc-label">HR0 (Presión/Nivel)</div><div class="plc-val">${hr0}</div></div>
+              <div class="plc-box"><div class="plc-label">HR1 (Temperatura °C)</div><div class="plc-val">${hr1} °C</div></div>
+              <div class="plc-box"><div class="plc-label">HR3 (Válvula/Actuador)</div><div class="plc-val" style="color:${hr3?'#10b981':'#f59e0b'}">${hr3 ? 'ON (1)' : 'OFF (0)'}</div></div>
+              <div class="plc-box"><div class="plc-label">Servicios OT</div><div class="plc-val" style="font-size:11px;color:#cbd5e1;">:502 Modbus · :102 S7 · :4840 OPC UA</div></div>
+            </div>
+            <div style="color:#94a3b8;font-size:11px;">Actualización automática cada 1.5s. Pulsa fuera de la ventana o "Cerrar" para volver al analizador Wireshark.</div>`;
+        };
+        drawPlc();
+        plcTimer = setInterval(drawPlc, 1500);
+      } else {
+        activeCliDevice = id;
+        const isSw = id === 'n1-sw-industrial';
+        const prompt = isSw ? 'Switch-OT-2950#' : 'FW-Purdue-2811#';
+        const banner = isSw
+          ? 'Cisco Catalyst 2950-24 (Simulador CLI) — Escribe "help" para ver los comandos disponibles.\n\n'
+          : 'Cisco 2811 Integrated Services Router / FW (Simulador CLI) — Escribe "help" para ver los comandos disponibles.\n\n';
+        body.innerHTML = `
+          <div id="rep-out" class="rep-term-out">${banner}</div>
+          <div class="rep-term-in-row">
+            <span class="rep-prompt">${prompt}</span>
+            <input id="rep-cmd" class="rep-input" type="text" placeholder="Escribe un comando IOS (ej: help, show vlan, show ip route)..." onkeydown="runCliCmd(event)" />
+          </div>`;
+        setTimeout(() => { const el = document.getElementById('rep-cmd'); if (el) el.focus(); }, 50);
+      }
+    }
 
     let currentZone = 'z0';
     let statusMap = {};
@@ -653,6 +816,7 @@
               <div class="card-title">${n.name}</div>
               <div class="card-ip">${n.ip} · ${n.port}</div>
               <div class="card-proto">${n.proto}</div>
+              ${REPLICAS[n.id] ? `<span class="replica-badge" onclick="openReplica('${n.id}')">⚡ ${REPLICAS[n.id].label}</span>` : ''}
             </div>
             <div class="toggle-switch ${on ? 'is-on' : 'is-off'}"
                  title="${on ? 'Detener ' : 'Encender '}${n.name}"
@@ -726,5 +890,16 @@
     refreshAll();
     setInterval(refreshAll, 2000);
   </script>
+
+  <div id="rep-overlay" class="rep-overlay" onclick="if(event.target.id==='rep-overlay') closeReplica()">
+    <div class="rep-modal">
+      <div class="rep-head">
+        <span id="rep-title">Simulador de Dispositivo</span>
+        <button class="rep-close" onclick="closeReplica()">✕ Cerrar</button>
+      </div>
+      <div class="rep-body" id="rep-body"></div>
+    </div>
+  </div>
+
 </body>
 </html>
