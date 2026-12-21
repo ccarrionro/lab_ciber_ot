@@ -493,52 +493,581 @@
       activeCliDevice = null;
     }
 
+
+    // =========================================================================
+    // MOTOR REALISTA CISCO CATALYST 2950 (IOS 12.1(22)EA14) CON TAB Y ?
+    // =========================================================================
+    const ios2950State = {
+      hostname: 'Switch-OT-2950',
+      mode: 'user', // user | priv | config | if | vlan | line
+      currentIf: null,
+      currentVlan: null,
+      currentLine: null,
+      history: [],
+      histIdx: -1,
+      vlans: {
+        1:  { name: 'default', status: 'active' },
+        10: { name: 'OT_Z0_N1_CONTROL', status: 'active' },
+        20: { name: 'OT_N2_HMI', status: 'active' }
+      },
+      ifaces: {}
+    };
+
+    // Inicializar 24 FastEthernet + 2 GigabitEthernet reales del Catalyst 2950-24
+    for (let i = 1; i <= 24; i++) {
+      const k = `FastEthernet0/${i}`;
+      ios2950State.ifaces[k] = {
+        short: `Fa0/${i}`, desc: '', mode: 'access', vlan: (i >= 4 && i <= 6 ? 10 : 1),
+        trunkAllowed: 'all', status: (i >= 4 && i <= 6 ? 'connected' : 'notconnect'),
+        shutdown: false, speed: 'a-100', duplex: 'a-full'
+      };
+    }
+    ios2950State.ifaces['FastEthernet0/4'].desc = 'PLC-S7-1200';
+    ios2950State.ifaces['FastEthernet0/5'].desc = 'Z0-Sensores';
+    ios2950State.ifaces['FastEthernet0/6'].desc = 'Z0-Actuadores';
+    for (let i = 1; i <= 2; i++) {
+      const k = `GigabitEthernet0/${i}`;
+      ios2950State.ifaces[k] = {
+        short: `Gi0/${i}`, desc: (i === 1 ? 'Uplink-FW-2811' : ''),
+        mode: (i === 1 ? 'trunk' : 'access'), vlan: 1, trunkAllowed: 'all',
+        status: (i === 1 ? 'connected' : 'notconnect'),
+        shutdown: false, speed: 'a-1000', duplex: 'a-full'
+      };
+    }
+
+    const IOS_DICT = {
+      user:   ['enable', 'exit', 'help', 'logout', 'ping', 'show', 'clear'],
+      priv:   ['configure', 'copy', 'disable', 'end', 'erase', 'exit', 'help', 'ping', 'reload', 'show', 'write', 'clear'],
+      config: ['banner', 'enable', 'end', 'exit', 'hostname', 'interface', 'ip', 'line', 'no', 'vlan', 'do', 'help'],
+      if:     ['description', 'duplex', 'end', 'exit', 'no', 'shutdown', 'spanning-tree', 'speed', 'switchport', 'do', 'help'],
+      vlan:   ['end', 'exit', 'name', 'no', 'state', 'do', 'help'],
+      line:   ['end', 'exit', 'exec-timeout', 'login', 'logging', 'password', 'transport', 'do', 'help']
+    };
+
+    const IOS_SHOW = ['version', 'vlan', 'vlan brief', 'running-config', 'startup-config', 'interfaces', 'interfaces status', 'mac', 'mac address-table', 'ip', 'ip interface brief', 'spanning-tree', 'cdp neighbors'];
+
+    function ios2950Prompt() {
+      const h = ios2950State.hostname;
+      if (ios2950State.mode === 'user') return `${h}>`;
+      if (ios2950State.mode === 'priv') return `${h}#`;
+      if (ios2950State.mode === 'config') return `${h}(config)#`;
+      if (ios2950State.mode === 'if') return `${h}(config-if)#`;
+      if (ios2950State.mode === 'vlan') return `${h}(config-vlan)#`;
+      if (ios2950State.mode === 'line') return `${h}(config-line)#`;
+      return `${h}>`;
+    }
+
+    function updateIosPromptUI() {
+      const p = document.querySelector('#rep-body .rep-prompt');
+      if (p) p.textContent = (activeCliDevice === 'n1-sw-industrial' ? ios2950Prompt() : ios2811Prompt());
+    }
+
+    function iosAutocomplete(inputVal) {
+      const parts = inputVal.trimStart().split(/\s+/);
+      const last = (parts[parts.length - 1] || '').toLowerCase();
+      let pool = IOS_DICT[ios2950State.mode] || [];
+      if (parts.length === 2 && parts[0].toLowerCase().startsWith('sh')) {
+        pool = ['version', 'vlan', 'running-config', 'startup-config', 'interfaces', 'mac', 'ip', 'spanning-tree', 'cdp'];
+      } else if (parts.length === 2 && parts[0].toLowerCase().startsWith('conf')) {
+        pool = ['terminal'];
+      } else if (parts.length === 2 && parts[0].toLowerCase().startsWith('int')) {
+        pool = ['FastEthernet0/', 'GigabitEthernet0/', 'Vlan1'];
+      } else if (parts.length === 2 && parts[0].toLowerCase().startsWith('sw')) {
+        pool = ['mode', 'access', 'trunk', 'port-security'];
+      } else if (parts.length === 3 && parts[0].toLowerCase().startsWith('sw') && parts[1].toLowerCase() === 'mode') {
+        pool = ['access', 'trunk'];
+      } else if (parts.length === 3 && parts[0].toLowerCase().startsWith('sw') && parts[1].toLowerCase() === 'access') {
+        pool = ['vlan'];
+      } else if (parts.length === 2 && parts[0].toLowerCase().startsWith('wr')) {
+        pool = ['memory'];
+      }
+      const matches = pool.filter(w => w.toLowerCase().startsWith(last));
+      if (matches.length === 1) {
+        parts[parts.length - 1] = matches[0];
+        return { text: parts.join(' ') + (matches[0].endsWith('/') ? '' : ' '), list: null };
+      }
+      return { text: inputVal, list: matches };
+    }
+
+    function iosBuildRunningConfig() {
+      const s = ios2950State;
+      let cfg = `!\nhostname ${s.hostname}\n!\n`;
+      for (const [vid, v] of Object.entries(s.vlans)) {
+        if (vid !== '1') cfg += `vlan ${vid}\n name ${v.name}\n!\n`;
+      }
+      for (const [name, i] of Object.entries(s.ifaces)) {
+        cfg += `interface ${name}\n`;
+        if (i.desc) cfg += ` description ${i.desc}\n`;
+        if (i.mode === 'trunk') {
+          cfg += ` switchport mode trunk\n`;
+          if (i.trunkAllowed !== 'all') cfg += ` switchport trunk allowed vlan ${i.trunkAllowed}\n`;
+        } else if (i.vlan !== 1) {
+          cfg += ` switchport access vlan ${i.vlan}\n switchport mode access\n`;
+        }
+        if (i.shutdown) cfg += ` shutdown\n`;
+        cfg += `!\n`;
+      }
+      cfg += `interface Vlan1\n ip address 10.10.10.2 255.255.255.0\n no shutdown\n!\nline con 0\nline vty 0 4\n login\nend`;
+      return cfg;
+    }
+
+    function iosExec2950(raw) {
+      const s = ios2950State;
+      const line = raw.trim();
+      const lower = line.toLowerCase();
+      const tokens = line.split(/\s+/);
+      const t0 = (tokens[0] || '').toLowerCase();
+
+      if (!line) return '';
+      if (line === '?' || t0 === 'help') {
+        return 'Comandos disponibles (' + s.mode + '):\n  ' + (IOS_DICT[s.mode] || []).join('  ');
+      }
+      if (t0 === 'clear') return '__CLEAR__';
+
+      // Navegación común
+      if (t0 === 'end') { s.mode = 'priv'; s.currentIf = null; return ''; }
+      if (t0 === 'exit') {
+        if (s.mode === 'if' || s.mode === 'vlan' || s.mode === 'line') s.mode = 'config';
+        else if (s.mode === 'config') s.mode = 'priv';
+        else if (s.mode === 'priv') s.mode = 'user';
+        return '';
+      }
+
+      // Modo usuario
+      if (s.mode === 'user') {
+        if ('enable'.startsWith(t0)) { s.mode = 'priv'; return ''; }
+        if ('show'.startsWith(t0)) return iosRunShow(tokens.slice(1).join(' ').toLowerCase());
+        return `% Invalid input detected at '^' marker.`;
+      }
+
+      // Modo privilegiado
+      if (s.mode === 'priv') {
+        if ('disable'.startsWith(t0)) { s.mode = 'user'; return ''; }
+        if ('configure'.startsWith(t0)) { s.mode = 'config'; return 'Enter configuration commands, one per line.  End with CNTL/Z.'; }
+        if ('write'.startsWith(t0) || (t0 === 'copy' && (tokens[1] || '').startsWith('run'))) return 'Building configuration...\n[OK]';
+        if ('show'.startsWith(t0)) return iosRunShow(tokens.slice(1).join(' ').toLowerCase());
+        if (t0 === 'ping') return `Type escape sequence to abort.\nSending 5, 100-byte ICMP Echos to ${tokens[1] || '10.10.10.11'}, timeout is 2 seconds:\n!!!!!\nSuccess rate is 100 percent (5/5), round-trip min/avg/max = 1/1/2 ms`;
+        return `% Invalid input detected at '^' marker.`;
+      }
+
+      // Comando "do" en configuración
+      if (t0 === 'do') return iosExec2950(tokens.slice(1).join(' '));
+
+      // Modo configuración global
+      if (s.mode === 'config') {
+        if (t0 === 'hostname' && tokens[1]) { s.hostname = tokens[1]; return ''; }
+        if ('vlan'.startsWith(t0) && /^\d+$/.test(tokens[1] || '')) {
+          const vid = parseInt(tokens[1], 10);
+          if (!s.vlans[vid]) s.vlans[vid] = { name: `VLAN${String(vid).padStart(4, '0')}`, status: 'active' };
+          s.currentVlan = vid;
+          s.mode = 'vlan';
+          return '';
+        }
+        if ('interface'.startsWith(t0) && tokens[1]) {
+          const arg = tokens[1].toLowerCase();
+          const match = Object.keys(s.ifaces).find(k => k.toLowerCase() === arg || s.ifaces[k].short.toLowerCase() === arg);
+          if (match) { s.currentIf = match; s.mode = 'if'; return ''; }
+          return `% Invalid interface "${tokens[1]}" (usa ej: Fa0/1 o FastEthernet0/1)`;
+        }
+        if (t0 === 'line' && tokens[1]) { s.currentLine = tokens.slice(1).join(' '); s.mode = 'line'; return ''; }
+        if (t0 === 'no' && tokens[1] === 'vlan' && s.vlans[tokens[2]]) { delete s.vlans[tokens[2]]; return ''; }
+        return `% Invalid input detected at '^' marker.`;
+      }
+
+      // Modo interfaz
+      if (s.mode === 'if' && s.currentIf) {
+        const iface = s.ifaces[s.currentIf];
+        if ('description'.startsWith(t0)) { iface.desc = tokens.slice(1).join(' '); return ''; }
+        if ('shutdown'.startsWith(t0)) { iface.shutdown = true; iface.status = 'disabled'; return ''; }
+        if (t0 === 'no' && 'shutdown'.startsWith((tokens[1] || '').toLowerCase())) {
+          iface.shutdown = false;
+          iface.status = (iface.desc ? 'connected' : 'notconnect');
+          return '';
+        }
+        if ('switchport'.startsWith(t0)) {
+          const t1 = (tokens[1] || '').toLowerCase();
+          if (t1 === 'mode' && (tokens[2] === 'access' || tokens[2] === 'trunk')) { iface.mode = tokens[2]; return ''; }
+          if (t1 === 'access' && tokens[2] === 'vlan' && /^\d+$/.test(tokens[3] || '')) {
+            const vid = parseInt(tokens[3], 10);
+            if (!s.vlans[vid]) s.vlans[vid] = { name: `VLAN${String(vid).padStart(4, '0')}`, status: 'active' };
+            iface.vlan = vid;
+            return '';
+          }
+          if (t1 === 'trunk' && tokens[2] === 'allowed' && tokens[3] === 'vlan') {
+            iface.trunkAllowed = tokens.slice(4).join(' ') || 'all';
+            return '';
+          }
+        }
+        return `% Invalid input detected at '^' marker.`;
+      }
+
+      // Modo VLAN
+      if (s.mode === 'vlan' && s.currentVlan) {
+        if (t0 === 'name' && tokens[1]) { s.vlans[s.currentVlan].name = tokens[1]; return ''; }
+        return `% Invalid input detected at '^' marker.`;
+      }
+
+      // Modo línea
+      if (s.mode === 'line') return '';
+
+      return `% Invalid input detected at '^' marker.`;
+    }
+
+    function iosRunShow(sub) {
+      const s = ios2950State;
+      if (sub.startsWith('vl')) {
+        let out = 'VLAN Name                             Status    Ports\n---- -------------------------------- --------- -------------------------------\n';
+        for (const [vid, v] of Object.entries(s.vlans)) {
+          const ports = Object.values(s.ifaces).filter(i => i.mode === 'access' && String(i.vlan) === String(vid)).map(i => i.short).join(', ');
+          out += `${vid.padEnd(4)} ${v.name.padEnd(32)} ${v.status.padEnd(9)} ${ports}\n`;
+        }
+        return out;
+      }
+      if (sub.startsWith('mac')) {
+        return '          Mac Address Table\n-------------------------------------------\nVlan    Mac Address       Type        Ports\n----    -----------       --------    -----\n  10    001b.1b00.1200    DYNAMIC     Fa0/4 (n1-plc-sim)\n  10    0242.0a0a.0a0f    DYNAMIC     Fa0/5 (z0-sensores-sim)\n  10    0242.0a0a.0a10    DYNAMIC     Fa0/6 (z0-actuadores-sim)\n  10    0242.0a0a.0a01    DYNAMIC     Gi0/1 (gw-purdue-fw)';
+      }
+      if (sub.startsWith('int')) {
+        let out = 'Port      Name               Status       Vlan       Duplex  Speed Type\n';
+        for (const i of Object.values(s.ifaces)) {
+          const vlanTxt = i.mode === 'trunk' ? 'trunk' : String(i.vlan);
+          out += `${i.short.padEnd(9)} ${(i.desc || '').slice(0, 18).padEnd(18)} ${i.status.padEnd(12)} ${vlanTxt.padEnd(10)} ${i.duplex.padEnd(7)} ${i.speed.padEnd(6)} 10/100BaseTX\n`;
+        }
+        return out;
+      }
+      if (sub.startsWith('run') || sub.startsWith('star')) return iosBuildRunningConfig();
+      if (sub.startsWith('ver')) {
+        return 'Cisco Internetwork Operating System Software\nIOS (tm) C2950 Software (C2950-I6Q4L2-M), Version 12.1(22)EA14, RELEASE SOFTWARE (fc1)\ncisco WS-C2950-24 (RC32300) processor (revision B0) with 21039K bytes of memory.\n24 FastEthernet/IEEE 802.3 interface(s)\n2 Gigabit Ethernet/IEEE 802.3 interface(s)';
+      }
+      if (sub.startsWith('ip int')) {
+        return 'Interface              IP-Address      OK? Method Status                Protocol\nVlan1                  10.10.10.2      YES manual up                    up\nFastEthernet0/4        unassigned      YES unset  up                    up\nGigabitEthernet0/1     unassigned      YES unset  up                    up';
+      }
+      return `% Invalid show command. Opciones: ${IOS_SHOW.join(', ')}`;
+    }
+
+
+    // =========================================================================
+    // MOTOR REALISTA CISCO 2811 ROUTER/FW (IOS 15.1) CON TAB, ? E HISTORIAL
+    // =========================================================================
+    const ios2811State = {
+      hostname: 'FW-Purdue-2811',
+      mode: 'user', // user | priv | config | if | acl | line
+      currentIf: null,
+      currentAcl: null,
+      history: [],
+      histIdx: -1,
+      ifaces: {
+        'FastEthernet0/0': { short: 'Fa0/0', ip: '10.10.10.1', mask: '255.255.255.0', desc: 'Zona0-Nivel1-Control', status: 'up', shutdown: false, aclIn: 'PURDUE-OT-ACL' },
+        'FastEthernet0/1': { short: 'Fa0/1', ip: '10.10.20.1', mask: '255.255.255.0', desc: 'Nivel2-HMI-Ing',       status: 'up', shutdown: false, aclIn: '' },
+        'FastEthernet0/2': { short: 'Fa0/2', ip: '10.10.30.1', mask: '255.255.255.0', desc: 'Nivel3-SCADA-IIoT',    status: 'up', shutdown: false, aclIn: '' }
+      },
+      acls: {
+        'PURDUE-OT-ACL': [
+          'permit tcp 10.10.20.0 0.0.0.255 host 10.10.10.11 eq 502',
+          'permit tcp 10.10.20.0 0.0.0.255 host 10.10.10.11 eq 102',
+          'permit tcp 10.10.30.0 0.0.0.255 host 10.10.10.11 eq 4840',
+          'deny ip any any log'
+        ]
+      },
+      routes: [
+        'C    10.10.10.0/24 is directly connected, FastEthernet0/0',
+        'C    10.10.20.0/24 is directly connected, FastEthernet0/1',
+        'C    10.10.30.0/24 is directly connected, FastEthernet0/2'
+      ]
+    };
+
+    const FW_DICT = {
+      user:   ['enable', 'exit', 'help', 'ping', 'show', 'clear'],
+      priv:   ['configure', 'copy', 'disable', 'end', 'exit', 'help', 'ping', 'reload', 'show', 'write', 'clear'],
+      config: ['enable', 'end', 'exit', 'hostname', 'interface', 'ip', 'line', 'no', 'do', 'help'],
+      if:     ['description', 'end', 'exit', 'ip', 'no', 'shutdown', 'do', 'help'],
+      acl:    ['deny', 'end', 'exit', 'no', 'permit', 'do', 'help'],
+      line:   ['end', 'exit', 'exec-timeout', 'login', 'password', 'transport', 'do', 'help']
+    };
+
+    function ios2811Prompt() {
+      const h = ios2811State.hostname;
+      if (ios2811State.mode === 'user')   return `${h}>`;
+      if (ios2811State.mode === 'priv')   return `${h}#`;
+      if (ios2811State.mode === 'config') return `${h}(config)#`;
+      if (ios2811State.mode === 'if')     return `${h}(config-if)#`;
+      if (ios2811State.mode === 'acl')    return `${h}(config-ext-nacl)#`;
+      if (ios2811State.mode === 'line')   return `${h}(config-line)#`;
+      return `${h}>`;
+    }
+
+    function fwAutocomplete(inputVal) {
+      const parts = inputVal.trimStart().split(/\s+/);
+      const last = (parts[parts.length - 1] || '').toLowerCase();
+      let pool = FW_DICT[ios2811State.mode] || [];
+      const p0 = (parts[0] || '').toLowerCase();
+      const p1 = (parts[1] || '').toLowerCase();
+
+      if (parts.length === 2 && p0.startsWith('sh')) {
+        pool = ['ip', 'access-lists', 'running-config', 'startup-config', 'version', 'interfaces'];
+      } else if (parts.length === 3 && p0.startsWith('sh') && p1 === 'ip') {
+        pool = ['interface', 'route', 'access-lists'];
+      } else if (parts.length === 4 && p0.startsWith('sh') && p1 === 'ip' && parts[2].toLowerCase().startsWith('int')) {
+        pool = ['brief'];
+      } else if (parts.length === 2 && p0.startsWith('conf')) {
+        pool = ['terminal'];
+      } else if (parts.length === 2 && p0.startsWith('int')) {
+        pool = ['FastEthernet0/0', 'FastEthernet0/1', 'FastEthernet0/2'];
+      } else if (parts.length === 2 && p0 === 'ip' && ios2811State.mode === 'config') {
+        pool = ['access-list', 'route'];
+      } else if (parts.length === 3 && p0 === 'ip' && p1.startsWith('acc') && ios2811State.mode === 'config') {
+        pool = ['extended'];
+      } else if (parts.length === 2 && p0 === 'ip' && ios2811State.mode === 'if') {
+        pool = ['address', 'access-group'];
+      } else if (parts.length === 2 && p0.startsWith('wr')) {
+        pool = ['memory'];
+      }
+      const matches = pool.filter(w => w.toLowerCase().startsWith(last));
+      if (matches.length === 1) {
+        parts[parts.length - 1] = matches[0];
+        return { text: parts.join(' ') + ' ', list: null };
+      }
+      return { text: inputVal, list: matches };
+    }
+
+    function fwBuildRunningConfig() {
+      const s = ios2811State;
+      let cfg = `!\nhostname ${s.hostname}\n!\n`;
+      for (const [name, i] of Object.entries(s.ifaces)) {
+        cfg += `interface ${name}\n`;
+        if (i.desc) cfg += ` description ${i.desc}\n`;
+        cfg += ` ip address ${i.ip} ${i.mask}\n`;
+        if (i.aclIn) cfg += ` ip access-group ${i.aclIn} in\n`;
+        cfg += i.shutdown ? ` shutdown\n!\n` : ` no shutdown\n!\n`;
+      }
+      for (const [aclName, rules] of Object.entries(s.acls)) {
+        cfg += `ip access-list extended ${aclName}\n`;
+        rules.forEach(r => { cfg += ` ${r}\n`; });
+        cfg += `!\n`;
+      }
+      const statics = s.routes.filter(r => r.startsWith('S'));
+      statics.forEach(r => { cfg += `${r}\n`; });
+      cfg += `end`;
+      return cfg;
+    }
+
+    function fwRunShow(sub) {
+      const s = ios2811State;
+      if (sub.startsWith('ip int')) {
+        let out = 'Interface                  IP-Address      OK? Method Status                Protocol\n';
+        for (const [name, i] of Object.entries(s.ifaces)) {
+          out += `${name.padEnd(26)} ${i.ip.padEnd(15)} YES manual ${i.status.padEnd(21)} ${i.shutdown ? 'down' : 'up'}\n`;
+        }
+        return out;
+      }
+      if (sub.startsWith('ip route')) return s.routes.join('\n');
+      if (sub.startsWith('acc') || sub.startsWith('ip acc')) {
+        let out = '';
+        for (const [aclName, rules] of Object.entries(s.acls)) {
+          out += `Extended IP access list ${aclName}\n`;
+          rules.forEach((r, idx) => { out += `    ${(idx + 1) * 10} ${r}\n`; });
+        }
+        return out || '(Sin ACLs definidas)';
+      }
+      if (sub.startsWith('run') || sub.startsWith('star')) return fwBuildRunningConfig();
+      if (sub.startsWith('ver')) {
+        return 'Cisco IOS Software, 2800 Software (C2800NM-ADVENTERPRISEK9-M), Version 15.1(4)M12a, RELEASE SOFTWARE (fc1)\nCisco 2811 (revision 53.50) with 249856K/12288K bytes of memory.\n3 FastEthernet interfaces (N1/Z0, N2 HMI, N3 SCADA)';
+      }
+      return '% Invalid show command. Opciones: ip interface brief, ip route, access-lists, running-config, version';
+    }
+
+    function iosExec2811(raw) {
+      const s = ios2811State;
+      const line = raw.trim();
+      const tokens = line.split(/\s+/);
+      const t0 = (tokens[0] || '').toLowerCase();
+
+      if (!line) return '';
+      if (line === '?' || t0 === 'help') {
+        return 'Comandos disponibles (' + s.mode + '):\n  ' + (FW_DICT[s.mode] || []).join('  ');
+      }
+      if (t0 === 'clear') return '__CLEAR__';
+      if (t0 === 'end') { s.mode = 'priv'; s.currentIf = null; s.currentAcl = null; return ''; }
+      if (t0 === 'exit') {
+        if (s.mode === 'if' || s.mode === 'acl' || s.mode === 'line') s.mode = 'config';
+        else if (s.mode === 'config') s.mode = 'priv';
+        else if (s.mode === 'priv') s.mode = 'user';
+        return '';
+      }
+      if (t0 === 'do' && s.mode !== 'user' && s.mode !== 'priv') {
+        return iosExec2811(tokens.slice(1).join(' '));
+      }
+
+      if (s.mode === 'user') {
+        if ('enable'.startsWith(t0)) { s.mode = 'priv'; return ''; }
+        if ('show'.startsWith(t0)) return fwRunShow(tokens.slice(1).join(' ').toLowerCase());
+        return `% Invalid input detected at '^' marker.`;
+      }
+      if (s.mode === 'priv') {
+        if ('disable'.startsWith(t0)) { s.mode = 'user'; return ''; }
+        if ('configure'.startsWith(t0)) { s.mode = 'config'; return 'Enter configuration commands, one per line.  End with CNTL/Z.'; }
+        if ('write'.startsWith(t0) || (t0 === 'copy' && (tokens[1] || '').startsWith('run'))) return 'Building configuration...\n[OK]';
+        if ('show'.startsWith(t0)) return fwRunShow(tokens.slice(1).join(' ').toLowerCase());
+        if (t0 === 'ping') return `Type escape sequence to abort.\nSending 5, 100-byte ICMP Echos to ${tokens[1] || '10.10.10.11'}, timeout is 2 seconds:\n!!!!!\nSuccess rate is 100 percent (5/5), round-trip min/avg/max = 1/1/2 ms`;
+        return `% Invalid input detected at '^' marker.`;
+      }
+      if (s.mode === 'config') {
+        if (t0 === 'hostname' && tokens[1]) { s.hostname = tokens[1]; return ''; }
+        if ('interface'.startsWith(t0) && tokens[1]) {
+          const arg = tokens[1].toLowerCase();
+          const match = Object.keys(s.ifaces).find(k => k.toLowerCase() === arg || s.ifaces[k].short.toLowerCase() === arg);
+          if (match) { s.currentIf = match; s.mode = 'if'; return ''; }
+          return `% Invalid interface "${tokens[1]}" (usa Fa0/0, Fa0/1 o Fa0/2)`;
+        }
+        if (t0 === 'ip' && (tokens[1] || '').toLowerCase().startsWith('acc') && (tokens[2] || '').toLowerCase().startsWith('ext') && tokens[3]) {
+          const name = tokens[3];
+          if (!s.acls[name]) s.acls[name] = [];
+          s.currentAcl = name;
+          s.mode = 'acl';
+          return '';
+        }
+        if (t0 === 'ip' && (tokens[1] || '').toLowerCase() === 'route' && tokens.length >= 5) {
+          s.routes.push(`S    ${tokens[2]} ${tokens[3]} via ${tokens[4]}`);
+          return '';
+        }
+        if (t0 === 'line' && tokens[1]) { s.mode = 'line'; return ''; }
+        return `% Invalid input detected at '^' marker.`;
+      }
+      if (s.mode === 'if' && s.currentIf) {
+        const iface = s.ifaces[s.currentIf];
+        if ('description'.startsWith(t0)) { iface.desc = tokens.slice(1).join(' '); return ''; }
+        if ('shutdown'.startsWith(t0)) { iface.shutdown = true; iface.status = 'administratively down'; return ''; }
+        if (t0 === 'no' && 'shutdown'.startsWith((tokens[1] || '').toLowerCase())) { iface.shutdown = false; iface.status = 'up'; return ''; }
+        if (t0 === 'ip' && (tokens[1] || '').toLowerCase() === 'address' && tokens[2] && tokens[3]) {
+          iface.ip = tokens[2]; iface.mask = tokens[3]; return '';
+        }
+        if (t0 === 'ip' && (tokens[1] || '').toLowerCase() === 'access-group' && tokens[2]) {
+          iface.aclIn = tokens[2]; return '';
+        }
+        return `% Invalid input detected at '^' marker.`;
+      }
+      if (s.mode === 'acl' && s.currentAcl) {
+        if (t0 === 'permit' || t0 === 'deny') {
+          s.acls[s.currentAcl].push(line);
+          return '';
+        }
+        if (t0 === 'no' && tokens[1]) {
+          const idx = parseInt(tokens[1], 10);
+          if (!isNaN(idx) && s.acls[s.currentAcl][Math.floor(idx / 10) - 1]) {
+            s.acls[s.currentAcl].splice(Math.floor(idx / 10) - 1, 1);
+          }
+          return '';
+        }
+        return `% Invalid input detected at '^' marker.`;
+      }
+      return '';
+    }
+
     function runCliCmd(e) {
-      if (e.key !== 'Enter') return;
       const inp = document.getElementById('rep-cmd');
       const out = document.getElementById('rep-out');
-      const raw = (inp.value || '').trim();
-      const cmd = raw.toLowerCase();
-      inp.value = '';
-      if (!raw) return;
-
-      const isSw = activeCliDevice === 'n1-sw-industrial';
-      const prompt = isSw ? 'Switch-OT-2950#' : 'FW-Purdue-2811#';
-      let resp = '';
-
-      if (cmd === 'clear') { out.textContent = ''; return; }
-      if (cmd === 'enable' || cmd === 'en') resp = '(Modo privilegiado activo)';
-      else if (cmd === 'help' || cmd === '?') {
-        resp = isSw
-          ? 'Comandos: show vlan | show mac address-table | show interfaces status | show running-config | clear'
-          : 'Comandos: show ip interface brief | show ip route | show access-lists | show version | clear';
-      } else if (isSw) {
-        if (cmd.startsWith('show vlan')) {
-          resp = 'VLAN Name                             Status    Ports\n---- -------------------------------- --------- -------------------------------\n1    default                          active    Fa0/1, Fa0/2, Fa0/3\n10   OT_Z0_N1_CONTROL                 active    Fa0/4, Fa0/5, Gi0/1 (Trunk)';
-        } else if (cmd.startsWith('show mac')) {
-          resp = 'Vlan    Mac Address       Type        Ports\n----    -----------       --------    -----\n  10    001b.1b00.1200    DYNAMIC     Fa0/4 (n1-plc-sim)\n  10    0242.0a0a.0a0f    DYNAMIC     Fa0/5 (z0-sensores-sim)\n  10    0242.0a0a.0a10    DYNAMIC     Fa0/6 (z0-actuadores-sim)';
-        } else if (cmd.startsWith('show int')) {
-          resp = 'Port      Name               Status       Vlan       Duplex  Speed Type\nFa0/4     PLC-S7-1200        connected    10         a-full  a-100 10/100BaseTX\nFa0/5     Z0-Sensores        connected    10         a-full  a-100 10/100BaseTX\nGi0/1     Uplink-FW-2811     connected    trunk      a-full  a-1000 10/100/1000BaseTX';
-        } else if (cmd.startsWith('show run')) {
-          resp = 'hostname Switch-OT-2950\nvlan 10\n name OT_Z0_N1_CONTROL\ninterface FastEthernet0/4\n switchport mode access\n switchport access vlan 10\ninterface GigabitEthernet0/1\n switchport mode trunk';
-        } else {
-          resp = `% Comando no reconocido: "${raw}". Escribe "help" para ver opciones.`;
-        }
-      } else {
-        if (cmd.startsWith('show ip int')) {
-          resp = 'Interface                  IP-Address      OK? Method Status                Protocol\nFastEthernet0/0            10.10.10.1      YES manual up                    up (N1/Z0)\nFastEthernet0/1            10.10.20.1      YES manual up                    up (N2 HMI)\nFastEthernet0/2            10.10.30.1      YES manual up                    up (N3 SCADA)';
-        } else if (cmd.startsWith('show ip route')) {
-          resp = 'C    10.10.10.0/24 is directly connected, FastEthernet0/0\nC    10.10.20.0/24 is directly connected, FastEthernet0/1\nC    10.10.30.0/24 is directly connected, FastEthernet0/2';
-        } else if (cmd.startsWith('show access')) {
-          resp = 'Extended IP access list PURDUE-OT-ACL\n    10 permit tcp 10.10.20.0 0.0.0.255 host 10.10.10.11 eq 502 (Modbus)\n    20 permit tcp 10.10.20.0 0.0.0.255 host 10.10.10.11 eq 102 (S7comm)\n    30 permit tcp 10.10.30.0 0.0.0.255 host 10.10.10.11 eq 4840 (OPC UA)';
-        } else if (cmd.startsWith('show ver')) {
-          resp = 'Cisco IOS Software, 2800 Software (C2800NM-ADVENTERPRISEK9-M), Version 15.1\nFW-Purdue-2811 uptime is simulation active';
-        } else {
-          resp = `% Comando no reconocido: "${raw}". Escribe "help" para ver opciones.`;
-        }
-      }
-      out.textContent += `${prompt} ${raw}\n${resp}\n\n`;
       const body = document.getElementById('rep-body');
+      const isSw = activeCliDevice === 'n1-sw-industrial';
+
+      if (isSw) {
+        if (e.key === 'Tab') {
+          e.preventDefault();
+          const res = iosAutocomplete(inp.value);
+          inp.value = res.text;
+          if (res.list && res.list.length > 1) {
+            out.textContent += `${ios2950Prompt()} ${inp.value}\n  ${res.list.join('  ')}\n`;
+            body.scrollTop = body.scrollHeight;
+          }
+          return;
+        }
+        if (e.key === '?') {
+          e.preventDefault();
+          const res = iosAutocomplete(inp.value);
+          out.textContent += `${ios2950Prompt()} ${inp.value}?\n  ${(res.list || IOS_DICT[ios2950State.mode] || []).join('  ')}\n`;
+          body.scrollTop = body.scrollHeight;
+          return;
+        }
+        if (e.key === 'ArrowUp') {
+          e.preventDefault();
+          if (ios2950State.history.length > 0) {
+            ios2950State.histIdx = Math.min(ios2950State.histIdx + 1, ios2950State.history.length - 1);
+            inp.value = ios2950State.history[ios2950State.histIdx];
+          }
+          return;
+        }
+        if (e.key === 'ArrowDown') {
+          e.preventDefault();
+          if (ios2950State.histIdx > 0) {
+            ios2950State.histIdx--;
+            inp.value = ios2950State.history[ios2950State.histIdx];
+          } else { ios2950State.histIdx = -1; inp.value = ''; }
+          return;
+        }
+        if (e.key !== 'Enter') return;
+
+        const raw = inp.value;
+        inp.value = '';
+        if (raw.trim()) {
+          ios2950State.history.unshift(raw);
+          ios2950State.histIdx = -1;
+        }
+        const pBefore = ios2950Prompt();
+        const resp = iosExec2950(raw);
+        if (resp === '__CLEAR__') { out.textContent = ''; }
+        else {
+          out.textContent += `${pBefore} ${raw}\n` + (resp ? resp + '\n' : '');
+        }
+        updateIosPromptUI();
+        body.scrollTop = body.scrollHeight;
+        return;
+      }
+
+      // Rama Cisco 2811 (gw-purdue-fw) con Tab, ? e historial
+      if (e.key === 'Tab') {
+        e.preventDefault();
+        const res = fwAutocomplete(inp.value);
+        inp.value = res.text;
+        if (res.list && res.list.length > 1) {
+          out.textContent += `${ios2811Prompt()} ${inp.value}\n  ${res.list.join('  ')}\n`;
+          body.scrollTop = body.scrollHeight;
+        }
+        return;
+      }
+      if (e.key === '?') {
+        e.preventDefault();
+        const res = fwAutocomplete(inp.value);
+        out.textContent += `${ios2811Prompt()} ${inp.value}?\n  ${(res.list || FW_DICT[ios2811State.mode] || []).join('  ')}\n`;
+        body.scrollTop = body.scrollHeight;
+        return;
+      }
+      if (e.key === 'ArrowUp') {
+        e.preventDefault();
+        if (ios2811State.history.length > 0) {
+          ios2811State.histIdx = Math.min(ios2811State.histIdx + 1, ios2811State.history.length - 1);
+          inp.value = ios2811State.history[ios2811State.histIdx];
+        }
+        return;
+      }
+      if (e.key === 'ArrowDown') {
+        e.preventDefault();
+        if (ios2811State.histIdx > 0) {
+          ios2811State.histIdx--;
+          inp.value = ios2811State.history[ios2811State.histIdx];
+        } else { ios2811State.histIdx = -1; inp.value = ''; }
+        return;
+      }
+      if (e.key !== 'Enter') return;
+
+      const raw = inp.value;
+      inp.value = '';
+      if (raw.trim()) {
+        ios2811State.history.unshift(raw);
+        ios2811State.histIdx = -1;
+      }
+      const pBefore = ios2811Prompt();
+      const resp = iosExec2811(raw);
+      if (resp === '__CLEAR__') { out.textContent = ''; }
+      else { out.textContent += `${pBefore} ${raw}\n` + (resp ? resp + '\n' : ''); }
+      updateIosPromptUI();
       body.scrollTop = body.scrollHeight;
     }
 
@@ -575,7 +1104,7 @@
       } else {
         activeCliDevice = id;
         const isSw = id === 'n1-sw-industrial';
-        const prompt = isSw ? 'Switch-OT-2950#' : 'FW-Purdue-2811#';
+        const prompt = isSw ? ios2950Prompt() : ios2811Prompt();
         const banner = isSw
           ? 'Cisco Catalyst 2950-24 (Simulador CLI) — Escribe "help" para ver los comandos disponibles.\n\n'
           : 'Cisco 2811 Integrated Services Router / FW (Simulador CLI) — Escribe "help" para ver los comandos disponibles.\n\n';
