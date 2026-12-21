@@ -206,3 +206,13 @@ Desde **`http://localhost:8080`** es posible activar en caliente la **Defensa Ac
 - **Modificado:** `scripts/validate_fase1_pro.py`
 - **Nuevo:** `docs/`
 - **Nuevo:** `scripts/switch_zone.sh`
+
+**2026-12-21 (21:00):**
+- **Modificado:** `purdue-live-twin/index.html`
+- **Modificado:** `purdue-live-twin/server.py`
+- **Nuevo:** `1.sh`
+- **Nuevo:** `purdue-live-twin/index.html.bak_inline_btn`
+- **Nuevo:** `purdue-live-twin/index.html.bak_replicas`
+- **Nuevo:** `purdue-live-twin/server.py.bak_autostart`
+- **Nuevo:** `purdue-live-twin/server.py.bak_replicas`
+- **Nuevo:** `replicas_ot/zona0/`

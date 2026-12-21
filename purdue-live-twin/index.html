@@ -315,6 +315,67 @@
       const name = node ? node.name : pos.id;
       const sub = node ? `${ip} · ${node.port}` : '';
 
+      // Botón individual ON/OFF en la esquina inferior derecha de cada tarjeta
+      const powerBtn = (pos.id === 'purdue-live-twin') ? '' : `
+        <g style="cursor:pointer" onclick="event.stopPropagation(); controlLab('${active ? 'stop' : 'start'}', '${pos.id}')">
+          <title>${active ? 'Detener ' : 'Iniciar '}${name}</title>
+          <circle cx="${pos.x + pos.w - 14}" cy="${pos.y + pos.h - 14}" r="7.5"
+                  fill="${active ? '#dc2626' : '#16a34a'}" stroke="#0f172a" stroke-width="1.5"/>
+          <circle cx="${pos.x + pos.w - 14}" cy="${pos.y + pos.h - 14}" r="2.8" fill="#ffffff" opacity="0.9"/>
+        </g>`;
+
+      // Modelo visual: Switch Cisco Catalyst 2950 (n1-sw-industrial)
+      if (pos.id === 'n1-sw-industrial') {
+        let ports = '';
+        for (let r = 0; r < 2; r++) {
+          for (let c = 0; c < 12; c++) {
+            const px = pos.x + 14 + c * 15;
+            const py = pos.y + 82 + r * 14;
+            const ledColor = active ? ((c + r) % 3 === 0 ? '#10b981' : '#38bdf8') : '#475569';
+            ports += `<rect x="${px}" y="${py}" width="11" height="9" rx="1" fill="#0b1120" stroke="#64748b" stroke-width="0.8"/>`;
+            ports += `<rect x="${px + 2}" y="${py - 2}" width="7" height="2" fill="${ledColor}"/>`;
+          }
+        }
+        return `
+        <g class="node-box" onclick="toggleNodeFilter('${ip}', '${name}')">
+          <rect x="${pos.x}" y="${pos.y}" width="${pos.w}" height="${pos.h}" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>
+          <circle cx="${pos.x + 14}" cy="${pos.y + 18}" r="5.5" fill="${stroke}"/>
+          <text x="${pos.x + 26}" y="${pos.y + 22}" fill="#f8fafc" font-size="12" font-weight="700">${name}</text>
+          <text x="${pos.x + pos.w - 10}" y="${pos.y + 21}" text-anchor="end" fill="${stroke}" font-family="monospace" font-size="10" font-weight="700">${badgeText}</text>
+          <text x="${pos.x + 14}" y="${pos.y + 39}" fill="#fbbf24" font-family="monospace" font-size="10" font-weight="700">CISCO CATALYST 2950-24</text>
+          <text x="${pos.x + 14}" y="${pos.y + 53}" fill="#94a3b8" font-family="monospace" font-size="10">${sub}</text>
+          <rect x="${pos.x + 10}" y="${pos.y + 66}" width="${pos.w - 20}" height="52" rx="4" fill="#1e293b" stroke="#475569"/>
+          ${ports}
+          <text x="${pos.x + 14}" y="${pos.y + 136}" fill="#94a3b8" font-family="monospace" font-size="9">Fa0/1–24 · Trunk</text>
+          ${powerBtn}
+        </g>`;
+      }
+
+      // Modelo visual: PLC Siemens S7-1200 CPU 1214C (n1-plc-sim)
+      if (pos.id === 'n1-plc-sim') {
+        const runColor = active ? '#10b981' : '#f59e0b';
+        const errColor = active ? '#334155' : '#ef4444';
+        return `
+        <g class="node-box" onclick="toggleNodeFilter('${ip}', '${name}')">
+          <rect x="${pos.x}" y="${pos.y}" width="${pos.w}" height="${pos.h}" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="1.8"/>
+          <rect x="${pos.x + 8}" y="${pos.y + 6}" width="54" height="${pos.h - 12}" rx="3" fill="#e2e8f0" stroke="#475569" stroke-width="1"/>
+          <rect x="${pos.x + 12}" y="${pos.y + 9}" width="46" height="8" rx="1" fill="#0f766e"/>
+          <text x="${pos.x + 35}" y="${pos.y + 16}" text-anchor="middle" fill="#ffffff" font-family="monospace" font-size="6.5" font-weight="700">S7-1200</text>
+          <circle cx="${pos.x + 20}" cy="${pos.y + 24}" r="2.8" fill="${runColor}"/>
+          <circle cx="${pos.x + 35}" cy="${pos.y + 24}" r="2.8" fill="${errColor}"/>
+          <circle cx="${pos.x + 50}" cy="${pos.y + 24}" r="2.8" fill="#475569"/>
+          <rect x="${pos.x + 14}" y="${pos.y + 32}" width="42" height="9" rx="1" fill="#1e293b"/>
+          <text x="${pos.x + 35}" y="${pos.y + 39}" text-anchor="middle" fill="#94a3b8" font-family="monospace" font-size="6">DI14/DQ10</text>
+          <circle cx="${pos.x + 74}" cy="${pos.y + 18}" r="4.5" fill="${stroke}"/>
+          <text x="${pos.x + 84}" y="${pos.y + 21}" fill="#f8fafc" font-size="11.5" font-weight="700">${name}</text>
+          <text x="${pos.x + pos.w - 8}" y="${pos.y + 19}" text-anchor="end" fill="${stroke}" font-family="monospace" font-size="9" font-weight="700">${badgeText}</text>
+          <text x="${pos.x + 72}" y="${pos.y + 36}" fill="#38bdf8" font-family="monospace" font-size="9.5" font-weight="700">S7-1200 · ${ip}</text>
+          <text x="${pos.x + 72}" y="${pos.y + 47}" fill="#94a3b8" font-family="monospace" font-size="9">${node ? node.port : ':102/:502'}</text>
+          ${powerBtn}
+        </g>`;
+      }
+
+      // Tarjeta estándar para el resto de nodos (incluye botón individual ON/OFF)
       return `
         <g class="node-box" onclick="toggleNodeFilter('${ip}', '${name}')">
           <rect x="${pos.x}" y="${pos.y}" width="${pos.w}" height="${pos.h}" rx="7" fill="${fill}" stroke="${stroke}" stroke-width="1.6"/>
@@ -322,6 +383,7 @@
           <text x="${pos.x + 26}" y="${pos.y + 22}" fill="#f8fafc" font-size="12" font-weight="700">${name}</text>
           <text x="${pos.x + pos.w - 10}" y="${pos.y + 21}" text-anchor="end" fill="${stroke}" font-family="monospace" font-size="10" font-weight="700">${badgeText}</text>
           <text x="${pos.x + 14}" y="${pos.y + 41}" fill="#94a3b8" font-family="monospace" font-size="11">${sub}</text>
+          ${powerBtn}
         </g>
       `;
     }
@@ -407,5 +469,171 @@
     refresh();
     setInterval(refresh, 1500);
   </script>
+
+<!-- PANEL INTERACTIVO DE REPLICAS OT -->
+<div id="ot-replicas-bar" style="position:fixed;bottom:14px;right:14px;z-index:9990;display:flex;gap:8px;background:#0f172a;padding:8px 12px;border:1px solid #334155;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.45);font-family:system-ui,sans-serif;">
+  <span style="color:#94a3b8;font-size:11px;align-self:center;font-weight:700;margin-right:4px;">RÉPLICAS OT:</span>
+  <button onclick="openReplicaModal('cisco2950','Cisco Catalyst 2950-24 (10.10.10.2:2323)')" style="background:#1e293b;color:#fbbf24;border:1px solid #f59e0b;border-radius:6px;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer;">⚙ Cisco 2950</button>
+  <button onclick="openReplicaModal('cisco2811','Cisco 2811 ISR / FW (10.10.10.254:2324)')" style="background:#1e293b;color:#38bdf8;border:1px solid #0284c7;border-radius:6px;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer;">⚙ Cisco 2811</button>
+  <button onclick="openReplicaModal('s71200','Siemens S7-1200 CPU 1214C (10.10.10.11:102/502)')" style="background:#1e293b;color:#34d399;border:1px solid #10b981;border-radius:6px;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer;">⚙ S7-1200</button>
+</div>
+
+<div id="replica-modal" style="display:none;position:fixed;inset:0;background:rgba(2,6,23,0.78);z-index:9999;align-items:center;justify-content:center;font-family:system-ui,sans-serif;">
+  <div style="width:740px;max-width:94vw;background:#0f172a;border:1px solid #475569;border-radius:12px;overflow:hidden;box-shadow:0 20px 50px rgba(0,0,0,0.6);">
+    <div style="display:flex;justify-content:space-between;align-items:center;padding:12px 16px;background:#1e293b;border-bottom:1px solid #334155;">
+      <strong id="replica-modal-title" style="color:#f8fafc;font-size:13px;">Consola de Réplica OT</strong>
+      <button onclick="closeReplicaModal()" style="background:#ef4444;color:#fff;border:none;border-radius:6px;padding:4px 10px;cursor:pointer;font-weight:700;">Cerrar</button>
+    </div>
+    <div id="replica-quick-btns" style="display:flex;flex-wrap:wrap;gap:6px;padding:10px 14px;background:#0b1120;border-bottom:1px solid #1e293b;"></div>
+    <pre id="replica-output" style="margin:0;padding:14px;height:300px;overflow:auto;background:#020617;color:#a7f3d0;font-family:monospace;font-size:12px;line-height:1.45;white-space:pre-wrap;">Conectando...</pre>
+    <div style="display:flex;gap:8px;padding:10px 14px;background:#1e293b;border-top:1px solid #334155;">
+      <input id="replica-cmd-input" type="text" placeholder="Escribe un comando IOS (ej: show run) o valor HR4 para S7-1200..." style="flex:1;background:#0f172a;color:#f8fafc;border:1px solid #475569;border-radius:6px;padding:7px 10px;font-family:monospace;font-size:12px;" onkeydown="if(event.key==='Enter') sendReplicaCmd()"/>
+      <button onclick="sendReplicaCmd()" style="background:#0ea5e9;color:#fff;border:none;border-radius:6px;padding:7px 14px;font-weight:700;cursor:pointer;">Ejecutar</button>
+    </div>
+  </div>
+</div>
+
+<script>
+  let _activeReplica = null;
+  const _quickActions = {
+    cisco2950: [
+      {label: 'show vlan brief', cmd: 'show vlan brief'},
+      {label: 'show interfaces trunk', cmd: 'show interfaces trunk'},
+      {label: 'show cdp neighbors', cmd: 'show cdp neighbors'},
+      {label: 'show running-config', cmd: 'show running-config'},
+      {label: 'show version', cmd: 'show version'}
+    ],
+    cisco2811: [
+      {label: 'show ip interface brief', cmd: 'show ip interface brief'},
+      {label: 'show ip route', cmd: 'show ip route'},
+      {label: 'show access-lists', cmd: 'show access-lists'},
+      {label: 'show version', cmd: 'show version'},
+      {label: 'wr (guardar)', cmd: 'wr'}
+    ],
+    s71200: [
+      {label: 'Leer DB1 / HR0..HR4', cmd: 'read'},
+      {label: 'Escribir HR4 = 500', cmd: 'write_hr4', val: 500},
+      {label: 'Escribir HR4 = 750', cmd: 'write_hr4', val: 750}
+    ]
+  };
+
+  async function execReplica(dev, cmd, val=null) {
+    const out = document.getElementById('replica-output');
+    out.textContent = `> Ejecutando "${cmd}" en ${dev}...`;
+    let url = `/api/replica/exec?device=${encodeURIComponent(dev)}&cmd=${encodeURIComponent(cmd)}`;
+    if (val !== null && val !== undefined) url += `&val=${encodeURIComponent(val)}`;
+    try {
+      const r = await fetch(url);
+      const data = await r.json();
+      out.textContent = data.output || '(sin salida)';
+    } catch (e) {
+      out.textContent = '[ERROR] No se pudo contactar con /api/replica/exec: ' + e;
+    }
+  }
+
+  function openReplicaModal(dev, title) {
+    _activeReplica = dev;
+    document.getElementById('replica-modal-title').textContent = title;
+    const qb = document.getElementById('replica-quick-btns');
+    qb.innerHTML = '';
+    (_quickActions[dev] || []).forEach(a => {
+      const b = document.createElement('button');
+      b.textContent = a.label;
+      b.style = 'background:#1e293b;color:#e2e8f0;border:1px solid #475569;border-radius:5px;padding:4px 8px;font-size:11px;font-family:monospace;cursor:pointer;';
+      b.onclick = () => execReplica(dev, a.cmd, a.val);
+      qb.appendChild(b);
+    });
+    document.getElementById('replica-modal').style.display = 'flex';
+    const defCmd = dev === 's71200' ? 'read' : (_quickActions[dev][0].cmd);
+    execReplica(dev, defCmd);
+  }
+
+  function closeReplicaModal() {
+    document.getElementById('replica-modal').style.display = 'none';
+  }
+
+  function sendReplicaCmd() {
+    const inp = document.getElementById('replica-cmd-input');
+    const txt = inp.value.trim();
+    if (!txt || !_activeReplica) return;
+    if (_activeReplica === 's71200' && /^\d+$/.test(txt)) {
+      execReplica('s71200', 'write_hr4', txt);
+    } else {
+      execReplica(_activeReplica, txt);
+    }
+    inp.value = '';
+  }
+</script>
+
+
+<!-- BARRA DE CONTROL ON/OFF DE DISPOSITIVOS OT -->
+<div id="ot-power-bar" style="position:fixed;bottom:14px;left:14px;z-index:9990;display:flex;gap:8px;align-items:center;background:#0f172a;padding:8px 12px;border:1px solid #334155;border-radius:10px;box-shadow:0 8px 24px rgba(0,0,0,0.45);font-family:system-ui,sans-serif;">
+  <span style="color:#94a3b8;font-size:11px;font-weight:700;margin-right:2px;">ENERGÍA LAB:</span>
+  <button onclick="controlLab('start','ALL')" style="background:#065f46;color:#6ee7b7;border:1px solid #10b981;border-radius:6px;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer;">▶ Encender TODOS</button>
+  <button onclick="controlLab('stop','ALL')" style="background:#7f1d1d;color:#fca5a5;border:1px solid #ef4444;border-radius:6px;padding:6px 10px;font-size:11px;font-weight:700;cursor:pointer;">■ Detener TODOS</button>
+  <select id="ot-node-select" style="background:#1e293b;color:#f8fafc;border:1px solid #475569;border-radius:6px;padding:5px 8px;font-size:11px;font-family:monospace;">
+    <option value="n1-plc-sim">n1-plc-sim (S7-1200)</option>
+    <option value="n1-sw-industrial">n1-sw-industrial (2950)</option>
+    <option value="gw-purdue-fw">gw-purdue-fw (2811)</option>
+    <option value="n1-plc-linea1">n1-plc-linea1</option>
+    <option value="n2-fuxa-hmi">n2-fuxa-hmi</option>
+    <option value="n2-hmi-sim">n2-hmi-sim</option>
+    <option value="n2-hmi-estacion1">n2-hmi-estacion1</option>
+    <option value="n2-eng-workstation">n2-eng-workstation</option>
+    <option value="n3-nodered-scada">n3-nodered-scada</option>
+    <option value="n3-historian-sim">n3-historian-sim</option>
+    <option value="n3-jump-host">n3-jump-host</option>
+    <option value="n3-uptime-kuma">n3-uptime-kuma</option>
+    <option value="n4-erp-mes">n4-erp-mes</option>
+    <option value="n4-admin-it">n4-admin-it</option>
+  </select>
+  <button onclick="controlLab('start', document.getElementById('ot-node-select').value)" style="background:#1e3a8a;color:#93c5fd;border:1px solid #3b82f6;border-radius:6px;padding:6px 8px;font-size:11px;font-weight:700;cursor:pointer;">ON</button>
+  <button onclick="controlLab('stop', document.getElementById('ot-node-select').value)" style="background:#451a03;color:#fdba74;border:1px solid #f97316;border-radius:6px;padding:6px 8px;font-size:11px;font-weight:700;cursor:pointer;">OFF</button>
+</div>
+
+<div id="power-toast" style="display:none;position:fixed;bottom:68px;left:14px;z-index:9995;max-width:440px;max-height:220px;overflow:auto;background:#020617;color:#e2e8f0;border:1px solid #475569;border-radius:8px;padding:10px 12px;font-family:monospace;font-size:11px;white-space:pre-wrap;box-shadow:0 12px 30px rgba(0,0,0,0.6);"></div>
+
+<script>
+  async function controlLab(action, target) {
+    if (action === 'stop' && target === 'ALL') {
+      if (!confirm('¿Detener todos los dispositivos del laboratorio (excepto purdue-live-twin)?')) return;
+    }
+    const toast = document.getElementById('power-toast');
+    toast.style.display = 'block';
+    toast.textContent = `Ejecutando ${action.toUpperCase()} en ${target}...`;
+    try {
+      const r = await fetch(`/api/docker/control?action=${encodeURIComponent(action)}&target=${encodeURIComponent(target)}`);
+      const data = await r.json();
+      toast.textContent = data.output || '(sin salida)';
+      if (typeof refresh === 'function') setTimeout(refresh, 1000);
+    } catch (e) {
+      toast.textContent = '[ERROR] No se pudo contactar con /api/docker/control: ' + e;
+    }
+    setTimeout(() => { toast.style.display = 'none'; }, 7000);
+  }
+</script>
+
+
+<div id="z0-traffic-hud" style="position:fixed;bottom:64px;right:14px;z-index:9989;background:#0f172a;border:1px solid #334155;border-radius:8px;padding:7px 11px;font-family:monospace;font-size:11px;color:#cbd5e1;box-shadow:0 6px 18px rgba(0,0,0,0.45);">
+  <span style="color:#94a3b8;font-weight:700;">TRÁFICO Z0↔SW↔PLC:</span> <span id="z0-traffic-state">Comprobando...</span>
+</div>
+<script>
+  async function updateZ0Traffic() {
+    try {
+      const r = await fetch('/api/z0/traffic');
+      const d = await r.json();
+      const el = document.getElementById('z0-traffic-state');
+      if (!el) return;
+      if (d.flows && d.flows.length > 0) {
+        el.innerHTML = `<span style="color:#10b981;font-weight:700;">● ${d.flows.length} flujos activos</span> (${d.sensores ? 'Sensores→SW→PLC' : ''} ${d.actuadores ? '· PLC→SW→Actuadores' : ''})`;
+      } else {
+        el.innerHTML = `<span style="color:#ef4444;font-weight:700;">● Sin tráfico</span> (enciende SW, PLC y Z0)`;
+      }
+    } catch (e) {}
+  }
+  setInterval(updateZ0Traffic, 2500);
+  updateZ0Traffic();
+</script>
+
 </body>
 </html>

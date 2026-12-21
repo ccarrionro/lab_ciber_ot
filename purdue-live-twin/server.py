@@ -1,3 +1,143 @@
+
+def _z0_live_traffic():
+    def _is_up(name):
+        r = _subp.run(["docker", "inspect", "-f", "{{.State.Running}}", name], capture_output=True, text=True, timeout=3)
+        return r.returncode == 0 and r.stdout.strip() == "true"
+    sens = _is_up("z0-sensores-sim")
+    act  = _is_up("z0-actuadores-sim")
+    sw   = _is_up("n1-sw-industrial")
+    plc  = _is_up("n1-plc-sim")
+    flows = []
+    if sw and plc:
+        if sens:
+            flows.append({"src": "z0-sensores-sim", "dst": "n1-sw-industrial", "proto": "Modbus/TCP :502"})
+            flows.append({"src": "n1-sw-industrial", "dst": "n1-plc-sim", "proto": "Modbus/TCP :502"})
+        if act:
+            flows.append({"src": "n1-plc-sim", "dst": "n1-sw-industrial", "proto": "Modbus/TCP :502"})
+            flows.append({"src": "n1-sw-industrial", "dst": "z0-actuadores-sim", "proto": "Modbus/TCP :502"})
+    return {"sensores": sens, "actuadores": act, "switch": sw, "plc": plc, "flows": flows}
+
+
+# --- CONTROL ON/OFF DE CONTENEDORES OT ---
+import subprocess as _subp
+
+_PROTECTED = {"purdue-live-twin"}
+_ALL_LAB_NODES = [
+    "n1-sw-industrial", "n1-plc-sim", "n1-plc-linea1",
+    "z0-celda-proceso", "z0-sensores-sim", "z0-actuadores-sim",
+    "n2-hmi-sim", "n2-fuxa-hmi", "n2-hmi-estacion1", "n2-eng-workstation",
+    "gw-purdue-fw",
+    "n3-nodered-scada", "n3-historian-sim", "n3-historian", "n3-jump-host", "n3-uptime-kuma",
+    "n4-erp-mes", "n4-admin-it"
+]
+
+_POST_START_HOOKS = {
+    "n1-sw-industrial": "pgrep -f ios_2950_cli.py >/dev/null || (command -v python3 >/dev/null && python3 /tmp/ios_2950_cli.py > /tmp/ios_2950.log 2>&1)",
+    "gw-purdue-fw":     "pgrep -f ios_2811_cli.py >/dev/null || (command -v python3 >/dev/null && python3 /tmp/ios_2811_cli.py > /tmp/ios_2811.log 2>&1)",
+    "n1-plc-sim":       "pgrep -f s7_1200_server.py >/dev/null || (command -v python3 >/dev/null && python3 /tmp/s7_1200_server.py > /tmp/s7_1200.log 2>&1)",
+    "z0-sensores-sim":  "pgrep -f z0_sensores_loop.py >/dev/null || (command -v python3 >/dev/null && python3 /tmp/z0_sensores_loop.py > /tmp/z0_sensores.log 2>&1)",
+    "z0-actuadores-sim":"pgrep -f z0_actuadores_loop.py >/dev/null || (command -v python3 >/dev/null && python3 /tmp/z0_actuadores_loop.py > /tmp/z0_actuadores.log 2>&1)",
+}
+
+def _docker_ctrl(action, target):
+    if action not in ("start", "stop", "restart"):
+        return f"[ERROR] Acción no válida: {action}"
+    if target == "ALL":
+        targets = [c for c in _ALL_LAB_NODES if c not in _PROTECTED]
+    else:
+        if target in _PROTECTED:
+            return "[BLOQUEADO] No se puede detener purdue-live-twin desde el propio panel."
+        targets = [target]
+    results = []
+    for t in targets:
+        try:
+            r = _subp.run(["docker", action, t], capture_output=True, text=True, timeout=15)
+            if r.returncode == 0:
+                results.append(f"[OK] {action.upper()} -> {t}")
+                # Relanzar automáticamente los demonios de las réplicas OT tras START/RESTART
+                if action in ("start", "restart") and t in _POST_START_HOOKS:
+                    import time as _t
+                    _t.sleep(1.5)
+                    hook_cmd = _POST_START_HOOKS[t]
+                    hr = _subp.run(["docker", "exec", "-d", t, "sh", "-c", hook_cmd], capture_output=True, text=True, timeout=10)
+                    if hr.returncode == 0:
+                        results.append(f"  └─ [AUTO] Réplica relanzada en {t}")
+                    else:
+                        results.append(f"  └─ [WARN] No se pudo relanzar réplica en {t}: {hr.stderr.strip()}")
+            else:
+                results.append(f"[ERR] {t}: {r.stderr.strip()}")
+        except Exception as e:
+            results.append(f"[ERR] {t}: {e}")
+    return "\n".join(results)
+
+
+# --- API INTERACTIVA DE REPLICAS OT (CISCO 2950 / 2811 / S7-1200) ---
+import socket as _sock, struct as _struct
+from urllib.parse import urlparse, parse_qs
+
+def _query_ios_cli(host, port, command):
+    try:
+        with _sock.create_connection((host, port), timeout=2.5) as s:
+            s.settimeout(1.2)
+            try: s.recv(2048)
+            except Exception: pass
+            import time as _t
+            for _line in ("enable", command, "exit"):
+                s.sendall((_line + "\n").encode())
+                _t.sleep(0.12)
+            chunks = []
+            while True:
+                try:
+                    data = s.recv(4096)
+                    if not data: break
+                    chunks.append(data)
+                except Exception:
+                    break
+            return b"".join(chunks).decode(errors="ignore").strip()
+    except Exception as e:
+        return f"[ERROR] No se pudo conectar a {host}:{port} -> {e}"
+
+def _query_s7_1200(action, value=None):
+    host = "10.10.10.11"
+    s7_ok = False
+    try:
+        with _sock.create_connection((host, 102), timeout=1.5):
+            s7_ok = True
+    except Exception:
+        s7_ok = False
+    try:
+        if action == "write_hr4" and value is not None:
+            val = max(0, min(65535, int(value)))
+            pdu = _struct.pack(">BHH", 0x06, 0x0004, val)
+            mbap = _struct.pack(">HHHB", 701, 0, len(pdu) + 1, 1)
+            with _sock.create_connection((host, 502), timeout=2.0) as s:
+                s.sendall(mbap + pdu)
+                s.recv(64)
+            msg = f"[OK] Escritura aplicada: HR4 (DB1.DBW8) = {val}\n"
+        else:
+            msg = ""
+        pdu_r = _struct.pack(">BHH", 0x03, 0x0000, 0x0005)
+        mbap_r = _struct.pack(">HHHB", 702, 0, len(pdu_r) + 1, 1)
+        with _sock.create_connection((host, 502), timeout=2.0) as s:
+            s.sendall(mbap_r + pdu_r)
+            res = s.recv(64)
+            hrs = _struct.unpack(">5H", res[9:19]) if len(res) >= 19 else ()
+        return (
+            f"{msg}"
+            f"CPU: SIMATIC S7-1200 (CPU 1214C DC/DC/DC)\n"
+            f"S7comm (TCP/102): {'ONLINE' if s7_ok else 'OFFLINE'}\n"
+            f"Modbus (TCP/502): ONLINE\n"
+            f"-----------------------------------------\n"
+            f"Mapa sincronizado DB1 <-> Holding Registers:\n"
+            f"  DB1.DBW0 (HR0): {hrs[0] if len(hrs)>0 else '?'}\n"
+            f"  DB1.DBW2 (HR1): {hrs[1] if len(hrs)>1 else '?'}\n"
+            f"  DB1.DBW4 (HR2): {hrs[2] if len(hrs)>2 else '?'}\n"
+            f"  DB1.DBW6 (HR3): {hrs[3] if len(hrs)>3 else '?'}\n"
+            f"  DB1.DBW8 (HR4): {hrs[4] if len(hrs)>4 else '?'}  <-- Consigna"
+        )
+    except Exception as e:
+        return f"[ERROR] S7-1200 ({host}) -> {e}\nS7comm (TCP/102): {'ONLINE' if s7_ok else 'OFFLINE'}"
+
 #!/usr/bin/env python3
 import json
 import os
@@ -237,6 +377,53 @@ class TwinHandler(SimpleHTTPRequestHandler):
         pass
 
     def do_GET(self):
+
+        parsed = urlparse(self.path)
+        
+        
+        if parsed.path == "/api/z0/traffic":
+            body = json.dumps(_z0_live_traffic()).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+
+        if parsed.path == "/api/docker/control":
+            qs = parse_qs(parsed.query)
+            action = qs.get("action", [""])[0]
+            target = qs.get("target", [""])[0]
+            out = _docker_ctrl(action, target)
+            body = json.dumps({"action": action, "target": target, "output": out}).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+
+        if parsed.path == "/api/replica/exec":
+            qs = parse_qs(parsed.query)
+            dev = qs.get("device", [""])[0]
+            cmd = qs.get("cmd", [""])[0]
+            val = qs.get("val", [None])[0]
+            if dev == "cisco2950":
+                out = _query_ios_cli("10.10.10.2", 2323, cmd or "show vlan brief")
+            elif dev == "cisco2811":
+                out = _query_ios_cli("10.10.10.254", 2324, cmd or "show ip interface brief")
+            elif dev == "s71200":
+                out = _query_s7_1200(cmd or "read", val)
+            else:
+                out = "Dispositivo no soportado."
+            body = json.dumps({"device": dev, "output": out}).encode("utf-8")
+            self.send_response(200)
+            self.send_header("Content-Type", "application/json; charset=utf-8")
+            self.send_header("Content-Length", str(len(body)))
+            self.end_headers()
+            self.wfile.write(body)
+            return
+
         if self.path == "/api/state":
             with state_lock:
                 body = json.dumps(shared_state).encode("utf-8")
