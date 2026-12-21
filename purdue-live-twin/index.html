@@ -535,6 +535,8 @@
       };
     }
 
+    loadNvram('ios2950_startup_cfg', ios2950State, ['hostname', 'vlans', 'ifaces']);
+
     const IOS_DICT = {
       user:   ['enable', 'exit', 'help', 'logout', 'ping', 'show', 'clear'],
       priv:   ['configure', 'copy', 'disable', 'end', 'erase', 'exit', 'help', 'ping', 'reload', 'show', 'write', 'clear'],
@@ -545,6 +547,31 @@
     };
 
     const IOS_SHOW = ['version', 'vlan', 'vlan brief', 'running-config', 'startup-config', 'interfaces', 'interfaces status', 'mac', 'mac address-table', 'ip', 'ip interface brief', 'spanning-tree', 'cdp neighbors'];
+
+
+    // =========================================================================
+    // PERSISTENCIA NVRAM EN LOCALSTORAGE (CISCO 2950 Y 2811)
+    // =========================================================================
+    function saveNvram(key, stateObj, fields) {
+      const data = {};
+      fields.forEach(k => { data[k] = stateObj[k]; });
+      try { localStorage.setItem(key, JSON.stringify(data)); } catch (e) {}
+    }
+
+    function loadNvram(key, stateObj, fields) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return;
+        const data = JSON.parse(raw);
+        fields.forEach(k => {
+          if (data[k] !== undefined) stateObj[k] = data[k];
+        });
+      } catch (e) {}
+    }
+
+    function eraseNvram(key) {
+      try { localStorage.removeItem(key); } catch (e) {}
+    }
 
     function ios2950Prompt() {
       const h = ios2950State.hostname;
@@ -644,7 +671,14 @@
       if (s.mode === 'priv') {
         if ('disable'.startsWith(t0)) { s.mode = 'user'; return ''; }
         if ('configure'.startsWith(t0)) { s.mode = 'config'; return 'Enter configuration commands, one per line.  End with CNTL/Z.'; }
-        if ('write'.startsWith(t0) || (t0 === 'copy' && (tokens[1] || '').startsWith('run'))) return 'Building configuration...\n[OK]';
+        if ('write'.startsWith(t0) || (t0 === 'copy' && (tokens[1] || '').startsWith('run'))) {
+          saveNvram('ios2950_startup_cfg', s, ['hostname', 'vlans', 'ifaces']);
+          return 'Building configuration...\n[OK] (guardado en localStorage)';
+        }
+        if ('erase'.startsWith(t0) && (tokens[1] || '').startsWith('start')) {
+          eraseNvram('ios2950_startup_cfg');
+          return 'Erasing the nvram filesystem...\n[OK] (recarga la página para volver a valores de fábrica)';
+        }
         if ('show'.startsWith(t0)) return iosRunShow(tokens.slice(1).join(' ').toLowerCase());
         if (t0 === 'ping') return `Type escape sequence to abort.\nSending 5, 100-byte ICMP Echos to ${tokens[1] || '10.10.10.11'}, timeout is 2 seconds:\n!!!!!\nSuccess rate is 100 percent (5/5), round-trip min/avg/max = 1/1/2 ms`;
         return `% Invalid input detected at '^' marker.`;
@@ -774,6 +808,8 @@
         'C    10.10.30.0/24 is directly connected, FastEthernet0/2'
       ]
     };
+
+    loadNvram('ios2811_startup_cfg', ios2811State, ['hostname', 'ifaces', 'acls', 'routes']);
 
     const FW_DICT = {
       user:   ['enable', 'exit', 'help', 'ping', 'show', 'clear'],
@@ -905,7 +941,14 @@
       if (s.mode === 'priv') {
         if ('disable'.startsWith(t0)) { s.mode = 'user'; return ''; }
         if ('configure'.startsWith(t0)) { s.mode = 'config'; return 'Enter configuration commands, one per line.  End with CNTL/Z.'; }
-        if ('write'.startsWith(t0) || (t0 === 'copy' && (tokens[1] || '').startsWith('run'))) return 'Building configuration...\n[OK]';
+        if ('write'.startsWith(t0) || (t0 === 'copy' && (tokens[1] || '').startsWith('run'))) {
+          saveNvram('ios2811_startup_cfg', s, ['hostname', 'ifaces', 'acls', 'routes']);
+          return 'Building configuration...\n[OK] (guardado en localStorage)';
+        }
+        if ('erase'.startsWith(t0) && (tokens[1] || '').startsWith('start')) {
+          eraseNvram('ios2811_startup_cfg');
+          return 'Erasing the nvram filesystem...\n[OK] (recarga la página para volver a valores de fábrica)';
+        }
         if ('show'.startsWith(t0)) return fwRunShow(tokens.slice(1).join(' ').toLowerCase());
         if (t0 === 'ping') return `Type escape sequence to abort.\nSending 5, 100-byte ICMP Echos to ${tokens[1] || '10.10.10.11'}, timeout is 2 seconds:\n!!!!!\nSuccess rate is 100 percent (5/5), round-trip min/avg/max = 1/1/2 ms`;
         return `% Invalid input detected at '^' marker.`;
