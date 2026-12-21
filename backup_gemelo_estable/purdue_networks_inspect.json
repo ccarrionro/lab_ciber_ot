@@ -1,0 +1,324 @@
+[
+    {
+        "Name": "purdue_dmz",
+        "Id": "4e816036f47f7523ba6a87c6b1e06c88b6c4f0ad9c1427cc0a597a65e2f15901",
+        "Created": "2026-12-21T20:11:40.031093852Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "10.10.30.0/24",
+                    "Gateway": "10.10.30.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {
+            "com.docker.compose.config-hash": "1863993cbbebc806714f5de93934e6a7b44bf05a4c2e083fa2c8725003077dad",
+            "com.docker.compose.network": "purdue_dmz",
+            "com.docker.compose.project": "ot_gemelo_fase1",
+            "com.docker.compose.version": "5.8.0"
+        },
+        "Containers": {
+            "00880de6e833bc35a97979c7cdedaae52bcb6afb5cbc1b0e17d1e9f648bd8401": {
+                "Name": "n3-historian-sim",
+                "EndpointID": "b78034d24ff5c7028c845cb5e282ab20928e1142cc8adaee71105bc710f5cd5b",
+                "MacAddress": "5e:75:20:d7:f8:4b",
+                "IPv4Address": "10.10.30.11/24",
+                "IPv6Address": ""
+            },
+            "386f1ab3217a2f80b5d5c57d4deb39daf75ac03889113259dec99672d72e194d": {
+                "Name": "gw-purdue-fw",
+                "EndpointID": "e032314513d1aa04a0c8c413e8fd5ecfc8bb8e67f9dc677263667da3742064a9",
+                "MacAddress": "ae:7c:24:f5:04:c6",
+                "IPv4Address": "10.10.30.254/24",
+                "IPv6Address": ""
+            },
+            "49789ceb52957c0bd18d20cf6adee0c4d98c4093edca96c12386f0b80f090b60": {
+                "Name": "n3-uptime-kuma",
+                "EndpointID": "e047eee31dd1191b4cbf1a8ca28e26f8f27e47cde96267c9f5e7b6ced942f071",
+                "MacAddress": "0e:e9:41:07:d0:07",
+                "IPv4Address": "10.10.30.30/24",
+                "IPv6Address": ""
+            },
+            "83bb3de8f0a54b51b0b4d329d1078cd7035ef6f87b6374cf0b98c641b40341cf": {
+                "Name": "n3-jump-host",
+                "EndpointID": "c1c28761269024c839590287ccf2591e21f35375e63b3ed1b5fec98b14c1e112",
+                "MacAddress": "1a:0d:c7:c5:57:b7",
+                "IPv4Address": "10.10.30.20/24",
+                "IPv6Address": ""
+            },
+            "ac66d89aaf12684019943ab41e46b1eb3d97d25b7a8bb5917951f65d2e831b92": {
+                "Name": "n3-nodered-scada",
+                "EndpointID": "3c2af1040c5502d6d086be55ae4daf20e6671a3747254f1ee8baaaed79aac1c6",
+                "MacAddress": "52:8a:26:0e:d7:7d",
+                "IPv4Address": "10.10.30.12/24",
+                "IPv6Address": ""
+            },
+            "baf9de5527d808612f04d88e8b1a32557c62c9f1cdaea66fce6d17218d3c4456": {
+                "Name": "n3-historian",
+                "EndpointID": "846dabb6e7fd9a3adbe17c616cfedd76211ca67452a8253f510a68de343ea73f",
+                "MacAddress": "8a:73:0a:b5:60:57",
+                "IPv4Address": "10.10.30.10/24",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "10.10.30.0/24": {
+                        "IPsInUse": 9,
+                        "DynamicIPsAvailable": 247
+                    }
+                }
+            }
+        }
+    },
+    {
+        "Name": "purdue_it",
+        "Id": "b819ec3223ea75f69b237222b0dabeb96d6fd248184905c203523f180105ea8c",
+        "Created": "2026-12-21T20:11:40.031395465Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "10.10.40.0/24",
+                    "Gateway": "10.10.40.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {
+            "com.docker.compose.config-hash": "9b2d06c57e6bed65835ddf435292c75e8ee766eee246fab5f4e5bf5f5540bbf9",
+            "com.docker.compose.network": "purdue_it",
+            "com.docker.compose.project": "ot_gemelo_fase1",
+            "com.docker.compose.version": "5.8.0"
+        },
+        "Containers": {
+            "328992c1b034d39d8781d4d3330a9f2c0612d71543204a8b590f6b5fc0253d62": {
+                "Name": "n4-erp-mes",
+                "EndpointID": "dfb2252ff3196fcb7ced662211335bd3abd515d109e5b5295792c4dfb8ae5877",
+                "MacAddress": "3a:a4:20:92:76:75",
+                "IPv4Address": "10.10.40.10/24",
+                "IPv6Address": ""
+            },
+            "386f1ab3217a2f80b5d5c57d4deb39daf75ac03889113259dec99672d72e194d": {
+                "Name": "gw-purdue-fw",
+                "EndpointID": "5230b021d17b9ddc0a3d4e94a4704d2683def651075646856f313ddd521bcb5c",
+                "MacAddress": "6a:57:27:23:13:12",
+                "IPv4Address": "10.10.40.254/24",
+                "IPv6Address": ""
+            },
+            "badd2a731c350ca84f77332bb25ccc4dd0206a1a32d9bc95e63bc6c50181935c": {
+                "Name": "n4-admin-it",
+                "EndpointID": "c2714319fcaaf1184435f785379ca22d557e127fea9faddb6ceb964e784d179b",
+                "MacAddress": "3a:5b:a3:c5:9d:64",
+                "IPv4Address": "10.10.40.20/24",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "10.10.40.0/24": {
+                        "IPsInUse": 6,
+                        "DynamicIPsAvailable": 250
+                    }
+                }
+            }
+        }
+    },
+    {
+        "Name": "purdue_l1",
+        "Id": "5a8087defdea59a81a33bcf7a04450f88e9f2d3cdb5fe6665a13e1d970d2fa5c",
+        "Created": "2026-12-21T20:11:39.192720484Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": {},
+            "Config": [
+                {
+                    "Subnet": "10.10.10.0/24",
+                    "Gateway": "10.10.10.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {},
+        "Containers": {
+            "047d17f57d83362fdf39dcd6051b0ee96496c3530536ce2a0a5cfabaa072510e": {
+                "Name": "z0-celda-proceso",
+                "EndpointID": "256d72aef54340ae47cc65580f1356a3a8d3875d3b4b1c99bae5684126270ffc",
+                "MacAddress": "4e:5e:1e:3e:1e:d4",
+                "IPv4Address": "10.10.10.5/24",
+                "IPv6Address": ""
+            },
+            "386f1ab3217a2f80b5d5c57d4deb39daf75ac03889113259dec99672d72e194d": {
+                "Name": "gw-purdue-fw",
+                "EndpointID": "d3a5462c34db695c6ea1d7986f127ced7e6e0bd8e0809b57c228eac418960ceb",
+                "MacAddress": "c2:c1:05:2d:c0:4f",
+                "IPv4Address": "10.10.10.254/24",
+                "IPv6Address": ""
+            },
+            "55a2288aede3a9b9cf65a7b7bc198c6447657269225a0535a8b3d81eb1e5e9cd": {
+                "Name": "z0-actuadores-sim",
+                "EndpointID": "875f1cba4e2d9d511cecf432e972c69ff559028238954c792876eff18170d539",
+                "MacAddress": "0e:f1:d5:06:bb:50",
+                "IPv4Address": "10.10.10.16/24",
+                "IPv6Address": ""
+            },
+            "d4fabc73929610c868628031cd9e16a0c55fd6224d37272be5a9aeab07d8a8ca": {
+                "Name": "n1-plc-linea1",
+                "EndpointID": "fc8eb67fb01e4c3aaf9352da3822ebeb19cae796d3b3f639ee3a2ee35bd2ac3d",
+                "MacAddress": "5a:b6:e2:79:25:b1",
+                "IPv4Address": "10.10.10.10/24",
+                "IPv6Address": ""
+            },
+            "de2ac8b7bf7ee5ac033c47095c47174d671561b5089e311ffe33e64e99fe63c4": {
+                "Name": "n1-plc-sim",
+                "EndpointID": "5f99ba8b5c7da6e5322d31c84dcb824e07d4d64f57ceee3b56815a990dc4a41f",
+                "MacAddress": "66:c9:1f:a9:9c:93",
+                "IPv4Address": "10.10.10.11/24",
+                "IPv6Address": ""
+            },
+            "eb4ae111de1126868997cb4fde3850938e57acee165c75e6b585564a1cb05ab8": {
+                "Name": "z0-sensores-sim",
+                "EndpointID": "f2a3d9a43cd2b83c4425d3532eb5cd7bd7fed79484420545504843d03c6bedd7",
+                "MacAddress": "a2:c0:14:d0:45:c4",
+                "IPv4Address": "10.10.10.15/24",
+                "IPv6Address": ""
+            },
+            "ef7404448b6f8115d5956d8294e2ebf843eae490832b344c404842c2fad6c569": {
+                "Name": "n1-sw-industrial",
+                "EndpointID": "5d59c01df2e09b4967356918304d1bf1754226ab59b53d9347f1cccd0de56819",
+                "MacAddress": "9a:41:aa:83:cd:18",
+                "IPv4Address": "10.10.10.2/24",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "10.10.10.0/24": {
+                        "IPsInUse": 10,
+                        "DynamicIPsAvailable": 246
+                    }
+                }
+            }
+        }
+    },
+    {
+        "Name": "purdue_l2",
+        "Id": "43033fe6a16d727e33ac0c2d1553df0449694c67501b8440106405d28de5fd92",
+        "Created": "2026-12-21T20:11:40.032085712Z",
+        "Scope": "local",
+        "Driver": "bridge",
+        "EnableIPv4": true,
+        "EnableIPv6": false,
+        "IPAM": {
+            "Driver": "default",
+            "Options": null,
+            "Config": [
+                {
+                    "Subnet": "10.10.20.0/24",
+                    "Gateway": "10.10.20.1"
+                }
+            ]
+        },
+        "Internal": false,
+        "Attachable": false,
+        "Ingress": false,
+        "ConfigFrom": {
+            "Network": ""
+        },
+        "ConfigOnly": false,
+        "Options": {},
+        "Labels": {
+            "com.docker.compose.config-hash": "b5e3f3440e510c10320bfa4e425653aa8018bca4e0d178960c98b199aa3db234",
+            "com.docker.compose.network": "purdue_l2",
+            "com.docker.compose.project": "ot_gemelo_fase1",
+            "com.docker.compose.version": "5.8.0"
+        },
+        "Containers": {
+            "03fe6b2db29b1d03672c7378dec2a04105423f63cc242fe134115736937f4387": {
+                "Name": "n2-fuxa-hmi",
+                "EndpointID": "54aabeddcc6fde96e8de2bcf6d72fd90db07ff1fd11c4b00ab0b9ae9e9d63b6b",
+                "MacAddress": "fe:b2:3a:9c:9f:f4",
+                "IPv4Address": "10.10.20.12/24",
+                "IPv6Address": ""
+            },
+            "386f1ab3217a2f80b5d5c57d4deb39daf75ac03889113259dec99672d72e194d": {
+                "Name": "gw-purdue-fw",
+                "EndpointID": "d4b7701a5192c627ce215211060d889c179106a678d2fe73fa62ed299fc9f7dd",
+                "MacAddress": "5e:bd:7e:e8:ba:ae",
+                "IPv4Address": "10.10.20.254/24",
+                "IPv6Address": ""
+            },
+            "86ecc759027483517d77a67dc4d8db238462f1bcf738758fc10fcfdc01f93de3": {
+                "Name": "n2-hmi-estacion1",
+                "EndpointID": "ffc3a35e442d2dc39e7be6791285bd02079fc1976a80684b54d0e014c9722bf1",
+                "MacAddress": "c6:2b:fe:ca:45:e6",
+                "IPv4Address": "10.10.20.10/24",
+                "IPv6Address": ""
+            },
+            "95cc67913166940793935c7015f2b2ed4b6a5027a759e573c94b064fb0ae7117": {
+                "Name": "n2-eng-workstation",
+                "EndpointID": "db1558c2ed1c4497800b20f9b845ceacc794115bdf66c0b874c2f09595df4d56",
+                "MacAddress": "76:dd:2c:82:ef:73",
+                "IPv4Address": "10.10.20.20/24",
+                "IPv6Address": ""
+            },
+            "d054a7afbbb6d175229a226701dea1388bbb2dfaaf62cb6ddd9a3cf80bd35f74": {
+                "Name": "n2-hmi-sim",
+                "EndpointID": "e64e9f3c686d670e99aa745a72e9e7f970c665f2efa62170de8132a8276471d6",
+                "MacAddress": "7e:a8:b9:a4:70:0b",
+                "IPv4Address": "10.10.20.11/24",
+                "IPv6Address": ""
+            }
+        },
+        "Status": {
+            "IPAM": {
+                "Subnets": {
+                    "10.10.20.0/24": {
+                        "IPsInUse": 8,
+                        "DynamicIPsAvailable": 248
+                    }
+                }
+            }
+        }
+    }
+]

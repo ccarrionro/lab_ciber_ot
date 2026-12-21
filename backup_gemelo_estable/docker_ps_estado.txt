@@ -1,0 +1,20 @@
+gw-purdue-fw         alpine:3.20                                        Up 2 minutes                  
+n1-plc-linea1        alpine:3.20                                        Up 2 minutes                  
+n1-plc-sim           ot-gemelo-fase2:latest                             Up 2 minutes                  0.0.0.0:502->502/tcp, [::]:502->502/tcp
+n1-sw-industrial     alpine:3.20                                        Up 2 minutes                  
+n2-eng-workstation   alpine:3.20                                        Up 2 minutes                  
+n2-fuxa-hmi          frangoteam/fuxa:latest                             Up About a minute             0.0.0.0:1881->1881/tcp, [::]:1881->1881/tcp
+n2-hmi-estacion1     alpine:3.20                                        Up 2 minutes                  
+n2-hmi-sim           fase3-supervision-historizacion-n2-hmi-sim         Up 2 minutes                  0.0.0.0:8081->8081/tcp, [::]:8081->8081/tcp
+n3-historian         alpine:3.20                                        Up 2 minutes                  
+n3-historian-sim     fase3-supervision-historizacion-n3-historian-sim   Up 2 minutes                  0.0.0.0:8082->8082/tcp, [::]:8082->8082/tcp
+n3-jump-host         alpine:3.20                                        Up 2 minutes                  
+n3-nodered-scada     nodered/node-red:latest                            Up About a minute (healthy)   0.0.0.0:1880->1880/tcp, [::]:1880->1880/tcp
+n3-uptime-kuma       louislam/uptime-kuma:2                             Up 2 minutes (healthy)        0.0.0.0:3001->3001/tcp, [::]:3001->3001/tcp
+n4-admin-it          alpine:3.20                                        Up 2 minutes                  
+n4-erp-mes           alpine:3.20                                        Up 2 minutes                  
+NAMES                IMAGE                                              STATUS                        PORTS
+purdue-live-twin     purdue-net-tools:local                             Up 6 minutes                  0.0.0.0:8090->8090/tcp, [::]:8090->8090/tcp
+z0-actuadores-sim    ot-gemelo-fase2:latest                             Up 2 minutes                  
+z0-celda-proceso     alpine:3.20                                        Up 2 minutes                  
+z0-sensores-sim      ot-gemelo-fase2:latest                             Up 2 minutes                  
