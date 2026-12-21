@@ -566,11 +566,22 @@
       `).join('');
     }
 
+    const pendingNodes = {};
+
     async function dockerCtrl(action, target) {
+      if (target !== 'ALL') {
+        pendingNodes[target] = Date.now() + 2500;
+        statusMap[target] = (action === 'start');
+        renderTabs();
+        renderZone();
+      }
       try {
         await fetch(`/api/docker/control?action=${encodeURIComponent(action)}&target=${encodeURIComponent(target)}`);
       } catch (e) {}
-      setTimeout(refreshAll, 1200);
+      setTimeout(async () => {
+        if (target !== 'ALL') delete pendingNodes[target];
+        await refreshAll();
+      }, 800);
     }
 
     async function activatePhase1() {
@@ -654,7 +665,7 @@
       try {
         const r = await fetch('/api/z0/traffic');
         const d = await r.json();
-        statusMap = d.states || {
+        const nextMap = d.states || {
           'z0-sensores-sim': d.sensores,
           'z0-actuadores-sim': d.actuadores,
           'n1-sw-industrial': d.switch,
@@ -664,6 +675,12 @@
           'n3-nodered-scada': d.scada,
           'gw-purdue-fw': d.fw
         };
+        const nowTs = Date.now();
+        for (const [k, v] of Object.entries(nextMap)) {
+          if (!pendingNodes[k] || nowTs > pendingNodes[k]) {
+            statusMap[k] = v;
+          }
+        }
         if (!paused && d.flows && d.flows.length > 0) {
           const now = new Date().toLocaleTimeString('es-ES', { hour12: false });
           d.flows.forEach(f => {

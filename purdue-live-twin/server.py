@@ -1,8 +1,9 @@
 
 def _z0_live_traffic():
+    _ps = _subp.run(["docker", "ps", "--format", "{{.Names}}"], capture_output=True, text=True, timeout=3)
+    _running = set(_ps.stdout.splitlines()) if _ps.returncode == 0 else set()
     def _is_up(name):
-        r = _subp.run(["docker", "inspect", "-f", "{{.State.Running}}", name], capture_output=True, text=True, timeout=3)
-        return r.returncode == 0 and r.stdout.strip() == "true"
+        return name in _running
 
     sens  = _is_up("z0-sensores-sim")
     act   = _is_up("z0-actuadores-sim")
