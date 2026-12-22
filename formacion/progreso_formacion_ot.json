@@ -10,7 +10,10 @@
       "tipo": "Teoría",
       "titulo": "ISA/IEC 62443-1-1: Tríada AIC vs CIA y roles (Owner, Integrator, Supplier)",
       "accion": "Leer ISAGCA Quick Start Guide",
-      "completada": false
+      "completada": false,
+      "link_label": "ISAGCA Quick Start Guide (PDF)",
+      "link": "https://21577316.fs1.hubspotusercontent-na1.net/hubfs/21577316/2023%20ISA%20Website%20Redesigns/ISAGCA/PDFs/ISAGCA%20Quick%20Start%20Guide.pdf",
+      "practica": "Explica en 3 líneas qué es SL-T, SL-C y SL-A aplicado a tu PLC z0-plc-proceso (.10)."
     },
     {
       "id": 2,
@@ -20,7 +23,10 @@
       "tipo": "Teoría",
       "titulo": "Diferencias entre SL-T (objetivo), SL-C (capacidad) y SL-A (alcanzado)",
       "accion": "Anotar ejemplos para PLC Modbus",
-      "completada": false
+      "completada": false,
+      "link_label": "ISAGCA Quick Start Guide (PDF)",
+      "link": "https://21577316.fs1.hubspotusercontent-na1.net/hubfs/21577316/2023%20ISA%20Website%20Redesigns/ISAGCA/PDFs/ISAGCA%20Quick%20Start%20Guide.pdf",
+      "practica": "Explica en 3 líneas qué es SL-T, SL-C y SL-A aplicado a tu PLC z0-plc-proceso (.10)."
     },
     {
       "id": 3,
@@ -30,7 +36,10 @@
       "tipo": "Lab",
       "titulo": "Levantar Zona 0/1 y verificar tráfico base FC 03 en Wireshark (:3000)",
       "accion": "bash scripts/switch_zone.sh zona0",
-      "completada": false
+      "completada": false,
+      "link_label": "Abrir Wireshark (:3000)",
+      "link": "http://localhost:3000",
+      "practica": "Filtra 'modbus' en Wireshark (:3000), lanza un ataque FC 06 con Defensa ON y captura la excepción 0x86."
     },
     {
       "id": 4,
@@ -40,7 +49,10 @@
       "tipo": "Doc",
       "titulo": "Inventario de activos con taxonomía CCN-STIC-143 (anexo PLC y SCADA)",
       "accion": "Crear docs/inventario-activos-zona0.md",
-      "completada": false
+      "completada": false,
+      "link_label": "CCN-CERT (CCN-STIC-143)",
+      "link": "https://www.ccn-cert.cni.es/es/guias.html",
+      "practica": "Crea una tabla Markdown con IP, rol (PLC/HMI/IDS), protocolo y criticidad de los 4 nodos de Zona 0."
     },
     {
       "id": 5,
@@ -50,7 +62,10 @@
       "tipo": "Repaso",
       "titulo": "Autoevaluación Fase 1 (Semana 1) + registro de dudas",
       "accion": "Actualizar progreso en agente",
-      "completada": false
+      "completada": false,
+      "link_label": "NIST SP 800-82 Rev. 3",
+      "link": "https://csrc.nist.gov/pubs/sp/800/82/r3/final",
+      "practica": "Resume en 5 líneas cómo aplicarías un control compensatorio si el PLC no admite parches ni cifrado."
     },
     {
       "id": 6,
@@ -60,7 +75,10 @@
       "tipo": "Teoría",
       "titulo": "62443-3-2: Los 7 pasos para particionar en Zonas y Conductos",
       "accion": "NIST SP 800-82 Rev. 3 (cap. 5)",
-      "completada": false
+      "completada": false,
+      "link_label": "Abrir FUXA HMI (:1881)",
+      "link": "http://localhost:1881",
+      "practica": "Comprueba en FUXA (:1881) que lee valores FC 03 del PLC .10 sin errores de conexión."
     },
     {
       "id": 7,
@@ -70,7 +88,10 @@
       "tipo": "Teoría",
       "titulo": "ZCR (Zone & Conduit Risk Assessment) y asignación de SL-T",
       "accion": "Relacionar con Purdue Niveles 0-3.5",
-      "completada": false
+      "completada": false,
+      "link_label": "ISAGCA Quick Start Guide (PDF)",
+      "link": "https://21577316.fs1.hubspotusercontent-na1.net/hubfs/21577316/2023%20ISA%20Website%20Redesigns/ISAGCA/PDFs/ISAGCA%20Quick%20Start%20Guide.pdf",
+      "practica": "Explica en 3 líneas qué es SL-T, SL-C y SL-A aplicado a tu PLC z0-plc-proceso (.10)."
     },
     {
       "id": 8,
@@ -80,7 +101,10 @@
       "tipo": "Lab",
       "titulo": "Mapear en FUXA (:1881) el conducto hacia z0-plc-proceso (.10)",
       "accion": "Verificar sondeo solo FC 03",
-      "completada": false
+      "completada": false,
+      "link_label": "Abrir FUXA HMI (:1881)",
+      "link": "http://localhost:1881",
+      "practica": "Comprueba en FUXA (:1881) que lee valores FC 03 del PLC .10 sin errores de conexión."
     },
     {
       "id": 9,
@@ -90,7 +114,10 @@
       "tipo": "Doc",
       "titulo": "Dibujar diagrama Zonas/Conductos de zona0-analisis y purdue-live-twin",
       "accion": "Añadir en docs/",
-      "completada": false
+      "completada": false,
+      "link_label": "Abrir FUXA HMI (:1881)",
+      "link": "http://localhost:1881",
+      "practica": "Comprueba en FUXA (:1881) que lee valores FC 03 del PLC .10 sin errores de conexión."
     },
     {
       "id": 10,
@@ -100,7 +127,10 @@
       "tipo": "Repaso",
       "titulo": "Simulacro verbal (en español e inglés): explicar qué es una Zona y un Conducto",
       "accion": "5 min sin apuntes",
-      "completada": false
+      "completada": false,
+      "link_label": "Abrir FUXA HMI (:1881)",
+      "link": "http://localhost:1881",
+      "practica": "Comprueba en FUXA (:1881) que lee valores FC 03 del PLC .10 sin errores de conexión."
     },
     {
       "id": 11,
@@ -110,7 +140,10 @@
       "tipo": "Teoría",
       "titulo": "FR1 (IAC) y FR2 (Control de Uso) en sistemas sin autenticación nativa",
       "accion": "NIST SP 800-82 (control de acceso)",
-      "completada": false
+      "completada": false,
+      "link_label": "Abrir Wireshark (:3000)",
+      "link": "http://localhost:3000",
+      "practica": "Filtra 'modbus' en Wireshark (:3000), lanza un ataque FC 06 con Defensa ON y captura la excepción 0x86."
     },
     {
       "id": 12,
@@ -120,7 +153,10 @@
       "tipo": "Teoría",
       "titulo": "FR3 (Integridad del Sistema): validación de entradas y firmware",
       "accion": "Comparar FC 06 legítimo vs 185 °C",
-      "completada": false
+      "completada": false,
+      "link_label": "Abrir Wireshark (:3000)",
+      "link": "http://localhost:3000",
+      "practica": "Filtra 'modbus' en Wireshark (:3000), lanza un ataque FC 06 con Defensa ON y captura la excepción 0x86."
     },
     {
       "id": 13,
@@ -130,7 +166,10 @@
       "tipo": "Lab",
       "titulo": "Atacar con Defensa Activa OFF y capturar FC 06 en Wireshark (:3000)",
       "accion": "http://localhost:8080",
-      "completada": false
+      "completada": false,
+      "link_label": "Abrir Wireshark (:3000)",
+      "link": "http://localhost:3000",
+      "practica": "Filtra 'modbus' en Wireshark (:3000), lanza un ataque FC 06 con Defensa ON y captura la excepción 0x86."
     },
     {
       "id": 14,
@@ -140,7 +179,10 @@
       "tipo": "Lab",
       "titulo": "Activar Defensa Activa ON y capturar Excepción 0x86 / 0x88",
       "accion": "Validar rechazo DPI L7",
-      "completada": false
+      "completada": false,
+      "link_label": "Abrir Wireshark (:3000)",
+      "link": "http://localhost:3000",
+      "practica": "Filtra 'modbus' en Wireshark (:3000), lanza un ataque FC 06 con Defensa ON y captura la excepción 0x86."
     },
     {
       "id": 15,
@@ -150,7 +192,10 @@
       "tipo": "Doc",
       "titulo": "Documentar evidencias FR1–FR3 en docs/matriz-cumplimiento-iec62443.md",
       "accion": "Incluir capturas hexadecimales",
-      "completada": false
+      "completada": false,
+      "link_label": "Abrir Wireshark (:3000)",
+      "link": "http://localhost:3000",
+      "practica": "Filtra 'modbus' en Wireshark (:3000), lanza un ataque FC 06 con Defensa ON y captura la excepción 0x86."
     },
     {
       "id": 16,
@@ -160,7 +205,10 @@
       "tipo": "Teoría",
       "titulo": "FR4 (Confidencialidad): Modbus texto plano vs OPC UA Basic256Sha256",
       "accion": "Revisar tramas HELF / ERRF",
-      "completada": false
+      "completada": false,
+      "link_label": "CCN-STIC-890 (IT/OT)",
+      "link": "https://www.ccn-cert.cni.es/es/seguridad-al-dia/novedades-ccn-cert/13213-el-ccn-amplia-el-alcance-del-perfil-de-cumplimiento-de-requisitos-fundamentales-de-seguridad-para-entornos-convergentes-it-ot.html",
+      "practica": "Cruza 3 reglas de tu Defensa Activa (iptables/DPI) con el perfil IT/OT del ENS."
     },
     {
       "id": 17,
@@ -170,7 +218,10 @@
       "tipo": "Teoría",
       "titulo": "FR5 (Flujo Restringido) y FR6 (Respuesta a Eventos): NDR/IDS en OT",
       "accion": "CCN-STIC-890 (perfil IT/OT)",
-      "completada": false
+      "completada": false,
+      "link_label": "CCN-STIC-890 (IT/OT)",
+      "link": "https://www.ccn-cert.cni.es/es/seguridad-al-dia/novedades-ccn-cert/13213-el-ccn-amplia-el-alcance-del-perfil-de-cumplimiento-de-requisitos-fundamentales-de-seguridad-para-entornos-convergentes-it-ot.html",
+      "practica": "Cruza 3 reglas de tu Defensa Activa (iptables/DPI) con el perfil IT/OT del ENS."
     },
     {
       "id": 18,
@@ -180,7 +231,10 @@
       "tipo": "Teoría",
       "titulo": "FR7 (Disponibilidad): DoS, backups y resiliencia en planta",
       "accion": "Estudiar IEC/TR 62443-2-3 (parches)",
-      "completada": false
+      "completada": false,
+      "link_label": "CCN-STIC-890 (IT/OT)",
+      "link": "https://www.ccn-cert.cni.es/es/seguridad-al-dia/novedades-ccn-cert/13213-el-ccn-amplia-el-alcance-del-perfil-de-cumplimiento-de-requisitos-fundamentales-de-seguridad-para-entornos-convergentes-it-ot.html",
+      "practica": "Cruza 3 reglas de tu Defensa Activa (iptables/DPI) con el perfil IT/OT del ENS."
     },
     {
       "id": 19,
@@ -190,7 +244,10 @@
       "tipo": "Lab",
       "titulo": "Revisar alertas de Suricata en EveBox (:5636) tras piloto automático",
       "accion": "Filtrar MITRE T0855 / T0816 / T0846",
-      "completada": false
+      "completada": false,
+      "link_label": "CCN-STIC-890 (IT/OT)",
+      "link": "https://www.ccn-cert.cni.es/es/seguridad-al-dia/novedades-ccn-cert/13213-el-ccn-amplia-el-alcance-del-perfil-de-cumplimiento-de-requisitos-fundamentales-de-seguridad-para-entornos-convergentes-it-ot.html",
+      "practica": "Cruza 3 reglas de tu Defensa Activa (iptables/DPI) con el perfil IT/OT del ENS."
     },
     {
       "id": 20,
@@ -200,7 +257,10 @@
       "tipo": "Doc",
       "titulo": "Completar los 7 FR en docs/matriz-cumplimiento-iec62443.md",
       "accion": "Subir cambios a GitHub",
-      "completada": false
+      "completada": false,
+      "link_label": "CCN-STIC-890 (IT/OT)",
+      "link": "https://www.ccn-cert.cni.es/es/seguridad-al-dia/novedades-ccn-cert/13213-el-ccn-amplia-el-alcance-del-perfil-de-cumplimiento-de-requisitos-fundamentales-de-seguridad-para-entornos-convergentes-it-ot.html",
+      "practica": "Cruza 3 reglas de tu Defensa Activa (iptables/DPI) con el perfil IT/OT del ENS."
     },
     {
       "id": 21,
@@ -210,7 +270,10 @@
       "tipo": "Teoría",
       "titulo": "Arquitectura IDMZ (Nivel 3.5) y Acceso Remoto Seguro (SRA / Jump Host)",
       "accion": "Revisar reglas de firewall L4/L7",
-      "completada": false
+      "completada": false,
+      "link_label": "INCIBE-CERT Guías OT/CRA/SBOM",
+      "link": "https://www.incibe.es/index.php/incibe-cert/publicaciones/guias-y-estudios",
+      "practica": "Genera una lista de paquetes Python instalados en z0-atacante-ot (pip freeze) como mini-SBOM."
     },
     {
       "id": 22,
@@ -220,7 +283,10 @@
       "tipo": "Teoría",
       "titulo": "Directiva NIS2 (Art. 20/21 y plazos 24h / 72h / 1 mes) vs Ley PIC",
       "accion": "Resumir impacto en empresa privada",
-      "completada": false
+      "completada": false,
+      "link_label": "INCIBE-CERT Guías OT/CRA/SBOM",
+      "link": "https://www.incibe.es/index.php/incibe-cert/publicaciones/guias-y-estudios",
+      "practica": "Genera una lista de paquetes Python instalados en z0-atacante-ot (pip freeze) como mini-SBOM."
     },
     {
       "id": 23,
@@ -230,7 +296,10 @@
       "tipo": "Teoría",
       "titulo": "Reglamento Europeo de Ciberresiliencia (CRA) y plataforma SRP",
       "accion": "Guía INCIBE-CERT CRA (nov 2026)",
-      "completada": false
+      "completada": false,
+      "link_label": "INCIBE-CERT Guías OT/CRA/SBOM",
+      "link": "https://www.incibe.es/index.php/incibe-cert/publicaciones/guias-y-estudios",
+      "practica": "Genera una lista de paquetes Python instalados en z0-atacante-ot (pip freeze) como mini-SBOM."
     },
     {
       "id": 24,
@@ -240,7 +309,10 @@
       "tipo": "Teoría",
       "titulo": "SBOM en entornos industriales y gestión de vulnerabilidades (TVM)",
       "accion": "Estudio INCIBE-CERT SBOM (abr 2026)",
-      "completada": false
+      "completada": false,
+      "link_label": "INCIBE-CERT Guías OT/CRA/SBOM",
+      "link": "https://www.incibe.es/index.php/incibe-cert/publicaciones/guias-y-estudios",
+      "practica": "Genera una lista de paquetes Python instalados en z0-atacante-ot (pip freeze) como mini-SBOM."
     },
     {
       "id": 25,
@@ -250,7 +322,10 @@
       "tipo": "Doc",
       "titulo": "Redactar SOP de Hardening y TVM (1 página en español + resumen en inglés)",
       "accion": "docs/sop-hardening-y-tvm-ot.md",
-      "completada": false
+      "completada": false,
+      "link_label": "INCIBE-CERT Guías OT/CRA/SBOM",
+      "link": "https://www.incibe.es/index.php/incibe-cert/publicaciones/guias-y-estudios",
+      "practica": "Genera una lista de paquetes Python instalados en z0-atacante-ot (pip freeze) como mini-SBOM."
     },
     {
       "id": 26,
@@ -260,7 +335,10 @@
       "tipo": "Teoría",
       "titulo": "Estudio INCIBE-CERT: Uso de la herramienta Caldera OT",
       "accion": "Mapear técnicas T0846, T0855, T0888",
-      "completada": false
+      "completada": false,
+      "link_label": "INCIBE-CERT Guías OT/CRA/SBOM",
+      "link": "https://www.incibe.es/index.php/incibe-cert/publicaciones/guias-y-estudios",
+      "practica": "Mapea 3 acciones de tu consola web (:8080) a sus IDs de MITRE ATT&CK for ICS (T0846, T0855, T0816)."
     },
     {
       "id": 27,
@@ -270,7 +348,10 @@
       "tipo": "Teoría",
       "titulo": "Estudio INCIBE-CERT: Infraestructuras Cloud en SCI (puente con AWS)",
       "accion": "Conectar Nivel 3.5 con analítica cloud",
-      "completada": false
+      "completada": false,
+      "link_label": "INCIBE-CERT Guías OT/CRA/SBOM",
+      "link": "https://www.incibe.es/index.php/incibe-cert/publicaciones/guias-y-estudios",
+      "practica": "Mapea 3 acciones de tu consola web (:8080) a sus IDs de MITRE ATT&CK for ICS (T0846, T0855, T0816)."
     },
     {
       "id": 28,
@@ -280,7 +361,10 @@
       "tipo": "Lab",
       "titulo": "Generar informe técnico completo desde la consola web (:8080)",
       "accion": "Revisar docs/informe_auditoria_*.md",
-      "completada": false
+      "completada": false,
+      "link_label": "INCIBE-CERT Guías OT/CRA/SBOM",
+      "link": "https://www.incibe.es/index.php/incibe-cert/publicaciones/guias-y-estudios",
+      "practica": "Mapea 3 acciones de tu consola web (:8080) a sus IDs de MITRE ATT&CK for ICS (T0846, T0855, T0816)."
     },
     {
       "id": 29,
@@ -290,7 +374,10 @@
       "tipo": "Carrera",
       "titulo": "Optimizar CV y LinkedIn con palabras clave OT y enlace a GitHub",
       "accion": "Foco: remoto privado España/Europa",
-      "completada": false
+      "completada": false,
+      "link_label": "INCIBE-CERT Guías OT/CRA/SBOM",
+      "link": "https://www.incibe.es/index.php/incibe-cert/publicaciones/guias-y-estudios",
+      "practica": "Mapea 3 acciones de tu consola web (:8080) a sus IDs de MITRE ATT&CK for ICS (T0846, T0855, T0816)."
     },
     {
       "id": 30,
@@ -300,7 +387,10 @@
       "tipo": "Carrera",
       "titulo": "Simulacro de entrevista técnica (español + inglés): IEC 62443 + Lab",
       "accion": "Practicar caso práctico de Zona 0/1",
-      "completada": false
+      "completada": false,
+      "link_label": "INCIBE-CERT Guías OT/CRA/SBOM",
+      "link": "https://www.incibe.es/index.php/incibe-cert/publicaciones/guias-y-estudios",
+      "practica": "Mapea 3 acciones de tu consola web (:8080) a sus IDs de MITRE ATT&CK for ICS (T0846, T0855, T0816)."
     },
     {
       "id": 31,
@@ -310,7 +400,10 @@
       "tipo": "Teoría",
       "titulo": "ISA/IEC 62443-1-1: Tríada AIC vs CIA y roles (Owner, Integrator, Supplier)",
       "accion": "Leer ISAGCA Quick Start Guide",
-      "completada": false
+      "completada": false,
+      "link_label": "ISAGCA Quick Start Guide (PDF)",
+      "link": "https://21577316.fs1.hubspotusercontent-na1.net/hubfs/21577316/2023%20ISA%20Website%20Redesigns/ISAGCA/PDFs/ISAGCA%20Quick%20Start%20Guide.pdf",
+      "practica": "Explica en 3 líneas qué es SL-T, SL-C y SL-A aplicado a tu PLC z0-plc-proceso (.10)."
     },
     {
       "id": 32,
@@ -320,7 +413,10 @@
       "tipo": "Teoría",
       "titulo": "Diferencias entre SL-T (objetivo), SL-C (capacidad) y SL-A (alcanzado)",
       "accion": "Anotar ejemplos para PLC Modbus",
-      "completada": false
+      "completada": false,
+      "link_label": "ISAGCA Quick Start Guide (PDF)",
+      "link": "https://21577316.fs1.hubspotusercontent-na1.net/hubfs/21577316/2023%20ISA%20Website%20Redesigns/ISAGCA/PDFs/ISAGCA%20Quick%20Start%20Guide.pdf",
+      "practica": "Explica en 3 líneas qué es SL-T, SL-C y SL-A aplicado a tu PLC z0-plc-proceso (.10)."
     },
     {
       "id": 33,
@@ -330,7 +426,10 @@
       "tipo": "Lab",
       "titulo": "Levantar Zona 0/1 y verificar tráfico base FC 03 en Wireshark (:3000)",
       "accion": "bash scripts/switch_zone.sh zona0",
-      "completada": false
+      "completada": false,
+      "link_label": "Abrir Wireshark (:3000)",
+      "link": "http://localhost:3000",
+      "practica": "Filtra 'modbus' en Wireshark (:3000), lanza un ataque FC 06 con Defensa ON y captura la excepción 0x86."
     },
     {
       "id": 34,
@@ -340,7 +439,10 @@
       "tipo": "Doc",
       "titulo": "Inventario de activos con taxonomía CCN-STIC-143 (anexo PLC y SCADA)",
       "accion": "Crear docs/inventario-activos-zona0.md",
-      "completada": false
+      "completada": false,
+      "link_label": "CCN-CERT (CCN-STIC-143)",
+      "link": "https://www.ccn-cert.cni.es/es/guias.html",
+      "practica": "Crea una tabla Markdown con IP, rol (PLC/HMI/IDS), protocolo y criticidad de los 4 nodos de Zona 0."
     },
     {
       "id": 35,
@@ -350,7 +452,10 @@
       "tipo": "Repaso",
       "titulo": "Autoevaluación Fase 1 (Semana 1) + registro de dudas",
       "accion": "Actualizar progreso en agente",
-      "completada": false
+      "completada": false,
+      "link_label": "NIST SP 800-82 Rev. 3",
+      "link": "https://csrc.nist.gov/pubs/sp/800/82/r3/final",
+      "practica": "Resume en 5 líneas cómo aplicarías un control compensatorio si el PLC no admite parches ni cifrado."
     },
     {
       "id": 36,
@@ -360,7 +465,10 @@
       "tipo": "Teoría",
       "titulo": "62443-3-2: Los 7 pasos para particionar en Zonas y Conductos",
       "accion": "NIST SP 800-82 Rev. 3 (cap. 5)",
-      "completada": false
+      "completada": false,
+      "link_label": "Abrir FUXA HMI (:1881)",
+      "link": "http://localhost:1881",
+      "practica": "Comprueba en FUXA (:1881) que lee valores FC 03 del PLC .10 sin errores de conexión."
     },
     {
       "id": 37,
@@ -370,7 +478,10 @@
       "tipo": "Teoría",
       "titulo": "ZCR (Zone & Conduit Risk Assessment) y asignación de SL-T",
       "accion": "Relacionar con Purdue Niveles 0-3.5",
-      "completada": false
+      "completada": false,
+      "link_label": "ISAGCA Quick Start Guide (PDF)",
+      "link": "https://21577316.fs1.hubspotusercontent-na1.net/hubfs/21577316/2023%20ISA%20Website%20Redesigns/ISAGCA/PDFs/ISAGCA%20Quick%20Start%20Guide.pdf",
+      "practica": "Explica en 3 líneas qué es SL-T, SL-C y SL-A aplicado a tu PLC z0-plc-proceso (.10)."
     },
     {
       "id": 38,
@@ -380,7 +491,10 @@
       "tipo": "Lab",
       "titulo": "Mapear en FUXA (:1881) el conducto hacia z0-plc-proceso (.10)",
       "accion": "Verificar sondeo solo FC 03",
-      "completada": false
+      "completada": false,
+      "link_label": "Abrir FUXA HMI (:1881)",
+      "link": "http://localhost:1881",
+      "practica": "Comprueba en FUXA (:1881) que lee valores FC 03 del PLC .10 sin errores de conexión."
     },
     {
       "id": 39,
@@ -390,7 +504,10 @@
       "tipo": "Doc",
       "titulo": "Dibujar diagrama Zonas/Conductos de zona0-analisis y purdue-live-twin",
       "accion": "Añadir en docs/",
-      "completada": false
+      "completada": false,
+      "link_label": "Abrir FUXA HMI (:1881)",
+      "link": "http://localhost:1881",
+      "practica": "Comprueba en FUXA (:1881) que lee valores FC 03 del PLC .10 sin errores de conexión."
     },
     {
       "id": 40,
@@ -400,7 +517,10 @@
       "tipo": "Repaso",
       "titulo": "Simulacro verbal (en español e inglés): explicar qué es una Zona y un Conducto",
       "accion": "5 min sin apuntes",
-      "completada": false
+      "completada": false,
+      "link_label": "Abrir FUXA HMI (:1881)",
+      "link": "http://localhost:1881",
+      "practica": "Comprueba en FUXA (:1881) que lee valores FC 03 del PLC .10 sin errores de conexión."
     },
     {
       "id": 41,
@@ -410,7 +530,10 @@
       "tipo": "Teoría",
       "titulo": "FR1 (IAC) y FR2 (Control de Uso) en sistemas sin autenticación nativa",
       "accion": "NIST SP 800-82 (control de acceso)",
-      "completada": false
+      "completada": false,
+      "link_label": "Abrir Wireshark (:3000)",
+      "link": "http://localhost:3000",
+      "practica": "Filtra 'modbus' en Wireshark (:3000), lanza un ataque FC 06 con Defensa ON y captura la excepción 0x86."
     },
     {
       "id": 42,
@@ -420,7 +543,10 @@
       "tipo": "Teoría",
       "titulo": "FR3 (Integridad del Sistema): validación de entradas y firmware",
       "accion": "Comparar FC 06 legítimo vs 185 °C",
-      "completada": false
+      "completada": false,
+      "link_label": "Abrir Wireshark (:3000)",
+      "link": "http://localhost:3000",
+      "practica": "Filtra 'modbus' en Wireshark (:3000), lanza un ataque FC 06 con Defensa ON y captura la excepción 0x86."
     },
     {
       "id": 43,
@@ -430,7 +556,10 @@
       "tipo": "Lab",
       "titulo": "Atacar con Defensa Activa OFF y capturar FC 06 en Wireshark (:3000)",
       "accion": "http://localhost:8080",
-      "completada": false
+      "completada": false,
+      "link_label": "Abrir Wireshark (:3000)",
+      "link": "http://localhost:3000",
+      "practica": "Filtra 'modbus' en Wireshark (:3000), lanza un ataque FC 06 con Defensa ON y captura la excepción 0x86."
     },
     {
       "id": 44,
@@ -440,7 +569,10 @@
       "tipo": "Lab",
       "titulo": "Activar Defensa Activa ON y capturar Excepción 0x86 / 0x88",
       "accion": "Validar rechazo DPI L7",
-      "completada": false
+      "completada": false,
+      "link_label": "Abrir Wireshark (:3000)",
+      "link": "http://localhost:3000",
+      "practica": "Filtra 'modbus' en Wireshark (:3000), lanza un ataque FC 06 con Defensa ON y captura la excepción 0x86."
     },
     {
       "id": 45,
@@ -450,7 +582,10 @@
       "tipo": "Doc",
       "titulo": "Documentar evidencias FR1–FR3 en docs/matriz-cumplimiento-iec62443.md",
       "accion": "Incluir capturas hexadecimales",
-      "completada": false
+      "completada": false,
+      "link_label": "Abrir Wireshark (:3000)",
+      "link": "http://localhost:3000",
+      "practica": "Filtra 'modbus' en Wireshark (:3000), lanza un ataque FC 06 con Defensa ON y captura la excepción 0x86."
     },
     {
       "id": 46,
@@ -460,7 +595,10 @@
       "tipo": "Teoría",
       "titulo": "FR4 (Confidencialidad): Modbus texto plano vs OPC UA Basic256Sha256",
       "accion": "Revisar tramas HELF / ERRF",
-      "completada": false
+      "completada": false,
+      "link_label": "CCN-STIC-890 (IT/OT)",
+      "link": "https://www.ccn-cert.cni.es/es/seguridad-al-dia/novedades-ccn-cert/13213-el-ccn-amplia-el-alcance-del-perfil-de-cumplimiento-de-requisitos-fundamentales-de-seguridad-para-entornos-convergentes-it-ot.html",
+      "practica": "Cruza 3 reglas de tu Defensa Activa (iptables/DPI) con el perfil IT/OT del ENS."
     },
     {
       "id": 47,
@@ -470,7 +608,10 @@
       "tipo": "Teoría",
       "titulo": "FR5 (Flujo Restringido) y FR6 (Respuesta a Eventos): NDR/IDS en OT",
       "accion": "CCN-STIC-890 (perfil IT/OT)",
-      "completada": false
+      "completada": false,
+      "link_label": "CCN-STIC-890 (IT/OT)",
+      "link": "https://www.ccn-cert.cni.es/es/seguridad-al-dia/novedades-ccn-cert/13213-el-ccn-amplia-el-alcance-del-perfil-de-cumplimiento-de-requisitos-fundamentales-de-seguridad-para-entornos-convergentes-it-ot.html",
+      "practica": "Cruza 3 reglas de tu Defensa Activa (iptables/DPI) con el perfil IT/OT del ENS."
     },
     {
       "id": 48,
@@ -480,7 +621,10 @@
       "tipo": "Teoría",
       "titulo": "FR7 (Disponibilidad): DoS, backups y resiliencia en planta",
       "accion": "Estudiar IEC/TR 62443-2-3 (parches)",
-      "completada": false
+      "completada": false,
+      "link_label": "CCN-STIC-890 (IT/OT)",
+      "link": "https://www.ccn-cert.cni.es/es/seguridad-al-dia/novedades-ccn-cert/13213-el-ccn-amplia-el-alcance-del-perfil-de-cumplimiento-de-requisitos-fundamentales-de-seguridad-para-entornos-convergentes-it-ot.html",
+      "practica": "Cruza 3 reglas de tu Defensa Activa (iptables/DPI) con el perfil IT/OT del ENS."
     },
     {
       "id": 49,
@@ -490,7 +634,10 @@
       "tipo": "Lab",
       "titulo": "Revisar alertas de Suricata en EveBox (:5636) tras piloto automático",
       "accion": "Filtrar MITRE T0855 / T0816 / T0846",
-      "completada": false
+      "completada": false,
+      "link_label": "CCN-STIC-890 (IT/OT)",
+      "link": "https://www.ccn-cert.cni.es/es/seguridad-al-dia/novedades-ccn-cert/13213-el-ccn-amplia-el-alcance-del-perfil-de-cumplimiento-de-requisitos-fundamentales-de-seguridad-para-entornos-convergentes-it-ot.html",
+      "practica": "Cruza 3 reglas de tu Defensa Activa (iptables/DPI) con el perfil IT/OT del ENS."
     },
     {
       "id": 50,
@@ -500,7 +647,10 @@
       "tipo": "Doc",
       "titulo": "Completar los 7 FR en docs/matriz-cumplimiento-iec62443.md",
       "accion": "Subir cambios a GitHub",
-      "completada": false
+      "completada": false,
+      "link_label": "CCN-STIC-890 (IT/OT)",
+      "link": "https://www.ccn-cert.cni.es/es/seguridad-al-dia/novedades-ccn-cert/13213-el-ccn-amplia-el-alcance-del-perfil-de-cumplimiento-de-requisitos-fundamentales-de-seguridad-para-entornos-convergentes-it-ot.html",
+      "practica": "Cruza 3 reglas de tu Defensa Activa (iptables/DPI) con el perfil IT/OT del ENS."
     },
     {
       "id": 51,
@@ -510,7 +660,10 @@
       "tipo": "Teoría",
       "titulo": "Arquitectura IDMZ (Nivel 3.5) y Acceso Remoto Seguro (SRA / Jump Host)",
       "accion": "Revisar reglas de firewall L4/L7",
-      "completada": false
+      "completada": false,
+      "link_label": "INCIBE-CERT Guías OT/CRA/SBOM",
+      "link": "https://www.incibe.es/index.php/incibe-cert/publicaciones/guias-y-estudios",
+      "practica": "Genera una lista de paquetes Python instalados en z0-atacante-ot (pip freeze) como mini-SBOM."
     },
     {
       "id": 52,
@@ -520,7 +673,10 @@
       "tipo": "Teoría",
       "titulo": "Directiva NIS2 (Art. 20/21 y plazos 24h / 72h / 1 mes) vs Ley PIC",
       "accion": "Resumir impacto en empresa privada",
-      "completada": false
+      "completada": false,
+      "link_label": "INCIBE-CERT Guías OT/CRA/SBOM",
+      "link": "https://www.incibe.es/index.php/incibe-cert/publicaciones/guias-y-estudios",
+      "practica": "Genera una lista de paquetes Python instalados en z0-atacante-ot (pip freeze) como mini-SBOM."
     },
     {
       "id": 53,
@@ -530,7 +686,10 @@
       "tipo": "Teoría",
       "titulo": "Reglamento Europeo de Ciberresiliencia (CRA) y plataforma SRP",
       "accion": "Guía INCIBE-CERT CRA (nov 2026)",
-      "completada": false
+      "completada": false,
+      "link_label": "INCIBE-CERT Guías OT/CRA/SBOM",
+      "link": "https://www.incibe.es/index.php/incibe-cert/publicaciones/guias-y-estudios",
+      "practica": "Genera una lista de paquetes Python instalados en z0-atacante-ot (pip freeze) como mini-SBOM."
     },
     {
       "id": 54,
@@ -540,7 +699,10 @@
       "tipo": "Teoría",
       "titulo": "SBOM en entornos industriales y gestión de vulnerabilidades (TVM)",
       "accion": "Estudio INCIBE-CERT SBOM (abr 2026)",
-      "completada": false
+      "completada": false,
+      "link_label": "INCIBE-CERT Guías OT/CRA/SBOM",
+      "link": "https://www.incibe.es/index.php/incibe-cert/publicaciones/guias-y-estudios",
+      "practica": "Genera una lista de paquetes Python instalados en z0-atacante-ot (pip freeze) como mini-SBOM."
     },
     {
       "id": 55,
@@ -550,7 +712,10 @@
       "tipo": "Doc",
       "titulo": "Redactar SOP de Hardening y TVM (1 página en español + resumen en inglés)",
       "accion": "docs/sop-hardening-y-tvm-ot.md",
-      "completada": false
+      "completada": false,
+      "link_label": "INCIBE-CERT Guías OT/CRA/SBOM",
+      "link": "https://www.incibe.es/index.php/incibe-cert/publicaciones/guias-y-estudios",
+      "practica": "Genera una lista de paquetes Python instalados en z0-atacante-ot (pip freeze) como mini-SBOM."
     },
     {
       "id": 56,
@@ -560,7 +725,10 @@
       "tipo": "Teoría",
       "titulo": "Estudio INCIBE-CERT: Uso de la herramienta Caldera OT",
       "accion": "Mapear técnicas T0846, T0855, T0888",
-      "completada": false
+      "completada": false,
+      "link_label": "INCIBE-CERT Guías OT/CRA/SBOM",
+      "link": "https://www.incibe.es/index.php/incibe-cert/publicaciones/guias-y-estudios",
+      "practica": "Mapea 3 acciones de tu consola web (:8080) a sus IDs de MITRE ATT&CK for ICS (T0846, T0855, T0816)."
     },
     {
       "id": 57,
@@ -570,7 +738,10 @@
       "tipo": "Teoría",
       "titulo": "Estudio INCIBE-CERT: Infraestructuras Cloud en SCI (puente con AWS)",
       "accion": "Conectar Nivel 3.5 con analítica cloud",
-      "completada": false
+      "completada": false,
+      "link_label": "INCIBE-CERT Guías OT/CRA/SBOM",
+      "link": "https://www.incibe.es/index.php/incibe-cert/publicaciones/guias-y-estudios",
+      "practica": "Mapea 3 acciones de tu consola web (:8080) a sus IDs de MITRE ATT&CK for ICS (T0846, T0855, T0816)."
     },
     {
       "id": 58,
@@ -580,7 +751,10 @@
       "tipo": "Lab",
       "titulo": "Generar informe técnico completo desde la consola web (:8080)",
       "accion": "Revisar docs/informe_auditoria_*.md",
-      "completada": false
+      "completada": false,
+      "link_label": "INCIBE-CERT Guías OT/CRA/SBOM",
+      "link": "https://www.incibe.es/index.php/incibe-cert/publicaciones/guias-y-estudios",
+      "practica": "Mapea 3 acciones de tu consola web (:8080) a sus IDs de MITRE ATT&CK for ICS (T0846, T0855, T0816)."
     },
     {
       "id": 59,
@@ -590,7 +764,10 @@
       "tipo": "Carrera",
       "titulo": "Optimizar CV y LinkedIn con palabras clave OT y enlace a GitHub",
       "accion": "Foco: remoto privado España/Europa",
-      "completada": false
+      "completada": false,
+      "link_label": "INCIBE-CERT Guías OT/CRA/SBOM",
+      "link": "https://www.incibe.es/index.php/incibe-cert/publicaciones/guias-y-estudios",
+      "practica": "Mapea 3 acciones de tu consola web (:8080) a sus IDs de MITRE ATT&CK for ICS (T0846, T0855, T0816)."
     },
     {
       "id": 60,
@@ -600,7 +777,10 @@
       "tipo": "Carrera",
       "titulo": "Simulacro de entrevista técnica (español + inglés): IEC 62443 + Lab",
       "accion": "Practicar caso práctico de Zona 0/1",
-      "completada": false
+      "completada": false,
+      "link_label": "INCIBE-CERT Guías OT/CRA/SBOM",
+      "link": "https://www.incibe.es/index.php/incibe-cert/publicaciones/guias-y-estudios",
+      "practica": "Mapea 3 acciones de tu consola web (:8080) a sus IDs de MITRE ATT&CK for ICS (T0846, T0855, T0816)."
     }
   ]
 }
