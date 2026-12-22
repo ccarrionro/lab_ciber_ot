@@ -245,8 +245,8 @@
       "titulo": "Revisar alertas de Suricata en EveBox (:5636) tras piloto automático",
       "accion": "Filtrar MITRE T0855 / T0816 / T0846",
       "completada": false,
-      "link_label": "CCN-STIC-890 (IT/OT)",
-      "link": "https://www.ccn-cert.cni.es/es/seguridad-al-dia/novedades-ccn-cert/13213-el-ccn-amplia-el-alcance-del-perfil-de-cumplimiento-de-requisitos-fundamentales-de-seguridad-para-entornos-convergentes-it-ot.html",
+      "link_label": "Abrir EveBox (:5636)",
+      "link": "https://localhost:5636",
       "practica": "Cruza 3 reglas de tu Defensa Activa (iptables/DPI) con el perfil IT/OT del ENS."
     },
     {
@@ -635,8 +635,8 @@
       "titulo": "Revisar alertas de Suricata en EveBox (:5636) tras piloto automático",
       "accion": "Filtrar MITRE T0855 / T0816 / T0846",
       "completada": false,
-      "link_label": "CCN-STIC-890 (IT/OT)",
-      "link": "https://www.ccn-cert.cni.es/es/seguridad-al-dia/novedades-ccn-cert/13213-el-ccn-amplia-el-alcance-del-perfil-de-cumplimiento-de-requisitos-fundamentales-de-seguridad-para-entornos-convergentes-it-ot.html",
+      "link_label": "Abrir EveBox (:5636)",
+      "link": "https://localhost:5636",
       "practica": "Cruza 3 reglas de tu Defensa Activa (iptables/DPI) con el perfil IT/OT del ENS."
     },
     {
