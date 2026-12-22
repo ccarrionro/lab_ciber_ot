@@ -182,6 +182,8 @@ def make_report():
 
 
 
+TRAIN_FILE = "/opt/formacion/progreso_formacion_ot.json"
+
 def load_training():
     if not os.path.exists(TRAIN_FILE):
         return {"sesiones": [], "done": 0, "total": 0, "pct": 0.0}
