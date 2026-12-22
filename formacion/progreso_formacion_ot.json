@@ -1,0 +1,606 @@
+{
+  "inicio": "2026-12-28",
+  "hora": 18,
+  "sesiones": [
+    {
+      "id": 1,
+      "fecha": "2026-12-28",
+      "hora": "18:00",
+      "fase": "Fase 1: Núcleo 62443 y Activos OT",
+      "tipo": "Teoría",
+      "titulo": "ISA/IEC 62443-1-1: Tríada AIC vs CIA y roles (Owner, Integrator, Supplier)",
+      "accion": "Leer ISAGCA Quick Start Guide",
+      "completada": false
+    },
+    {
+      "id": 2,
+      "fecha": "2026-12-29",
+      "hora": "18:00",
+      "fase": "Fase 1: Núcleo 62443 y Activos OT",
+      "tipo": "Teoría",
+      "titulo": "Diferencias entre SL-T (objetivo), SL-C (capacidad) y SL-A (alcanzado)",
+      "accion": "Anotar ejemplos para PLC Modbus",
+      "completada": false
+    },
+    {
+      "id": 3,
+      "fecha": "2026-12-30",
+      "hora": "18:00",
+      "fase": "Fase 1: Núcleo 62443 y Activos OT",
+      "tipo": "Lab",
+      "titulo": "Levantar Zona 0/1 y verificar tráfico base FC 03 en Wireshark (:3000)",
+      "accion": "bash scripts/switch_zone.sh zona0",
+      "completada": false
+    },
+    {
+      "id": 4,
+      "fecha": "2026-12-31",
+      "hora": "18:00",
+      "fase": "Fase 1: Núcleo 62443 y Activos OT",
+      "tipo": "Doc",
+      "titulo": "Inventario de activos con taxonomía CCN-STIC-143 (anexo PLC y SCADA)",
+      "accion": "Crear docs/inventario-activos-zona0.md",
+      "completada": false
+    },
+    {
+      "id": 5,
+      "fecha": "2027-01-01",
+      "hora": "18:00",
+      "fase": "Fase 1: Núcleo 62443 y Activos OT",
+      "tipo": "Repaso",
+      "titulo": "Autoevaluación Fase 1 (Semana 1) + registro de dudas",
+      "accion": "Actualizar progreso en agente",
+      "completada": false
+    },
+    {
+      "id": 6,
+      "fecha": "2027-01-04",
+      "hora": "18:00",
+      "fase": "Fase 1: Zonas, Conductos y Riesgos (62443-3-2)",
+      "tipo": "Teoría",
+      "titulo": "62443-3-2: Los 7 pasos para particionar en Zonas y Conductos",
+      "accion": "NIST SP 800-82 Rev. 3 (cap. 5)",
+      "completada": false
+    },
+    {
+      "id": 7,
+      "fecha": "2027-01-05",
+      "hora": "18:00",
+      "fase": "Fase 1: Zonas, Conductos y Riesgos (62443-3-2)",
+      "tipo": "Teoría",
+      "titulo": "ZCR (Zone & Conduit Risk Assessment) y asignación de SL-T",
+      "accion": "Relacionar con Purdue Niveles 0-3.5",
+      "completada": false
+    },
+    {
+      "id": 8,
+      "fecha": "2027-01-06",
+      "hora": "18:00",
+      "fase": "Fase 1: Zonas, Conductos y Riesgos (62443-3-2)",
+      "tipo": "Lab",
+      "titulo": "Mapear en FUXA (:1881) el conducto hacia z0-plc-proceso (.10)",
+      "accion": "Verificar sondeo solo FC 03",
+      "completada": false
+    },
+    {
+      "id": 9,
+      "fecha": "2027-01-07",
+      "hora": "18:00",
+      "fase": "Fase 1: Zonas, Conductos y Riesgos (62443-3-2)",
+      "tipo": "Doc",
+      "titulo": "Dibujar diagrama Zonas/Conductos de zona0-analisis y purdue-live-twin",
+      "accion": "Añadir en docs/",
+      "completada": false
+    },
+    {
+      "id": 10,
+      "fecha": "2027-01-08",
+      "hora": "18:00",
+      "fase": "Fase 1: Zonas, Conductos y Riesgos (62443-3-2)",
+      "tipo": "Repaso",
+      "titulo": "Simulacro verbal (en español e inglés): explicar qué es una Zona y un Conducto",
+      "accion": "5 min sin apuntes",
+      "completada": false
+    },
+    {
+      "id": 11,
+      "fecha": "2027-01-11",
+      "hora": "18:00",
+      "fase": "Fase 2: 62443-3-3 (FR1, FR2, FR3)",
+      "tipo": "Teoría",
+      "titulo": "FR1 (IAC) y FR2 (Control de Uso) en sistemas sin autenticación nativa",
+      "accion": "NIST SP 800-82 (control de acceso)",
+      "completada": false
+    },
+    {
+      "id": 12,
+      "fecha": "2027-01-12",
+      "hora": "18:00",
+      "fase": "Fase 2: 62443-3-3 (FR1, FR2, FR3)",
+      "tipo": "Teoría",
+      "titulo": "FR3 (Integridad del Sistema): validación de entradas y firmware",
+      "accion": "Comparar FC 06 legítimo vs 185 °C",
+      "completada": false
+    },
+    {
+      "id": 13,
+      "fecha": "2027-01-13",
+      "hora": "18:00",
+      "fase": "Fase 2: 62443-3-3 (FR1, FR2, FR3)",
+      "tipo": "Lab",
+      "titulo": "Atacar con Defensa Activa OFF y capturar FC 06 en Wireshark (:3000)",
+      "accion": "http://localhost:8080",
+      "completada": false
+    },
+    {
+      "id": 14,
+      "fecha": "2027-01-14",
+      "hora": "18:00",
+      "fase": "Fase 2: 62443-3-3 (FR1, FR2, FR3)",
+      "tipo": "Lab",
+      "titulo": "Activar Defensa Activa ON y capturar Excepción 0x86 / 0x88",
+      "accion": "Validar rechazo DPI L7",
+      "completada": false
+    },
+    {
+      "id": 15,
+      "fecha": "2027-01-15",
+      "hora": "18:00",
+      "fase": "Fase 2: 62443-3-3 (FR1, FR2, FR3)",
+      "tipo": "Doc",
+      "titulo": "Documentar evidencias FR1–FR3 en docs/matriz-cumplimiento-iec62443.md",
+      "accion": "Incluir capturas hexadecimales",
+      "completada": false
+    },
+    {
+      "id": 16,
+      "fecha": "2027-01-18",
+      "hora": "18:00",
+      "fase": "Fase 2: 62443-3-3 (FR4, FR5, FR6, FR7)",
+      "tipo": "Teoría",
+      "titulo": "FR4 (Confidencialidad): Modbus texto plano vs OPC UA Basic256Sha256",
+      "accion": "Revisar tramas HELF / ERRF",
+      "completada": false
+    },
+    {
+      "id": 17,
+      "fecha": "2027-01-19",
+      "hora": "18:00",
+      "fase": "Fase 2: 62443-3-3 (FR4, FR5, FR6, FR7)",
+      "tipo": "Teoría",
+      "titulo": "FR5 (Flujo Restringido) y FR6 (Respuesta a Eventos): NDR/IDS en OT",
+      "accion": "CCN-STIC-890 (perfil IT/OT)",
+      "completada": false
+    },
+    {
+      "id": 18,
+      "fecha": "2027-01-20",
+      "hora": "18:00",
+      "fase": "Fase 2: 62443-3-3 (FR4, FR5, FR6, FR7)",
+      "tipo": "Teoría",
+      "titulo": "FR7 (Disponibilidad): DoS, backups y resiliencia en planta",
+      "accion": "Estudiar IEC/TR 62443-2-3 (parches)",
+      "completada": false
+    },
+    {
+      "id": 19,
+      "fecha": "2027-01-21",
+      "hora": "18:00",
+      "fase": "Fase 2: 62443-3-3 (FR4, FR5, FR6, FR7)",
+      "tipo": "Lab",
+      "titulo": "Revisar alertas de Suricata en EveBox (:5636) tras piloto automático",
+      "accion": "Filtrar MITRE T0855 / T0816 / T0846",
+      "completada": false
+    },
+    {
+      "id": 20,
+      "fecha": "2027-01-22",
+      "hora": "18:00",
+      "fase": "Fase 2: 62443-3-3 (FR4, FR5, FR6, FR7)",
+      "tipo": "Doc",
+      "titulo": "Completar los 7 FR en docs/matriz-cumplimiento-iec62443.md",
+      "accion": "Subir cambios a GitHub",
+      "completada": false
+    },
+    {
+      "id": 21,
+      "fecha": "2027-01-25",
+      "hora": "18:00",
+      "fase": "Fase 3: Purdue, IDMZ, NIS2 y CRA",
+      "tipo": "Teoría",
+      "titulo": "Arquitectura IDMZ (Nivel 3.5) y Acceso Remoto Seguro (SRA / Jump Host)",
+      "accion": "Revisar reglas de firewall L4/L7",
+      "completada": false
+    },
+    {
+      "id": 22,
+      "fecha": "2027-01-26",
+      "hora": "18:00",
+      "fase": "Fase 3: Purdue, IDMZ, NIS2 y CRA",
+      "tipo": "Teoría",
+      "titulo": "Directiva NIS2 (Art. 20/21 y plazos 24h / 72h / 1 mes) vs Ley PIC",
+      "accion": "Resumir impacto en empresa privada",
+      "completada": false
+    },
+    {
+      "id": 23,
+      "fecha": "2027-01-27",
+      "hora": "18:00",
+      "fase": "Fase 3: Purdue, IDMZ, NIS2 y CRA",
+      "tipo": "Teoría",
+      "titulo": "Reglamento Europeo de Ciberresiliencia (CRA) y plataforma SRP",
+      "accion": "Guía INCIBE-CERT CRA (nov 2026)",
+      "completada": false
+    },
+    {
+      "id": 24,
+      "fecha": "2027-01-28",
+      "hora": "18:00",
+      "fase": "Fase 3: Purdue, IDMZ, NIS2 y CRA",
+      "tipo": "Teoría",
+      "titulo": "SBOM en entornos industriales y gestión de vulnerabilidades (TVM)",
+      "accion": "Estudio INCIBE-CERT SBOM (abr 2026)",
+      "completada": false
+    },
+    {
+      "id": 25,
+      "fecha": "2027-01-29",
+      "hora": "18:00",
+      "fase": "Fase 3: Purdue, IDMZ, NIS2 y CRA",
+      "tipo": "Doc",
+      "titulo": "Redactar SOP de Hardening y TVM (1 página en español + resumen en inglés)",
+      "accion": "docs/sop-hardening-y-tvm-ot.md",
+      "completada": false
+    },
+    {
+      "id": 26,
+      "fecha": "2027-02-01",
+      "hora": "18:00",
+      "fase": "Fase 4: MITRE ATT&CK ICS, Caldera OT y Empleo",
+      "tipo": "Teoría",
+      "titulo": "Estudio INCIBE-CERT: Uso de la herramienta Caldera OT",
+      "accion": "Mapear técnicas T0846, T0855, T0888",
+      "completada": false
+    },
+    {
+      "id": 27,
+      "fecha": "2027-02-02",
+      "hora": "18:00",
+      "fase": "Fase 4: MITRE ATT&CK ICS, Caldera OT y Empleo",
+      "tipo": "Teoría",
+      "titulo": "Estudio INCIBE-CERT: Infraestructuras Cloud en SCI (puente con AWS)",
+      "accion": "Conectar Nivel 3.5 con analítica cloud",
+      "completada": false
+    },
+    {
+      "id": 28,
+      "fecha": "2027-02-03",
+      "hora": "18:00",
+      "fase": "Fase 4: MITRE ATT&CK ICS, Caldera OT y Empleo",
+      "tipo": "Lab",
+      "titulo": "Generar informe técnico completo desde la consola web (:8080)",
+      "accion": "Revisar docs/informe_auditoria_*.md",
+      "completada": false
+    },
+    {
+      "id": 29,
+      "fecha": "2027-02-04",
+      "hora": "18:00",
+      "fase": "Fase 4: MITRE ATT&CK ICS, Caldera OT y Empleo",
+      "tipo": "Carrera",
+      "titulo": "Optimizar CV y LinkedIn con palabras clave OT y enlace a GitHub",
+      "accion": "Foco: remoto privado España/Europa",
+      "completada": false
+    },
+    {
+      "id": 30,
+      "fecha": "2027-02-05",
+      "hora": "18:00",
+      "fase": "Fase 4: MITRE ATT&CK ICS, Caldera OT y Empleo",
+      "tipo": "Carrera",
+      "titulo": "Simulacro de entrevista técnica (español + inglés): IEC 62443 + Lab",
+      "accion": "Practicar caso práctico de Zona 0/1",
+      "completada": false
+    },
+    {
+      "id": 31,
+      "fecha": "2027-02-08",
+      "hora": "18:00",
+      "fase": "Fase 1: Núcleo 62443 y Activos OT (Profundización)",
+      "tipo": "Teoría",
+      "titulo": "ISA/IEC 62443-1-1: Tríada AIC vs CIA y roles (Owner, Integrator, Supplier)",
+      "accion": "Leer ISAGCA Quick Start Guide",
+      "completada": false
+    },
+    {
+      "id": 32,
+      "fecha": "2027-02-09",
+      "hora": "18:00",
+      "fase": "Fase 1: Núcleo 62443 y Activos OT (Profundización)",
+      "tipo": "Teoría",
+      "titulo": "Diferencias entre SL-T (objetivo), SL-C (capacidad) y SL-A (alcanzado)",
+      "accion": "Anotar ejemplos para PLC Modbus",
+      "completada": false
+    },
+    {
+      "id": 33,
+      "fecha": "2027-02-10",
+      "hora": "18:00",
+      "fase": "Fase 1: Núcleo 62443 y Activos OT (Profundización)",
+      "tipo": "Lab",
+      "titulo": "Levantar Zona 0/1 y verificar tráfico base FC 03 en Wireshark (:3000)",
+      "accion": "bash scripts/switch_zone.sh zona0",
+      "completada": false
+    },
+    {
+      "id": 34,
+      "fecha": "2027-02-11",
+      "hora": "18:00",
+      "fase": "Fase 1: Núcleo 62443 y Activos OT (Profundización)",
+      "tipo": "Doc",
+      "titulo": "Inventario de activos con taxonomía CCN-STIC-143 (anexo PLC y SCADA)",
+      "accion": "Crear docs/inventario-activos-zona0.md",
+      "completada": false
+    },
+    {
+      "id": 35,
+      "fecha": "2027-02-12",
+      "hora": "18:00",
+      "fase": "Fase 1: Núcleo 62443 y Activos OT (Profundización)",
+      "tipo": "Repaso",
+      "titulo": "Autoevaluación Fase 1 (Semana 1) + registro de dudas",
+      "accion": "Actualizar progreso en agente",
+      "completada": false
+    },
+    {
+      "id": 36,
+      "fecha": "2027-02-15",
+      "hora": "18:00",
+      "fase": "Fase 1: Zonas, Conductos y Riesgos (62443-3-2) (Profundización)",
+      "tipo": "Teoría",
+      "titulo": "62443-3-2: Los 7 pasos para particionar en Zonas y Conductos",
+      "accion": "NIST SP 800-82 Rev. 3 (cap. 5)",
+      "completada": false
+    },
+    {
+      "id": 37,
+      "fecha": "2027-02-16",
+      "hora": "18:00",
+      "fase": "Fase 1: Zonas, Conductos y Riesgos (62443-3-2) (Profundización)",
+      "tipo": "Teoría",
+      "titulo": "ZCR (Zone & Conduit Risk Assessment) y asignación de SL-T",
+      "accion": "Relacionar con Purdue Niveles 0-3.5",
+      "completada": false
+    },
+    {
+      "id": 38,
+      "fecha": "2027-02-17",
+      "hora": "18:00",
+      "fase": "Fase 1: Zonas, Conductos y Riesgos (62443-3-2) (Profundización)",
+      "tipo": "Lab",
+      "titulo": "Mapear en FUXA (:1881) el conducto hacia z0-plc-proceso (.10)",
+      "accion": "Verificar sondeo solo FC 03",
+      "completada": false
+    },
+    {
+      "id": 39,
+      "fecha": "2027-02-18",
+      "hora": "18:00",
+      "fase": "Fase 1: Zonas, Conductos y Riesgos (62443-3-2) (Profundización)",
+      "tipo": "Doc",
+      "titulo": "Dibujar diagrama Zonas/Conductos de zona0-analisis y purdue-live-twin",
+      "accion": "Añadir en docs/",
+      "completada": false
+    },
+    {
+      "id": 40,
+      "fecha": "2027-02-19",
+      "hora": "18:00",
+      "fase": "Fase 1: Zonas, Conductos y Riesgos (62443-3-2) (Profundización)",
+      "tipo": "Repaso",
+      "titulo": "Simulacro verbal (en español e inglés): explicar qué es una Zona y un Conducto",
+      "accion": "5 min sin apuntes",
+      "completada": false
+    },
+    {
+      "id": 41,
+      "fecha": "2027-02-22",
+      "hora": "18:00",
+      "fase": "Fase 2: 62443-3-3 (FR1, FR2, FR3) (Profundización)",
+      "tipo": "Teoría",
+      "titulo": "FR1 (IAC) y FR2 (Control de Uso) en sistemas sin autenticación nativa",
+      "accion": "NIST SP 800-82 (control de acceso)",
+      "completada": false
+    },
+    {
+      "id": 42,
+      "fecha": "2027-02-23",
+      "hora": "18:00",
+      "fase": "Fase 2: 62443-3-3 (FR1, FR2, FR3) (Profundización)",
+      "tipo": "Teoría",
+      "titulo": "FR3 (Integridad del Sistema): validación de entradas y firmware",
+      "accion": "Comparar FC 06 legítimo vs 185 °C",
+      "completada": false
+    },
+    {
+      "id": 43,
+      "fecha": "2027-02-24",
+      "hora": "18:00",
+      "fase": "Fase 2: 62443-3-3 (FR1, FR2, FR3) (Profundización)",
+      "tipo": "Lab",
+      "titulo": "Atacar con Defensa Activa OFF y capturar FC 06 en Wireshark (:3000)",
+      "accion": "http://localhost:8080",
+      "completada": false
+    },
+    {
+      "id": 44,
+      "fecha": "2027-02-25",
+      "hora": "18:00",
+      "fase": "Fase 2: 62443-3-3 (FR1, FR2, FR3) (Profundización)",
+      "tipo": "Lab",
+      "titulo": "Activar Defensa Activa ON y capturar Excepción 0x86 / 0x88",
+      "accion": "Validar rechazo DPI L7",
+      "completada": false
+    },
+    {
+      "id": 45,
+      "fecha": "2027-02-26",
+      "hora": "18:00",
+      "fase": "Fase 2: 62443-3-3 (FR1, FR2, FR3) (Profundización)",
+      "tipo": "Doc",
+      "titulo": "Documentar evidencias FR1–FR3 en docs/matriz-cumplimiento-iec62443.md",
+      "accion": "Incluir capturas hexadecimales",
+      "completada": false
+    },
+    {
+      "id": 46,
+      "fecha": "2027-03-01",
+      "hora": "18:00",
+      "fase": "Fase 2: 62443-3-3 (FR4, FR5, FR6, FR7) (Profundización)",
+      "tipo": "Teoría",
+      "titulo": "FR4 (Confidencialidad): Modbus texto plano vs OPC UA Basic256Sha256",
+      "accion": "Revisar tramas HELF / ERRF",
+      "completada": false
+    },
+    {
+      "id": 47,
+      "fecha": "2027-03-02",
+      "hora": "18:00",
+      "fase": "Fase 2: 62443-3-3 (FR4, FR5, FR6, FR7) (Profundización)",
+      "tipo": "Teoría",
+      "titulo": "FR5 (Flujo Restringido) y FR6 (Respuesta a Eventos): NDR/IDS en OT",
+      "accion": "CCN-STIC-890 (perfil IT/OT)",
+      "completada": false
+    },
+    {
+      "id": 48,
+      "fecha": "2027-03-03",
+      "hora": "18:00",
+      "fase": "Fase 2: 62443-3-3 (FR4, FR5, FR6, FR7) (Profundización)",
+      "tipo": "Teoría",
+      "titulo": "FR7 (Disponibilidad): DoS, backups y resiliencia en planta",
+      "accion": "Estudiar IEC/TR 62443-2-3 (parches)",
+      "completada": false
+    },
+    {
+      "id": 49,
+      "fecha": "2027-03-04",
+      "hora": "18:00",
+      "fase": "Fase 2: 62443-3-3 (FR4, FR5, FR6, FR7) (Profundización)",
+      "tipo": "Lab",
+      "titulo": "Revisar alertas de Suricata en EveBox (:5636) tras piloto automático",
+      "accion": "Filtrar MITRE T0855 / T0816 / T0846",
+      "completada": false
+    },
+    {
+      "id": 50,
+      "fecha": "2027-03-05",
+      "hora": "18:00",
+      "fase": "Fase 2: 62443-3-3 (FR4, FR5, FR6, FR7) (Profundización)",
+      "tipo": "Doc",
+      "titulo": "Completar los 7 FR en docs/matriz-cumplimiento-iec62443.md",
+      "accion": "Subir cambios a GitHub",
+      "completada": false
+    },
+    {
+      "id": 51,
+      "fecha": "2027-03-08",
+      "hora": "18:00",
+      "fase": "Fase 3: Purdue, IDMZ, NIS2 y CRA (Profundización)",
+      "tipo": "Teoría",
+      "titulo": "Arquitectura IDMZ (Nivel 3.5) y Acceso Remoto Seguro (SRA / Jump Host)",
+      "accion": "Revisar reglas de firewall L4/L7",
+      "completada": false
+    },
+    {
+      "id": 52,
+      "fecha": "2027-03-09",
+      "hora": "18:00",
+      "fase": "Fase 3: Purdue, IDMZ, NIS2 y CRA (Profundización)",
+      "tipo": "Teoría",
+      "titulo": "Directiva NIS2 (Art. 20/21 y plazos 24h / 72h / 1 mes) vs Ley PIC",
+      "accion": "Resumir impacto en empresa privada",
+      "completada": false
+    },
+    {
+      "id": 53,
+      "fecha": "2027-03-10",
+      "hora": "18:00",
+      "fase": "Fase 3: Purdue, IDMZ, NIS2 y CRA (Profundización)",
+      "tipo": "Teoría",
+      "titulo": "Reglamento Europeo de Ciberresiliencia (CRA) y plataforma SRP",
+      "accion": "Guía INCIBE-CERT CRA (nov 2026)",
+      "completada": false
+    },
+    {
+      "id": 54,
+      "fecha": "2027-03-11",
+      "hora": "18:00",
+      "fase": "Fase 3: Purdue, IDMZ, NIS2 y CRA (Profundización)",
+      "tipo": "Teoría",
+      "titulo": "SBOM en entornos industriales y gestión de vulnerabilidades (TVM)",
+      "accion": "Estudio INCIBE-CERT SBOM (abr 2026)",
+      "completada": false
+    },
+    {
+      "id": 55,
+      "fecha": "2027-03-12",
+      "hora": "18:00",
+      "fase": "Fase 3: Purdue, IDMZ, NIS2 y CRA (Profundización)",
+      "tipo": "Doc",
+      "titulo": "Redactar SOP de Hardening y TVM (1 página en español + resumen en inglés)",
+      "accion": "docs/sop-hardening-y-tvm-ot.md",
+      "completada": false
+    },
+    {
+      "id": 56,
+      "fecha": "2027-03-15",
+      "hora": "18:00",
+      "fase": "Fase 4: MITRE ATT&CK ICS, Caldera OT y Empleo (Profundización)",
+      "tipo": "Teoría",
+      "titulo": "Estudio INCIBE-CERT: Uso de la herramienta Caldera OT",
+      "accion": "Mapear técnicas T0846, T0855, T0888",
+      "completada": false
+    },
+    {
+      "id": 57,
+      "fecha": "2027-03-16",
+      "hora": "18:00",
+      "fase": "Fase 4: MITRE ATT&CK ICS, Caldera OT y Empleo (Profundización)",
+      "tipo": "Teoría",
+      "titulo": "Estudio INCIBE-CERT: Infraestructuras Cloud en SCI (puente con AWS)",
+      "accion": "Conectar Nivel 3.5 con analítica cloud",
+      "completada": false
+    },
+    {
+      "id": 58,
+      "fecha": "2027-03-17",
+      "hora": "18:00",
+      "fase": "Fase 4: MITRE ATT&CK ICS, Caldera OT y Empleo (Profundización)",
+      "tipo": "Lab",
+      "titulo": "Generar informe técnico completo desde la consola web (:8080)",
+      "accion": "Revisar docs/informe_auditoria_*.md",
+      "completada": false
+    },
+    {
+      "id": 59,
+      "fecha": "2027-03-18",
+      "hora": "18:00",
+      "fase": "Fase 4: MITRE ATT&CK ICS, Caldera OT y Empleo (Profundización)",
+      "tipo": "Carrera",
+      "titulo": "Optimizar CV y LinkedIn con palabras clave OT y enlace a GitHub",
+      "accion": "Foco: remoto privado España/Europa",
+      "completada": false
+    },
+    {
+      "id": 60,
+      "fecha": "2027-03-19",
+      "hora": "18:00",
+      "fase": "Fase 4: MITRE ATT&CK ICS, Caldera OT y Empleo (Profundización)",
+      "tipo": "Carrera",
+      "titulo": "Simulacro de entrevista técnica (español + inglés): IEC 62443 + Lab",
+      "accion": "Practicar caso práctico de Zona 0/1",
+      "completada": false
+    }
+  ]
+}

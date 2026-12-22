@@ -1,0 +1,426 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//CarlosOT//Agente Formacion OT ICS//ES
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+BEGIN:VEVENT
+UID:ot-plan-001@lab-ciber-ot.local
+DTSTART:20261228T180000
+DTEND:20261228T190000
+SUMMARY:[OT #01 - Teoría] ISA/IEC 62443-1-1: Tríada AIC vs CIA y roles (Owner, Integrator, Supplier)
+DESCRIPTION:Fase: Fase 1: Núcleo 62443 y Activos OT\nTipo: Teoría\nAccion: Leer ISAGCA Quick Start Guide
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-002@lab-ciber-ot.local
+DTSTART:20261229T180000
+DTEND:20261229T190000
+SUMMARY:[OT #02 - Teoría] Diferencias entre SL-T (objetivo), SL-C (capacidad) y SL-A (alcanzado)
+DESCRIPTION:Fase: Fase 1: Núcleo 62443 y Activos OT\nTipo: Teoría\nAccion: Anotar ejemplos para PLC Modbus
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-003@lab-ciber-ot.local
+DTSTART:20261230T180000
+DTEND:20261230T190000
+SUMMARY:[OT #03 - Lab] Levantar Zona 0/1 y verificar tráfico base FC 03 en Wireshark (:3000)
+DESCRIPTION:Fase: Fase 1: Núcleo 62443 y Activos OT\nTipo: Lab\nAccion: bash scripts/switch_zone.sh zona0
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-004@lab-ciber-ot.local
+DTSTART:20261231T180000
+DTEND:20261231T190000
+SUMMARY:[OT #04 - Doc] Inventario de activos con taxonomía CCN-STIC-143 (anexo PLC y SCADA)
+DESCRIPTION:Fase: Fase 1: Núcleo 62443 y Activos OT\nTipo: Doc\nAccion: Crear docs/inventario-activos-zona0.md
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-005@lab-ciber-ot.local
+DTSTART:20270101T180000
+DTEND:20270101T190000
+SUMMARY:[OT #05 - Repaso] Autoevaluación Fase 1 (Semana 1) + registro de dudas
+DESCRIPTION:Fase: Fase 1: Núcleo 62443 y Activos OT\nTipo: Repaso\nAccion: Actualizar progreso en agente
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-006@lab-ciber-ot.local
+DTSTART:20270104T180000
+DTEND:20270104T190000
+SUMMARY:[OT #06 - Teoría] 62443-3-2: Los 7 pasos para particionar en Zonas y Conductos
+DESCRIPTION:Fase: Fase 1: Zonas, Conductos y Riesgos (62443-3-2)\nTipo: Teoría\nAccion: NIST SP 800-82 Rev. 3 (cap. 5)
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-007@lab-ciber-ot.local
+DTSTART:20270105T180000
+DTEND:20270105T190000
+SUMMARY:[OT #07 - Teoría] ZCR (Zone & Conduit Risk Assessment) y asignación de SL-T
+DESCRIPTION:Fase: Fase 1: Zonas, Conductos y Riesgos (62443-3-2)\nTipo: Teoría\nAccion: Relacionar con Purdue Niveles 0-3.5
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-008@lab-ciber-ot.local
+DTSTART:20270106T180000
+DTEND:20270106T190000
+SUMMARY:[OT #08 - Lab] Mapear en FUXA (:1881) el conducto hacia z0-plc-proceso (.10)
+DESCRIPTION:Fase: Fase 1: Zonas, Conductos y Riesgos (62443-3-2)\nTipo: Lab\nAccion: Verificar sondeo solo FC 03
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-009@lab-ciber-ot.local
+DTSTART:20270107T180000
+DTEND:20270107T190000
+SUMMARY:[OT #09 - Doc] Dibujar diagrama Zonas/Conductos de zona0-analisis y purdue-live-twin
+DESCRIPTION:Fase: Fase 1: Zonas, Conductos y Riesgos (62443-3-2)\nTipo: Doc\nAccion: Añadir en docs/
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-010@lab-ciber-ot.local
+DTSTART:20270108T180000
+DTEND:20270108T190000
+SUMMARY:[OT #10 - Repaso] Simulacro verbal (en español e inglés): explicar qué es una Zona y un Conducto
+DESCRIPTION:Fase: Fase 1: Zonas, Conductos y Riesgos (62443-3-2)\nTipo: Repaso\nAccion: 5 min sin apuntes
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-011@lab-ciber-ot.local
+DTSTART:20270111T180000
+DTEND:20270111T190000
+SUMMARY:[OT #11 - Teoría] FR1 (IAC) y FR2 (Control de Uso) en sistemas sin autenticación nativa
+DESCRIPTION:Fase: Fase 2: 62443-3-3 (FR1, FR2, FR3)\nTipo: Teoría\nAccion: NIST SP 800-82 (control de acceso)
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-012@lab-ciber-ot.local
+DTSTART:20270112T180000
+DTEND:20270112T190000
+SUMMARY:[OT #12 - Teoría] FR3 (Integridad del Sistema): validación de entradas y firmware
+DESCRIPTION:Fase: Fase 2: 62443-3-3 (FR1, FR2, FR3)\nTipo: Teoría\nAccion: Comparar FC 06 legítimo vs 185 °C
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-013@lab-ciber-ot.local
+DTSTART:20270113T180000
+DTEND:20270113T190000
+SUMMARY:[OT #13 - Lab] Atacar con Defensa Activa OFF y capturar FC 06 en Wireshark (:3000)
+DESCRIPTION:Fase: Fase 2: 62443-3-3 (FR1, FR2, FR3)\nTipo: Lab\nAccion: http://localhost:8080
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-014@lab-ciber-ot.local
+DTSTART:20270114T180000
+DTEND:20270114T190000
+SUMMARY:[OT #14 - Lab] Activar Defensa Activa ON y capturar Excepción 0x86 / 0x88
+DESCRIPTION:Fase: Fase 2: 62443-3-3 (FR1, FR2, FR3)\nTipo: Lab\nAccion: Validar rechazo DPI L7
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-015@lab-ciber-ot.local
+DTSTART:20270115T180000
+DTEND:20270115T190000
+SUMMARY:[OT #15 - Doc] Documentar evidencias FR1–FR3 en docs/matriz-cumplimiento-iec62443.md
+DESCRIPTION:Fase: Fase 2: 62443-3-3 (FR1, FR2, FR3)\nTipo: Doc\nAccion: Incluir capturas hexadecimales
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-016@lab-ciber-ot.local
+DTSTART:20270118T180000
+DTEND:20270118T190000
+SUMMARY:[OT #16 - Teoría] FR4 (Confidencialidad): Modbus texto plano vs OPC UA Basic256Sha256
+DESCRIPTION:Fase: Fase 2: 62443-3-3 (FR4, FR5, FR6, FR7)\nTipo: Teoría\nAccion: Revisar tramas HELF / ERRF
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-017@lab-ciber-ot.local
+DTSTART:20270119T180000
+DTEND:20270119T190000
+SUMMARY:[OT #17 - Teoría] FR5 (Flujo Restringido) y FR6 (Respuesta a Eventos): NDR/IDS en OT
+DESCRIPTION:Fase: Fase 2: 62443-3-3 (FR4, FR5, FR6, FR7)\nTipo: Teoría\nAccion: CCN-STIC-890 (perfil IT/OT)
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-018@lab-ciber-ot.local
+DTSTART:20270120T180000
+DTEND:20270120T190000
+SUMMARY:[OT #18 - Teoría] FR7 (Disponibilidad): DoS, backups y resiliencia en planta
+DESCRIPTION:Fase: Fase 2: 62443-3-3 (FR4, FR5, FR6, FR7)\nTipo: Teoría\nAccion: Estudiar IEC/TR 62443-2-3 (parches)
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-019@lab-ciber-ot.local
+DTSTART:20270121T180000
+DTEND:20270121T190000
+SUMMARY:[OT #19 - Lab] Revisar alertas de Suricata en EveBox (:5636) tras piloto automático
+DESCRIPTION:Fase: Fase 2: 62443-3-3 (FR4, FR5, FR6, FR7)\nTipo: Lab\nAccion: Filtrar MITRE T0855 / T0816 / T0846
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-020@lab-ciber-ot.local
+DTSTART:20270122T180000
+DTEND:20270122T190000
+SUMMARY:[OT #20 - Doc] Completar los 7 FR en docs/matriz-cumplimiento-iec62443.md
+DESCRIPTION:Fase: Fase 2: 62443-3-3 (FR4, FR5, FR6, FR7)\nTipo: Doc\nAccion: Subir cambios a GitHub
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-021@lab-ciber-ot.local
+DTSTART:20270125T180000
+DTEND:20270125T190000
+SUMMARY:[OT #21 - Teoría] Arquitectura IDMZ (Nivel 3.5) y Acceso Remoto Seguro (SRA / Jump Host)
+DESCRIPTION:Fase: Fase 3: Purdue, IDMZ, NIS2 y CRA\nTipo: Teoría\nAccion: Revisar reglas de firewall L4/L7
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-022@lab-ciber-ot.local
+DTSTART:20270126T180000
+DTEND:20270126T190000
+SUMMARY:[OT #22 - Teoría] Directiva NIS2 (Art. 20/21 y plazos 24h / 72h / 1 mes) vs Ley PIC
+DESCRIPTION:Fase: Fase 3: Purdue, IDMZ, NIS2 y CRA\nTipo: Teoría\nAccion: Resumir impacto en empresa privada
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-023@lab-ciber-ot.local
+DTSTART:20270127T180000
+DTEND:20270127T190000
+SUMMARY:[OT #23 - Teoría] Reglamento Europeo de Ciberresiliencia (CRA) y plataforma SRP
+DESCRIPTION:Fase: Fase 3: Purdue, IDMZ, NIS2 y CRA\nTipo: Teoría\nAccion: Guía INCIBE-CERT CRA (nov 2026)
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-024@lab-ciber-ot.local
+DTSTART:20270128T180000
+DTEND:20270128T190000
+SUMMARY:[OT #24 - Teoría] SBOM en entornos industriales y gestión de vulnerabilidades (TVM)
+DESCRIPTION:Fase: Fase 3: Purdue, IDMZ, NIS2 y CRA\nTipo: Teoría\nAccion: Estudio INCIBE-CERT SBOM (abr 2026)
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-025@lab-ciber-ot.local
+DTSTART:20270129T180000
+DTEND:20270129T190000
+SUMMARY:[OT #25 - Doc] Redactar SOP de Hardening y TVM (1 página en español + resumen en inglés)
+DESCRIPTION:Fase: Fase 3: Purdue, IDMZ, NIS2 y CRA\nTipo: Doc\nAccion: docs/sop-hardening-y-tvm-ot.md
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-026@lab-ciber-ot.local
+DTSTART:20270201T180000
+DTEND:20270201T190000
+SUMMARY:[OT #26 - Teoría] Estudio INCIBE-CERT: Uso de la herramienta Caldera OT
+DESCRIPTION:Fase: Fase 4: MITRE ATT&CK ICS, Caldera OT y Empleo\nTipo: Teoría\nAccion: Mapear técnicas T0846, T0855, T0888
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-027@lab-ciber-ot.local
+DTSTART:20270202T180000
+DTEND:20270202T190000
+SUMMARY:[OT #27 - Teoría] Estudio INCIBE-CERT: Infraestructuras Cloud en SCI (puente con AWS)
+DESCRIPTION:Fase: Fase 4: MITRE ATT&CK ICS, Caldera OT y Empleo\nTipo: Teoría\nAccion: Conectar Nivel 3.5 con analítica cloud
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-028@lab-ciber-ot.local
+DTSTART:20270203T180000
+DTEND:20270203T190000
+SUMMARY:[OT #28 - Lab] Generar informe técnico completo desde la consola web (:8080)
+DESCRIPTION:Fase: Fase 4: MITRE ATT&CK ICS, Caldera OT y Empleo\nTipo: Lab\nAccion: Revisar docs/informe_auditoria_*.md
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-029@lab-ciber-ot.local
+DTSTART:20270204T180000
+DTEND:20270204T190000
+SUMMARY:[OT #29 - Carrera] Optimizar CV y LinkedIn con palabras clave OT y enlace a GitHub
+DESCRIPTION:Fase: Fase 4: MITRE ATT&CK ICS, Caldera OT y Empleo\nTipo: Carrera\nAccion: Foco: remoto privado España/Europa
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-030@lab-ciber-ot.local
+DTSTART:20270205T180000
+DTEND:20270205T190000
+SUMMARY:[OT #30 - Carrera] Simulacro de entrevista técnica (español + inglés): IEC 62443 + Lab
+DESCRIPTION:Fase: Fase 4: MITRE ATT&CK ICS, Caldera OT y Empleo\nTipo: Carrera\nAccion: Practicar caso práctico de Zona 0/1
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-031@lab-ciber-ot.local
+DTSTART:20270208T180000
+DTEND:20270208T190000
+SUMMARY:[OT #31 - Teoría] ISA/IEC 62443-1-1: Tríada AIC vs CIA y roles (Owner, Integrator, Supplier)
+DESCRIPTION:Fase: Fase 1: Núcleo 62443 y Activos OT (Profundización)\nTipo: Teoría\nAccion: Leer ISAGCA Quick Start Guide
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-032@lab-ciber-ot.local
+DTSTART:20270209T180000
+DTEND:20270209T190000
+SUMMARY:[OT #32 - Teoría] Diferencias entre SL-T (objetivo), SL-C (capacidad) y SL-A (alcanzado)
+DESCRIPTION:Fase: Fase 1: Núcleo 62443 y Activos OT (Profundización)\nTipo: Teoría\nAccion: Anotar ejemplos para PLC Modbus
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-033@lab-ciber-ot.local
+DTSTART:20270210T180000
+DTEND:20270210T190000
+SUMMARY:[OT #33 - Lab] Levantar Zona 0/1 y verificar tráfico base FC 03 en Wireshark (:3000)
+DESCRIPTION:Fase: Fase 1: Núcleo 62443 y Activos OT (Profundización)\nTipo: Lab\nAccion: bash scripts/switch_zone.sh zona0
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-034@lab-ciber-ot.local
+DTSTART:20270211T180000
+DTEND:20270211T190000
+SUMMARY:[OT #34 - Doc] Inventario de activos con taxonomía CCN-STIC-143 (anexo PLC y SCADA)
+DESCRIPTION:Fase: Fase 1: Núcleo 62443 y Activos OT (Profundización)\nTipo: Doc\nAccion: Crear docs/inventario-activos-zona0.md
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-035@lab-ciber-ot.local
+DTSTART:20270212T180000
+DTEND:20270212T190000
+SUMMARY:[OT #35 - Repaso] Autoevaluación Fase 1 (Semana 1) + registro de dudas
+DESCRIPTION:Fase: Fase 1: Núcleo 62443 y Activos OT (Profundización)\nTipo: Repaso\nAccion: Actualizar progreso en agente
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-036@lab-ciber-ot.local
+DTSTART:20270215T180000
+DTEND:20270215T190000
+SUMMARY:[OT #36 - Teoría] 62443-3-2: Los 7 pasos para particionar en Zonas y Conductos
+DESCRIPTION:Fase: Fase 1: Zonas, Conductos y Riesgos (62443-3-2) (Profundización)\nTipo: Teoría\nAccion: NIST SP 800-82 Rev. 3 (cap. 5)
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-037@lab-ciber-ot.local
+DTSTART:20270216T180000
+DTEND:20270216T190000
+SUMMARY:[OT #37 - Teoría] ZCR (Zone & Conduit Risk Assessment) y asignación de SL-T
+DESCRIPTION:Fase: Fase 1: Zonas, Conductos y Riesgos (62443-3-2) (Profundización)\nTipo: Teoría\nAccion: Relacionar con Purdue Niveles 0-3.5
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-038@lab-ciber-ot.local
+DTSTART:20270217T180000
+DTEND:20270217T190000
+SUMMARY:[OT #38 - Lab] Mapear en FUXA (:1881) el conducto hacia z0-plc-proceso (.10)
+DESCRIPTION:Fase: Fase 1: Zonas, Conductos y Riesgos (62443-3-2) (Profundización)\nTipo: Lab\nAccion: Verificar sondeo solo FC 03
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-039@lab-ciber-ot.local
+DTSTART:20270218T180000
+DTEND:20270218T190000
+SUMMARY:[OT #39 - Doc] Dibujar diagrama Zonas/Conductos de zona0-analisis y purdue-live-twin
+DESCRIPTION:Fase: Fase 1: Zonas, Conductos y Riesgos (62443-3-2) (Profundización)\nTipo: Doc\nAccion: Añadir en docs/
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-040@lab-ciber-ot.local
+DTSTART:20270219T180000
+DTEND:20270219T190000
+SUMMARY:[OT #40 - Repaso] Simulacro verbal (en español e inglés): explicar qué es una Zona y un Conducto
+DESCRIPTION:Fase: Fase 1: Zonas, Conductos y Riesgos (62443-3-2) (Profundización)\nTipo: Repaso\nAccion: 5 min sin apuntes
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-041@lab-ciber-ot.local
+DTSTART:20270222T180000
+DTEND:20270222T190000
+SUMMARY:[OT #41 - Teoría] FR1 (IAC) y FR2 (Control de Uso) en sistemas sin autenticación nativa
+DESCRIPTION:Fase: Fase 2: 62443-3-3 (FR1, FR2, FR3) (Profundización)\nTipo: Teoría\nAccion: NIST SP 800-82 (control de acceso)
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-042@lab-ciber-ot.local
+DTSTART:20270223T180000
+DTEND:20270223T190000
+SUMMARY:[OT #42 - Teoría] FR3 (Integridad del Sistema): validación de entradas y firmware
+DESCRIPTION:Fase: Fase 2: 62443-3-3 (FR1, FR2, FR3) (Profundización)\nTipo: Teoría\nAccion: Comparar FC 06 legítimo vs 185 °C
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-043@lab-ciber-ot.local
+DTSTART:20270224T180000
+DTEND:20270224T190000
+SUMMARY:[OT #43 - Lab] Atacar con Defensa Activa OFF y capturar FC 06 en Wireshark (:3000)
+DESCRIPTION:Fase: Fase 2: 62443-3-3 (FR1, FR2, FR3) (Profundización)\nTipo: Lab\nAccion: http://localhost:8080
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-044@lab-ciber-ot.local
+DTSTART:20270225T180000
+DTEND:20270225T190000
+SUMMARY:[OT #44 - Lab] Activar Defensa Activa ON y capturar Excepción 0x86 / 0x88
+DESCRIPTION:Fase: Fase 2: 62443-3-3 (FR1, FR2, FR3) (Profundización)\nTipo: Lab\nAccion: Validar rechazo DPI L7
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-045@lab-ciber-ot.local
+DTSTART:20270226T180000
+DTEND:20270226T190000
+SUMMARY:[OT #45 - Doc] Documentar evidencias FR1–FR3 en docs/matriz-cumplimiento-iec62443.md
+DESCRIPTION:Fase: Fase 2: 62443-3-3 (FR1, FR2, FR3) (Profundización)\nTipo: Doc\nAccion: Incluir capturas hexadecimales
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-046@lab-ciber-ot.local
+DTSTART:20270301T180000
+DTEND:20270301T190000
+SUMMARY:[OT #46 - Teoría] FR4 (Confidencialidad): Modbus texto plano vs OPC UA Basic256Sha256
+DESCRIPTION:Fase: Fase 2: 62443-3-3 (FR4, FR5, FR6, FR7) (Profundización)\nTipo: Teoría\nAccion: Revisar tramas HELF / ERRF
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-047@lab-ciber-ot.local
+DTSTART:20270302T180000
+DTEND:20270302T190000
+SUMMARY:[OT #47 - Teoría] FR5 (Flujo Restringido) y FR6 (Respuesta a Eventos): NDR/IDS en OT
+DESCRIPTION:Fase: Fase 2: 62443-3-3 (FR4, FR5, FR6, FR7) (Profundización)\nTipo: Teoría\nAccion: CCN-STIC-890 (perfil IT/OT)
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-048@lab-ciber-ot.local
+DTSTART:20270303T180000
+DTEND:20270303T190000
+SUMMARY:[OT #48 - Teoría] FR7 (Disponibilidad): DoS, backups y resiliencia en planta
+DESCRIPTION:Fase: Fase 2: 62443-3-3 (FR4, FR5, FR6, FR7) (Profundización)\nTipo: Teoría\nAccion: Estudiar IEC/TR 62443-2-3 (parches)
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-049@lab-ciber-ot.local
+DTSTART:20270304T180000
+DTEND:20270304T190000
+SUMMARY:[OT #49 - Lab] Revisar alertas de Suricata en EveBox (:5636) tras piloto automático
+DESCRIPTION:Fase: Fase 2: 62443-3-3 (FR4, FR5, FR6, FR7) (Profundización)\nTipo: Lab\nAccion: Filtrar MITRE T0855 / T0816 / T0846
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-050@lab-ciber-ot.local
+DTSTART:20270305T180000
+DTEND:20270305T190000
+SUMMARY:[OT #50 - Doc] Completar los 7 FR en docs/matriz-cumplimiento-iec62443.md
+DESCRIPTION:Fase: Fase 2: 62443-3-3 (FR4, FR5, FR6, FR7) (Profundización)\nTipo: Doc\nAccion: Subir cambios a GitHub
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-051@lab-ciber-ot.local
+DTSTART:20270308T180000
+DTEND:20270308T190000
+SUMMARY:[OT #51 - Teoría] Arquitectura IDMZ (Nivel 3.5) y Acceso Remoto Seguro (SRA / Jump Host)
+DESCRIPTION:Fase: Fase 3: Purdue, IDMZ, NIS2 y CRA (Profundización)\nTipo: Teoría\nAccion: Revisar reglas de firewall L4/L7
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-052@lab-ciber-ot.local
+DTSTART:20270309T180000
+DTEND:20270309T190000
+SUMMARY:[OT #52 - Teoría] Directiva NIS2 (Art. 20/21 y plazos 24h / 72h / 1 mes) vs Ley PIC
+DESCRIPTION:Fase: Fase 3: Purdue, IDMZ, NIS2 y CRA (Profundización)\nTipo: Teoría\nAccion: Resumir impacto en empresa privada
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-053@lab-ciber-ot.local
+DTSTART:20270310T180000
+DTEND:20270310T190000
+SUMMARY:[OT #53 - Teoría] Reglamento Europeo de Ciberresiliencia (CRA) y plataforma SRP
+DESCRIPTION:Fase: Fase 3: Purdue, IDMZ, NIS2 y CRA (Profundización)\nTipo: Teoría\nAccion: Guía INCIBE-CERT CRA (nov 2026)
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-054@lab-ciber-ot.local
+DTSTART:20270311T180000
+DTEND:20270311T190000
+SUMMARY:[OT #54 - Teoría] SBOM en entornos industriales y gestión de vulnerabilidades (TVM)
+DESCRIPTION:Fase: Fase 3: Purdue, IDMZ, NIS2 y CRA (Profundización)\nTipo: Teoría\nAccion: Estudio INCIBE-CERT SBOM (abr 2026)
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-055@lab-ciber-ot.local
+DTSTART:20270312T180000
+DTEND:20270312T190000
+SUMMARY:[OT #55 - Doc] Redactar SOP de Hardening y TVM (1 página en español + resumen en inglés)
+DESCRIPTION:Fase: Fase 3: Purdue, IDMZ, NIS2 y CRA (Profundización)\nTipo: Doc\nAccion: docs/sop-hardening-y-tvm-ot.md
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-056@lab-ciber-ot.local
+DTSTART:20270315T180000
+DTEND:20270315T190000
+SUMMARY:[OT #56 - Teoría] Estudio INCIBE-CERT: Uso de la herramienta Caldera OT
+DESCRIPTION:Fase: Fase 4: MITRE ATT&CK ICS, Caldera OT y Empleo (Profundización)\nTipo: Teoría\nAccion: Mapear técnicas T0846, T0855, T0888
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-057@lab-ciber-ot.local
+DTSTART:20270316T180000
+DTEND:20270316T190000
+SUMMARY:[OT #57 - Teoría] Estudio INCIBE-CERT: Infraestructuras Cloud en SCI (puente con AWS)
+DESCRIPTION:Fase: Fase 4: MITRE ATT&CK ICS, Caldera OT y Empleo (Profundización)\nTipo: Teoría\nAccion: Conectar Nivel 3.5 con analítica cloud
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-058@lab-ciber-ot.local
+DTSTART:20270317T180000
+DTEND:20270317T190000
+SUMMARY:[OT #58 - Lab] Generar informe técnico completo desde la consola web (:8080)
+DESCRIPTION:Fase: Fase 4: MITRE ATT&CK ICS, Caldera OT y Empleo (Profundización)\nTipo: Lab\nAccion: Revisar docs/informe_auditoria_*.md
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-059@lab-ciber-ot.local
+DTSTART:20270318T180000
+DTEND:20270318T190000
+SUMMARY:[OT #59 - Carrera] Optimizar CV y LinkedIn con palabras clave OT y enlace a GitHub
+DESCRIPTION:Fase: Fase 4: MITRE ATT&CK ICS, Caldera OT y Empleo (Profundización)\nTipo: Carrera\nAccion: Foco: remoto privado España/Europa
+END:VEVENT
+BEGIN:VEVENT
+UID:ot-plan-060@lab-ciber-ot.local
+DTSTART:20270319T180000
+DTEND:20270319T190000
+SUMMARY:[OT #60 - Carrera] Simulacro de entrevista técnica (español + inglés): IEC 62443 + Lab
+DESCRIPTION:Fase: Fase 4: MITRE ATT&CK ICS, Caldera OT y Empleo (Profundización)\nTipo: Carrera\nAccion: Practicar caso práctico de Zona 0/1
+END:VEVENT
+END:VCALENDAR

@@ -53,6 +53,7 @@ services:
       - ./simulador_ataques.py:/opt/simulador_ataques.py:ro
       - ./consola_visual_ot.py:/opt/consola_visual_ot.py:ro
       - ../docs:/opt/docs
+      - ../formacion:/opt/formacion
     command: ["python3", "/opt/consola_visual_ot.py"]
     networks:
       zona0_campo:

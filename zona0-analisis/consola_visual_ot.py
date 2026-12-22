@@ -181,6 +181,32 @@ def make_report():
     return {"ok": True, "filename": fn, "path": f"docs/{fn}", "markdown": md}
 
 
+
+def load_training():
+    if not os.path.exists(TRAIN_FILE):
+        return {"sesiones": [], "done": 0, "total": 0, "pct": 0.0}
+    with open(TRAIN_FILE, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    ses = data.get("sesiones", [])
+    done = sum(1 for s in ses if s.get("completada"))
+    total = len(ses)
+    pct = round((done / total) * 100, 1) if total else 0.0
+    return {"sesiones": ses, "done": done, "total": total, "pct": pct}
+
+
+def toggle_training(sid: int):
+    if not os.path.exists(TRAIN_FILE):
+        return {"ok": False}
+    with open(TRAIN_FILE, "r", encoding="utf-8") as f:
+        data = json.load(f)
+    for s in data.get("sesiones", []):
+        if s.get("id") == sid:
+            s["completada"] = not s.get("completada", False)
+            break
+    with open(TRAIN_FILE, "w", encoding="utf-8") as f:
+        json.dump(data, f, ensure_ascii=False, indent=2)
+    return {"ok": True, **load_training()}
+
 def bg_loops():
     global DEFENSE_ACTIVE, PLC_BLOCKED
     seq, idx = ["recon", "tamper", "restore", "fc08", "s7opcua"], 0
@@ -233,11 +259,11 @@ pre{background:#090d16;border:1px solid #1f2937;border-radius:8px;padding:10px;f
 textarea{width:100%;height:220px;background:#0b1120;color:#e2e8f0;border:1px solid #1f2937;border-radius:6px;padding:8px;font-family:monospace;font-size:.78rem;margin-top:8px}
 </style></head><body>
 <header><h1>ZONA 0/1 OT STUDIO — Amenazas, Defensa Activa e Informes</h1>
-<div class="links"><button onclick="genRep()">Generar Informe (.md)</button>
+<div class="links"><button onclick="toggleTrain()">Plan de Formación</button><button onclick="genRep()">Generar Informe (.md)</button>
 <a href="http://localhost:3000" target="_blank">Wireshark (:3000)</a>
 <a href="http://localhost:5636" target="_blank">EveBox (:5636)</a>
 <a href="http://localhost:1881" target="_blank">FUXA (:1881)</a></div></header>
-<div class="grid"><div>
+<div id="trainCard" class="card" style="display:none;margin:0 20px 14px"><div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:8px"><h2 style="margin:0">Plan de Formación Continua OT/ICS (<span id="trPct">0%</span>)</h2><button onclick="toggleTrain()" style="background:#1e293b;color:#fff;border:1px solid #475569;padding:4px 10px;border-radius:5px;cursor:pointer">Ocultar</button></div><div style="background:#0f172a;height:8px;border-radius:4px;overflow:hidden;margin-bottom:10px"><div id="trBar" style="background:#10b981;height:100%;width:0%"></div></div><div class="twrap" style="max-height:260px"><table><thead><tr><th>OK</th><th>#</th><th>Fecha</th><th>Tipo</th><th>Fase</th><th>Objetivo / Acción</th></tr></thead><tbody id="trBody"></tbody></table></div></div><div class="grid"><div>
 <div class="card"><h2>1. Defensa Activa y Automatización</h2>
 <div id="dBox" class="box"><div><strong id="dTitle">Defensa Activa: OFF</strong><div id="dSub" style="font-size:.75rem;color:#9ca3af">PLC expuesto sin filtrado L7</div></div>
 <input type="checkbox" id="dChk" style="width:20px;height:20px" onchange="post('/api/defense',{enabled:this.checked})"></div>
@@ -291,6 +317,10 @@ document.getElementById("svg").innerHTML=`<polyline fill="none" stroke="#38bdf8"
 document.getElementById("tb").innerHTML=d.packets.map(p=>`<tr onclick='document.getElementById("hex").textContent=${JSON.stringify(p.hex)}'><td>${p.ts}</td><td>${p.src}→${p.dst}:${p.port}</td><td>${p.proto}</td><td><b>${p.fc}</b></td><td><span class="tag t-${p.category}">${p.category}</span></td><td>${p.summary}</td></tr>`).join("");
 }catch(e){}}
 setInterval(load,1500);load();
+
+async function toggleTrain(){const c=document.getElementById("trainCard");const show=c.style.display==="none";c.style.display=show?"block":"none";if(show)loadTrain();}
+async function loadTrain(){const d=await(await fetch("/api/training")).json();document.getElementById("trPct").textContent=`${d.done}/${d.total} (${d.pct}%)`;document.getElementById("trBar").style.width=d.pct+"%";document.getElementById("trBody").innerHTML=d.sesiones.map(s=>`<tr style="opacity:${s.completada?.55:1}"><td><input type="checkbox" ${s.completada?"checked":""} onchange="flipTrain(${s.id})"></td><td><b>#${String(s.id).padStart(2,"0")}</b></td><td>${s.fecha} ${s.hora}</td><td><span class="tag t-NORMAL">${s.tipo}</span></td><td>${s.fase}</td><td><b>${s.titulo}</b><div style="font-size:.73rem;color:#9ca3af">${s.accion}</div></td></tr>`).join("");}
+async function flipTrain(id){await fetch("/api/training/toggle",{method:"POST",headers:{"Content-Type":"application/json"},body:JSON.stringify({id})});loadTrain();}
 </script></body></html>'''
 
 
@@ -307,7 +337,9 @@ class H(BaseHTTPRequestHandler):
         self.wfile.write(b)
 
     def do_GET(self):
-        if self.path == "/api/state":
+        if self.path == "/api/training":
+            self._j(load_training())
+        elif self.path == "/api/state":
             with LOCK:
                 self._j({
                     "auto_pilot": AUTO_PILOT,
@@ -340,6 +372,8 @@ class H(BaseHTTPRequestHandler):
             with LOCK:
                 AUTO_PILOT = bool(d.get("enabled", False))
             self._j({"ok": True})
+        elif self.path == "/api/training/toggle":
+            self._j(toggle_training(int(d.get("id", 0))))
         elif self.path == "/api/report":
             self._j(make_report())
         else:
