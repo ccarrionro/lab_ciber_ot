@@ -1,0 +1,48 @@
+services:
+  n2-fuxa-hmi:
+    image: frangoteam/fuxa:latest
+    container_name: n2-fuxa-hmi
+    hostname: n2-fuxa-hmi
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "1882:1881"
+    volumes:
+      - fuxa_appdata:/usr/src/app/FUXA/server/_appdata
+      - fuxa_db:/usr/src/app/FUXA/server/_db
+      - fuxa_logs:/usr/src/app/FUXA/server/_logs
+    networks:
+      purdue_l2:
+        ipv4_address: 10.10.20.12
+
+  n3-nodered-scada:
+    image: nodered/node-red:latest
+    container_name: n3-nodered-scada
+    hostname: n3-nodered-scada
+    restart: unless-stopped
+    extra_hosts:
+      - "host.docker.internal:host-gateway"
+    ports:
+      - "1880:1880"
+    volumes:
+      - nodered_data:/data
+    networks:
+      purdue_dmz:
+        ipv4_address: 10.10.30.12
+
+networks:
+  purdue_l2:
+    external: true
+  purdue_dmz:
+    external: true
+
+volumes:
+  fuxa_appdata:
+    name: fuxa_appdata
+  fuxa_db:
+    name: fuxa_db
+  fuxa_logs:
+    name: fuxa_logs
+  nodered_data:
+    name: nodered_data

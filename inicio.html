@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Laboratorio OT — Panel de Inicio</title>
+  <style>
+    :root {
+      --bg: #0f172a;
+      --card: #1e293b;
+      --border: #334155;
+      --text: #f8fafc;
+      --muted: #94a3b8;
+      --accent: #38bdf8;
+      --ok: #22c55e;
+      --down: #64748b;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: system-ui, -apple-system, Segoe UI, Roboto, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      padding: 2rem 1.25rem 3rem;
+      line-height: 1.5;
+    }
+    .container { max-width: 1120px; margin: 0 auto; }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: space-between;
+      align-items: center;
+      gap: 1rem;
+      margin-bottom: 2rem;
+      padding-bottom: 1rem;
+      border-bottom: 1px solid var(--border);
+    }
+    h1 { font-size: 1.6rem; font-weight: 700; letter-spacing: -0.02em; }
+    .subtitle { color: var(--muted); font-size: 0.92rem; margin-top: 0.25rem; }
+    button {
+      background: var(--card);
+      color: var(--text);
+      border: 1px solid var(--border);
+      padding: 0.55rem 1rem;
+      border-radius: 8px;
+      cursor: pointer;
+      font-size: 0.9rem;
+      transition: border-color 0.2s, background 0.2s;
+    }
+    button:hover { border-color: var(--accent); background: #263449; }
+    h2 {
+      font-size: 0.85rem;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--accent);
+      margin: 1.75rem 0 0.85rem;
+    }
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      gap: 1rem;
+    }
+    .card {
+      display: flex;
+      flex-direction: column;
+      gap: 0.4rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1.1rem 1.2rem;
+      text-decoration: none;
+      color: inherit;
+      transition: transform 0.15s, border-color 0.15s, box-shadow 0.15s;
+    }
+    .card:hover {
+      transform: translateY(-2px);
+      border-color: var(--accent);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+    }
+    .card-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 0.5rem;
+    }
+    .name { font-weight: 600; font-size: 1.02rem; }
+    .badge {
+      font-size: 0.78rem;
+      font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+      color: var(--accent);
+      background: rgba(56, 189, 248, 0.12);
+      padding: 0.15rem 0.5rem;
+      border-radius: 999px;
+      border: 1px solid rgba(56, 189, 248, 0.3);
+    }
+    .desc { font-size: 0.86rem; color: var(--muted); }
+    .meta {
+      margin-top: 0.4rem;
+      padding-top: 0.5rem;
+      border-top: 1px dashed var(--border);
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      font-size: 0.78rem;
+      color: var(--muted);
+    }
+    .status { display: inline-flex; align-items: center; gap: 0.4rem; }
+    .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--down);
+    }
+    .dot.up { background: var(--ok); box-shadow: 0 0 8px var(--ok); }
+    .subnets {
+      margin-top: 2.25rem;
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 1rem 1.25rem;
+      font-size: 0.85rem;
+      color: var(--muted);
+    }
+    .subnets code {
+      color: var(--text);
+      background: #0f172a;
+      padding: 0.15rem 0.4rem;
+      border-radius: 4px;
+    }
+    .subnets ul { list-style: none; display: flex; flex-wrap: wrap; gap: 0.75rem 1.75rem; margin-top: 0.5rem; }
+  </style>
+</head>
+<body>
+  <div class="container">
+    <header>
+      <div>
+        <h1>Laboratorio OT — Panel de Inicio</h1>
+        <p class="subtitle">Acceso rápido a Purdue, Zona 0 y herramientas de monitorización en <code>localhost</code></p>
+      </div>
+      <button onclick="checkAll()">↻ Comprobar estado</button>
+    </header>
+
+    <h2>Gestión y Monitorización</h2>
+    <div class="grid">
+      <a class="card" href="http://localhost:8090/" target="_blank" rel="noopener" data-port="8090">
+        <div class="card-top"><span class="name">Purdue Live Twin</span><span class="badge">:8090</span></div>
+        <span class="desc">Panel central Purdue y simuladores Cisco / S7-1200</span>
+        <div class="meta"><span>purdue-live-twin (--net=host)</span><span class="status"><span class="dot"></span><span class="stxt">Comprobando…</span></span></div>
+      </a>
+      <a class="card" href="http://localhost:3002/" target="_blank" rel="noopener" data-port="3002">
+        <div class="card-top"><span class="name">ntopng OT</span><span class="badge">:3002</span></div>
+        <span class="desc">Inventario pasivo, hosts y flujos de red (Redis :6380)</span>
+        <div class="meta"><span>ntopng-ot (--net=host)</span><span class="status"><span class="dot"></span><span class="stxt">Comprobando…</span></span></div>
+      </a>
+      <a class="card" href="http://localhost:3001/" target="_blank" rel="noopener" data-port="3001">
+        <div class="card-top"><span class="name">Uptime Kuma</span><span class="badge">:3001</span></div>
+        <span class="desc">Monitorización de disponibilidad de nodos OT</span>
+        <div class="meta"><span>n3-uptime-kuma</span><span class="status"><span class="dot"></span><span class="stxt">Comprobando…</span></span></div>
+      </a>
+    </div>
+
+    <h2>Stack Purdue (Fases 1–3)</h2>
+    <div class="grid">
+      <a class="card" href="http://localhost:1880/" target="_blank" rel="noopener" data-port="1880">
+        <div class="card-top"><span class="name">Node-RED SCADA</span><span class="badge">:1880</span></div>
+        <span class="desc">Orquestación y lógica SCADA en la IDMZ</span>
+        <div class="meta"><span>n3-nodered-scada · 10.10.30.12</span><span class="status"><span class="dot"></span><span class="stxt">Comprobando…</span></span></div>
+      </a>
+      <a class="card" href="http://localhost:1882/" target="_blank" rel="noopener" data-port="1882">
+        <div class="card-top"><span class="name">FUXA HMI (Purdue)</span><span class="badge">:1882</span></div>
+        <span class="desc">Interfaz HMI SCADA del stack Purdue</span>
+        <div class="meta"><span>n2-fuxa-hmi</span><span class="status"><span class="dot"></span><span class="stxt">Comprobando…</span></span></div>
+      </a>
+    </div>
+
+    <h2>Zona 0 / Análisis OT</h2>
+    <div class="grid">
+      <a class="card" href="http://localhost:8085/" target="_blank" rel="noopener" data-port="8085">
+        <div class="card-top"><span class="name">OT Studio</span><span class="badge">:8085</span></div>
+        <span class="desc">Consola visual de amenazas, defensa activa e informes</span>
+        <div class="meta"><span>z0-atacante-ot</span><span class="status"><span class="dot"></span><span class="stxt">Comprobando…</span></span></div>
+      </a>
+      <a class="card" href="http://localhost:1881/" target="_blank" rel="noopener" data-port="1881">
+        <div class="card-top"><span class="name">FUXA HMI (Zona 0)</span><span class="badge">:1881</span></div>
+        <span class="desc">HMI FUXA dedicada a Zona 0</span>
+        <div class="meta"><span>z0-fuxa-hmi</span><span class="status"><span class="dot"></span><span class="stxt">Comprobando…</span></span></div>
+      </a>
+      <a class="card" href="http://localhost:3000/" target="_blank" rel="noopener" data-port="3000">
+        <div class="card-top"><span class="name">Wireshark Web</span><span class="badge">:3000</span></div>
+        <span class="desc">Captura e inspección de paquetes en navegador</span>
+        <div class="meta"><span>z0-wireshark-web</span><span class="status"><span class="dot"></span><span class="stxt">Comprobando…</span></span></div>
+      </a>
+      <a class="card" href="http://localhost:5636/" target="_blank" rel="noopener" data-port="5636">
+        <div class="card-top"><span class="name">EveBox</span><span class="badge">:5636</span></div>
+        <span class="desc">Interfaz web de alertas Suricata (eve.json)</span>
+        <div class="meta"><span>z0-evebox-web</span><span class="status"><span class="dot"></span><span class="stxt">Comprobando…</span></span></div>
+      </a>
+    </div>
+
+    <!-- INVENTARIO_START -->
+    <h2>Inventario completo de Equipos (activos y parados)</h2>
+    <div style="overflow-x:auto;background:var(--card);border:1px solid var(--border);border-radius:12px;padding:0.75rem 1rem;">
+      <table style="width:100%;border-collapse:collapse;font-size:0.83rem;text-align:left;">
+        <thead>
+          <tr style="border-bottom:1px solid var(--border);color:var(--accent);">
+            <th style="padding:0.5rem;">Contenedor</th>
+            <th style="padding:0.5rem;">Estado</th>
+            <th style="padding:0.5rem;">Red</th>
+            <th style="padding:0.5rem;">Dirección IP</th>
+            <th style="padding:0.5rem;">MAC</th>
+            <th style="padding:0.5rem;">Puertos Host</th>
+          </tr>
+        </thead>
+        <tbody>
+        <tr style='border-bottom:1px solid rgba(51,65,85,0.5);'><td style='padding:0.45rem 0.5rem;'><code>gw-purdue-fw</code></td><td style='padding:0.45rem 0.5rem;'><span style='color:#64748b;font-weight:600;'>exited</span></td><td style='padding:0.45rem 0.5rem;'><code>compose</code><br><code>compose</code><br><code>compose</code><br><code>compose</code></td><td style='padding:0.45rem 0.5rem;'><code>10.10.40.254</code><br><code>10.10.30.254</code><br><code>10.10.20.254</code><br><code>10.10.10.254</code> <small style='color:#94a3b8;'>(estática)</small></td><td style='padding:0.45rem 0.5rem;'><code>-</code><br><code>-</code><br><code>-</code><br><code>-</code></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td></tr>
+        <tr style='border-bottom:1px solid rgba(51,65,85,0.5);'><td style='padding:0.45rem 0.5rem;'><code>n1-plc-linea1</code></td><td style='padding:0.45rem 0.5rem;'><span style='color:#64748b;font-weight:600;'>exited</span></td><td style='padding:0.45rem 0.5rem;'><code>compose</code></td><td style='padding:0.45rem 0.5rem;'><code>10.10.10.10</code> <small style='color:#94a3b8;'>(estática)</small></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td></tr>
+        <tr style='border-bottom:1px solid rgba(51,65,85,0.5);'><td style='padding:0.45rem 0.5rem;'><code>n1-plc-sim</code></td><td style='padding:0.45rem 0.5rem;'><span style='color:#64748b;font-weight:600;'>exited</span></td><td style='padding:0.45rem 0.5rem;'><code>compose</code></td><td style='padding:0.45rem 0.5rem;'><code>10.10.10.11</code> <small style='color:#94a3b8;'>(estática)</small></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td><td style='padding:0.45rem 0.5rem;'><code>502→502/tcp</code></td></tr>
+        <tr style='border-bottom:1px solid rgba(51,65,85,0.5);'><td style='padding:0.45rem 0.5rem;'><code>n1-sw-industrial</code></td><td style='padding:0.45rem 0.5rem;'><span style='color:#64748b;font-weight:600;'>exited</span></td><td style='padding:0.45rem 0.5rem;'><code>compose</code></td><td style='padding:0.45rem 0.5rem;'><code>10.10.10.2</code> <small style='color:#94a3b8;'>(estática)</small></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td></tr>
+        <tr style='border-bottom:1px solid rgba(51,65,85,0.5);'><td style='padding:0.45rem 0.5rem;'><code>n2-eng-workstation</code></td><td style='padding:0.45rem 0.5rem;'><span style='color:#64748b;font-weight:600;'>exited</span></td><td style='padding:0.45rem 0.5rem;'><code>compose</code></td><td style='padding:0.45rem 0.5rem;'><code>10.10.20.20</code> <small style='color:#94a3b8;'>(estática)</small></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td></tr>
+        <tr style='border-bottom:1px solid rgba(51,65,85,0.5);'><td style='padding:0.45rem 0.5rem;'><code>n2-fuxa-hmi</code></td><td style='padding:0.45rem 0.5rem;'><span style='color:#64748b;font-weight:600;'>exited</span></td><td style='padding:0.45rem 0.5rem;'><code>compose</code></td><td style='padding:0.45rem 0.5rem;'><code>10.10.20.12</code> <small style='color:#94a3b8;'>(estática)</small></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td><td style='padding:0.45rem 0.5rem;'><code>1882→1881/tcp</code></td></tr>
+        <tr style='border-bottom:1px solid rgba(51,65,85,0.5);'><td style='padding:0.45rem 0.5rem;'><code>n2-hmi-estacion1</code></td><td style='padding:0.45rem 0.5rem;'><span style='color:#64748b;font-weight:600;'>exited</span></td><td style='padding:0.45rem 0.5rem;'><code>compose</code></td><td style='padding:0.45rem 0.5rem;'><code>10.10.20.10</code> <small style='color:#94a3b8;'>(estática)</small></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td></tr>
+        <tr style='border-bottom:1px solid rgba(51,65,85,0.5);'><td style='padding:0.45rem 0.5rem;'><code>n2-hmi-sim</code></td><td style='padding:0.45rem 0.5rem;'><span style='color:#64748b;font-weight:600;'>exited</span></td><td style='padding:0.45rem 0.5rem;'><code>compose</code></td><td style='padding:0.45rem 0.5rem;'><code>10.10.20.11</code> <small style='color:#94a3b8;'>(estática)</small></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td><td style='padding:0.45rem 0.5rem;'><code>8081→8081/tcp</code></td></tr>
+        <tr style='border-bottom:1px solid rgba(51,65,85,0.5);'><td style='padding:0.45rem 0.5rem;'><code>n3-historian</code></td><td style='padding:0.45rem 0.5rem;'><span style='color:#64748b;font-weight:600;'>exited</span></td><td style='padding:0.45rem 0.5rem;'><code>compose</code></td><td style='padding:0.45rem 0.5rem;'><code>10.10.30.10</code> <small style='color:#94a3b8;'>(estática)</small></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td></tr>
+        <tr style='border-bottom:1px solid rgba(51,65,85,0.5);'><td style='padding:0.45rem 0.5rem;'><code>n3-historian-sim</code></td><td style='padding:0.45rem 0.5rem;'><span style='color:#64748b;font-weight:600;'>exited</span></td><td style='padding:0.45rem 0.5rem;'><code>compose</code></td><td style='padding:0.45rem 0.5rem;'><code>10.10.30.11</code> <small style='color:#94a3b8;'>(estática)</small></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td><td style='padding:0.45rem 0.5rem;'><code>8082→8082/tcp</code></td></tr>
+        <tr style='border-bottom:1px solid rgba(51,65,85,0.5);'><td style='padding:0.45rem 0.5rem;'><code>n3-jump-host</code></td><td style='padding:0.45rem 0.5rem;'><span style='color:#64748b;font-weight:600;'>exited</span></td><td style='padding:0.45rem 0.5rem;'><code>compose</code></td><td style='padding:0.45rem 0.5rem;'><code>10.10.30.20</code> <small style='color:#94a3b8;'>(estática)</small></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td></tr>
+        <tr style='border-bottom:1px solid rgba(51,65,85,0.5);'><td style='padding:0.45rem 0.5rem;'><code>n3-nodered-scada</code></td><td style='padding:0.45rem 0.5rem;'><span style='color:#64748b;font-weight:600;'>exited</span></td><td style='padding:0.45rem 0.5rem;'><code>compose</code></td><td style='padding:0.45rem 0.5rem;'><code>10.10.30.12</code> <small style='color:#94a3b8;'>(estática)</small></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td><td style='padding:0.45rem 0.5rem;'><code>1880→1880/tcp</code></td></tr>
+        <tr style='border-bottom:1px solid rgba(51,65,85,0.5);'><td style='padding:0.45rem 0.5rem;'><code>n3-uptime-kuma</code></td><td style='padding:0.45rem 0.5rem;'><span style='color:#64748b;font-weight:600;'>exited</span></td><td style='padding:0.45rem 0.5rem;'><code>compose</code></td><td style='padding:0.45rem 0.5rem;'><code>10.10.30.30</code> <small style='color:#94a3b8;'>(estática)</small></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td><td style='padding:0.45rem 0.5rem;'><code>3001→3001/tcp</code></td></tr>
+        <tr style='border-bottom:1px solid rgba(51,65,85,0.5);'><td style='padding:0.45rem 0.5rem;'><code>n4-admin-it</code></td><td style='padding:0.45rem 0.5rem;'><span style='color:#64748b;font-weight:600;'>exited</span></td><td style='padding:0.45rem 0.5rem;'><code>compose</code></td><td style='padding:0.45rem 0.5rem;'><code>10.10.40.20</code> <small style='color:#94a3b8;'>(estática)</small></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td></tr>
+        <tr style='border-bottom:1px solid rgba(51,65,85,0.5);'><td style='padding:0.45rem 0.5rem;'><code>n4-erp-mes</code></td><td style='padding:0.45rem 0.5rem;'><span style='color:#64748b;font-weight:600;'>exited</span></td><td style='padding:0.45rem 0.5rem;'><code>compose</code></td><td style='padding:0.45rem 0.5rem;'><code>10.10.40.10</code> <small style='color:#94a3b8;'>(estática)</small></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td></tr>
+        <tr style='border-bottom:1px solid rgba(51,65,85,0.5);'><td style='padding:0.45rem 0.5rem;'><code>ntopng-ot</code></td><td style='padding:0.45rem 0.5rem;'><span style='color:#64748b;font-weight:600;'>exited</span></td><td style='padding:0.45rem 0.5rem;'><code>host</code></td><td style='padding:0.45rem 0.5rem;'><code>127.0.0.1 (host)</code></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td></tr>
+        <tr style='border-bottom:1px solid rgba(51,65,85,0.5);'><td style='padding:0.45rem 0.5rem;'><code>purdue-live-twin</code></td><td style='padding:0.45rem 0.5rem;'><span style='color:#64748b;font-weight:600;'>exited</span></td><td style='padding:0.45rem 0.5rem;'><code>host</code></td><td style='padding:0.45rem 0.5rem;'><code>127.0.0.1 (host)</code></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td></tr>
+        <tr style='border-bottom:1px solid rgba(51,65,85,0.5);'><td style='padding:0.45rem 0.5rem;'><code>redis-ntopng</code></td><td style='padding:0.45rem 0.5rem;'><span style='color:#64748b;font-weight:600;'>exited</span></td><td style='padding:0.45rem 0.5rem;'><code>host</code></td><td style='padding:0.45rem 0.5rem;'><code>127.0.0.1 (host)</code></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td></tr>
+        <tr style='border-bottom:1px solid rgba(51,65,85,0.5);'><td style='padding:0.45rem 0.5rem;'><code>z0-actuadores-sim</code></td><td style='padding:0.45rem 0.5rem;'><span style='color:#64748b;font-weight:600;'>exited</span></td><td style='padding:0.45rem 0.5rem;'><code>compose</code></td><td style='padding:0.45rem 0.5rem;'><code>10.10.10.16</code> <small style='color:#94a3b8;'>(estática)</small></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td></tr>
+        <tr style='border-bottom:1px solid rgba(51,65,85,0.5);'><td style='padding:0.45rem 0.5rem;'><code>z0-atacante-ot</code></td><td style='padding:0.45rem 0.5rem;'><span style='color:#64748b;font-weight:600;'>exited</span></td><td style='padding:0.45rem 0.5rem;'><code>compose</code></td><td style='padding:0.45rem 0.5rem;'><code>10.20.10.99</code> <small style='color:#94a3b8;'>(estática)</small></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td><td style='padding:0.45rem 0.5rem;'><code>8085→8080/tcp</code></td></tr>
+        <tr style='border-bottom:1px solid rgba(51,65,85,0.5);'><td style='padding:0.45rem 0.5rem;'><code>z0-celda-proceso</code></td><td style='padding:0.45rem 0.5rem;'><span style='color:#64748b;font-weight:600;'>exited</span></td><td style='padding:0.45rem 0.5rem;'><code>compose</code></td><td style='padding:0.45rem 0.5rem;'><code>10.10.10.5</code> <small style='color:#94a3b8;'>(estática)</small></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td></tr>
+        <tr style='border-bottom:1px solid rgba(51,65,85,0.5);'><td style='padding:0.45rem 0.5rem;'><code>z0-evebox-web</code></td><td style='padding:0.45rem 0.5rem;'><span style='color:#64748b;font-weight:600;'>exited</span></td><td style='padding:0.45rem 0.5rem;'><code>container:03d174a6806be9ae6463395399e7679e6b4df29e8d59f66059632ae0b3a99874</code></td><td style='padding:0.45rem 0.5rem;'><code>-</code> <small style='color:#94a3b8;'>(sin encender)</small></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td></tr>
+        <tr style='border-bottom:1px solid rgba(51,65,85,0.5);'><td style='padding:0.45rem 0.5rem;'><code>z0-fuxa-hmi</code></td><td style='padding:0.45rem 0.5rem;'><span style='color:#64748b;font-weight:600;'>exited</span></td><td style='padding:0.45rem 0.5rem;'><code>compose</code></td><td style='padding:0.45rem 0.5rem;'><code>10.20.10.20</code> <small style='color:#94a3b8;'>(estática)</small></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td><td style='padding:0.45rem 0.5rem;'><code>1881→1881/tcp</code></td></tr>
+        <tr style='border-bottom:1px solid rgba(51,65,85,0.5);'><td style='padding:0.45rem 0.5rem;'><code>z0-maestro-normal</code></td><td style='padding:0.45rem 0.5rem;'><span style='color:#64748b;font-weight:600;'>exited</span></td><td style='padding:0.45rem 0.5rem;'><code>compose</code></td><td style='padding:0.45rem 0.5rem;'><code>10.20.10.15</code> <small style='color:#94a3b8;'>(estática)</small></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td></tr>
+        <tr style='border-bottom:1px solid rgba(51,65,85,0.5);'><td style='padding:0.45rem 0.5rem;'><code>z0-plc-proceso</code></td><td style='padding:0.45rem 0.5rem;'><span style='color:#64748b;font-weight:600;'>exited</span></td><td style='padding:0.45rem 0.5rem;'><code>compose</code></td><td style='padding:0.45rem 0.5rem;'><code>10.20.10.10</code> <small style='color:#94a3b8;'>(estática)</small></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td><td style='padding:0.45rem 0.5rem;'><code>3000→3000/tcp, 5636→5636/tcp</code></td></tr>
+        <tr style='border-bottom:1px solid rgba(51,65,85,0.5);'><td style='padding:0.45rem 0.5rem;'><code>z0-sensores-sim</code></td><td style='padding:0.45rem 0.5rem;'><span style='color:#64748b;font-weight:600;'>exited</span></td><td style='padding:0.45rem 0.5rem;'><code>compose</code></td><td style='padding:0.45rem 0.5rem;'><code>10.10.10.15</code> <small style='color:#94a3b8;'>(estática)</small></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td></tr>
+        <tr style='border-bottom:1px solid rgba(51,65,85,0.5);'><td style='padding:0.45rem 0.5rem;'><code>z0-suricata</code></td><td style='padding:0.45rem 0.5rem;'><span style='color:#64748b;font-weight:600;'>exited</span></td><td style='padding:0.45rem 0.5rem;'><code>container:03d174a6806be9ae6463395399e7679e6b4df29e8d59f66059632ae0b3a99874</code></td><td style='padding:0.45rem 0.5rem;'><code>-</code> <small style='color:#94a3b8;'>(sin encender)</small></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td></tr>
+        <tr style='border-bottom:1px solid rgba(51,65,85,0.5);'><td style='padding:0.45rem 0.5rem;'><code>z0-wireshark-web</code></td><td style='padding:0.45rem 0.5rem;'><span style='color:#64748b;font-weight:600;'>exited</span></td><td style='padding:0.45rem 0.5rem;'><code>container:03d174a6806be9ae6463395399e7679e6b4df29e8d59f66059632ae0b3a99874</code></td><td style='padding:0.45rem 0.5rem;'><code>-</code> <small style='color:#94a3b8;'>(sin encender)</small></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td><td style='padding:0.45rem 0.5rem;'><code>-</code></td></tr>
+        </tbody>
+      </table>
+    </div>
+<!-- INVENTARIO_END -->
+
+    <div class="subnets">
+      <strong>Subredes Docker activas y servicios internos:</strong>
+      <ul>
+        <li><code>purdue_l1</code> → 10.10.10.0/24</li>
+        <li><code>purdue_dmz</code> → 10.10.30.0/24 (Historian .11 · Node-RED .12)</li>
+        <li><code>zona0-analisis_zona0_campo</code> → 10.20.10.0/24</li>
+        <li><code>redis-ntopng</code> → 127.0.0.1:6380 (persistente)</li>
+      </ul>
+    </div>
+  </div>
+
+  <script>
+    async function checkPort(card) {
+      const port = card.dataset.port;
+      const dot = card.querySelector('.dot');
+      const txt = card.querySelector('.stxt');
+      dot.classList.remove('up');
+      txt.textContent = 'Comprobando…';
+
+      const controller = new AbortController();
+      const timer = setTimeout(() => controller.abort(), 1800);
+      try {
+        await fetch(`http://localhost:${port}/`, { mode: 'no-cors', signal: controller.signal });
+        dot.classList.add('up');
+        txt.textContent = 'En línea';
+      } catch {
+        txt.textContent = 'Sin respuesta';
+      } finally {
+        clearTimeout(timer);
+      }
+    }
+
+    function checkAll() {
+      document.querySelectorAll('.card[data-port]').forEach(checkPort);
+    }
+
+    checkAll();
+  </script>
+</body>
+</html>

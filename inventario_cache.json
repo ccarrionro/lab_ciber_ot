@@ -1,0 +1,23 @@
+{
+  "ntopng-ot": [
+    {
+      "net": "host",
+      "ip": "127.0.0.1 (host)",
+      "mac": "-"
+    }
+  ],
+  "purdue-live-twin": [
+    {
+      "net": "host",
+      "ip": "127.0.0.1 (host)",
+      "mac": "-"
+    }
+  ],
+  "redis-ntopng": [
+    {
+      "net": "host",
+      "ip": "127.0.0.1 (host)",
+      "mac": "-"
+    }
+  ]
+}

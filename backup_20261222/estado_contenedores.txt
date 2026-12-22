@@ -1,0 +1,29 @@
+NAMES                STATUS                          PORTS
+ntopng-ot            Up 48 minutes                   
+redis-ntopng         Up 48 minutes                   
+z0-atacante-ot       Up About an hour                0.0.0.0:8085->8080/tcp, [::]:8085->8080/tcp
+z0-evebox-web        Up About an hour                
+z0-fuxa-hmi          Up About an hour                0.0.0.0:1881->1881/tcp, [::]:1881->1881/tcp
+z0-maestro-normal    Up About an hour                
+z0-wireshark-web     Up About an hour                
+z0-suricata          Restarting (1) 39 seconds ago   
+z0-plc-proceso       Up About an hour                0.0.0.0:3000->3000/tcp, [::]:3000->3000/tcp, 0.0.0.0:5636->5636/tcp, [::]:5636->5636/tcp
+n3-nodered-scada     Exited (143) 27 minutes ago     
+n2-fuxa-hmi          Exited (137) 26 minutes ago     
+n2-hmi-sim           Exited (137) 26 minutes ago     
+n3-historian-sim     Exited (137) 27 minutes ago     
+z0-actuadores-sim    Up About an hour                
+z0-sensores-sim      Up About an hour                
+n1-plc-sim           Up About an hour                0.0.0.0:502->502/tcp, [::]:502->502/tcp
+n1-sw-industrial     Up About an hour                
+gw-purdue-fw         Exited (137) 27 minutes ago     
+z0-celda-proceso     Up About an hour                
+n1-plc-linea1        Up About an hour                
+n3-uptime-kuma       Exited (0) 27 minutes ago       
+n3-historian         Exited (137) 27 minutes ago     
+n3-jump-host         Exited (137) 27 minutes ago     
+n2-hmi-estacion1     Exited (137) 26 minutes ago     
+n4-admin-it          Exited (137) 27 minutes ago     
+n4-erp-mes           Exited (137) 27 minutes ago     
+n2-eng-workstation   Exited (137) 26 minutes ago     
+purdue-live-twin     Up About an hour                

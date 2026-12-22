@@ -216,3 +216,21 @@ Desde **`http://localhost:8080`** es posible activar en caliente la **Defensa Ac
 - **Nuevo:** `purdue-live-twin/server.py.bak_autostart`
 - **Nuevo:** `purdue-live-twin/server.py.bak_replicas`
 - **Nuevo:** `replicas_ot/zona0/`
+
+**2026-12-22 (21:00):**
+- **Modificado:** `1.sh`
+- **Modificado:** `fase3-scada-hmi-oss/docker-compose.yml`
+- **Modificado:** `zona0-analisis/consola_visual_ot.py`
+- **Modificado:** `zona0-analisis/docker-compose.yml`
+- **Nuevo:** `actualizar_inicio.sh`
+- **Nuevo:** `backup_20261222/`
+- **Nuevo:** `docs/entregable_s1.pdf`
+- **Nuevo:** `docs/informe_auditoria_zona0_20261222_171933.md`
+- **Nuevo:** `docs/informe_auditoria_zona0_20261222_172556.md`
+- **Nuevo:** `docs/informe_auditoria_zona0_20261222_173428.md`
+- **Nuevo:** `inicio.html`
+- **Nuevo:** `inventario_cache.json`
+- **Nuevo:** `inventario_lab.csv`
+- **Nuevo:** `start_all_lab.sh`
+- **Nuevo:** `start_ntopng.sh`
+- **Nuevo:** `stop_all_lab.sh`

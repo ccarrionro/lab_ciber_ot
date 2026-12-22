@@ -9,7 +9,7 @@ import urllib.request
 from collections import deque
 from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
 
-PLC_IP, MY_IP, DOCS_DIR = "10.10.10.10", "10.10.10.99", "/opt/docs"
+PLC_IP, MY_IP, DOCS_DIR = "10.20.10.10", "10.20.10.99", "/opt/docs"
 LOCK = threading.Lock()
 PACKET_LOG, TELEMETRY = deque(maxlen=90), deque(maxlen=40)
 AUTO_PILOT, DEFENSE_ACTIVE, PLC_BLOCKED, PKT_SEQ = False, False, 0, 0
@@ -155,11 +155,11 @@ def make_report():
     ) or "_Sin tramas anómalas._"
     md = f'''# Informe Técnico de Auditoría y Defensa Activa — Zona 0/1 (Purdue)
 
-- **Fecha:** {time.strftime('%Y-%m-%d %H:%M:%S')} | **Subred:** `10.10.10.0/24` (Nivel 0/1)
+- **Fecha:** {time.strftime('%Y-%m-%d %H:%M:%S')} | **Subred:** `10.20.10.0/24` (Nivel 0/1)
 - **Normativa:** ISA/IEC 62443-3-2 / 3-3 y MITRE ATT&CK for ICS
 - **Defensa Activa IPS L7:** **{"ACTIVA" if d_act else "DESACTIVADA"}**
 
-## 1. Métricas de Sesión y Estado del Reactor (`10.10.10.10`)
+## 1. Métricas de Sesión y Estado del Reactor (`10.20.10.10`)
 | Indicador | Valor | Estado |
 | :--- | :---: | :--- |
 | Tramas normales (`FC 03`) | {sc['normal']} | Sondeo determinista `.15` y `.20` |
@@ -222,7 +222,7 @@ def bg_loops():
                 TELEMETRY.append({"ts": time.strftime("%H:%M:%S"), "nivel": r[0], "temp": r[1], "presion": round(r[2] / 10.0, 1)})
                 auto = AUTO_PILOT
             resp = struct.pack(">HHHBBHHHH", int(time.time()) % 60000, 0, 11, 1, 0x03, 8, r[0], r[1], r[2], r[3])
-            log_pkt("10.10.10.15", PLC_IP, 502, "Modbus/TCP", "FC 03", "NORMAL", "-", f"Nivel:{r[0]}% | Temp:{r[1]}C | Pres:{r[2]/10.0}bar", resp)
+            log_pkt("10.20.10.15", PLC_IP, 502, "Modbus/TCP", "FC 03", "NORMAL", "-", f"Nivel:{r[0]}% | Temp:{r[1]}C | Pres:{r[2]/10.0}bar", resp)
             if auto and int(time.time()) % 8 < 2:
                 run_action(seq[idx % len(seq)])
                 idx += 1
@@ -279,7 +279,7 @@ textarea{width:100%;height:220px;background:#0b1120;color:#e2e8f0;border:1px sol
 <button class="btn b-grn" onclick="atk('restore')">Restaurar Proceso Seguro (75 °C)<small>Restablece consignas nominales</small></button>
 <button class="btn b-pur" onclick="genRep()">Generar Informe Técnico de Auditoría<small>Exporta evidencias a docs/*.md</small></button>
 <div id="toast" style="font-size:.8rem;color:#38bdf8;margin-top:6px">Listo.</div></div></div>
-<div><div class="card"><h2>Estado del Reactor (10.10.10.10)</h2>
+<div><div class="card"><h2>Estado del Reactor (10.20.10.10)</h2>
 <div id="ban" class="banner">OPERACIÓN NORMAL — Parámetros físicos seguros</div>
 <div class="metrics">
 <div class="m"><small>Nivel Tanque</small><div id="mN">-- %</div></div>

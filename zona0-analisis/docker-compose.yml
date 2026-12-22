@@ -11,7 +11,7 @@ services:
       - "5636:5636"
     networks:
       zona0_campo:
-        ipv4_address: 10.10.10.10
+        ipv4_address: 10.20.10.10
 
   z0-maestro-normal:
     image: python:3.11-alpine
@@ -24,7 +24,7 @@ services:
     command: ["python3", "/opt/trafico_normal.py"]
     networks:
       zona0_campo:
-        ipv4_address: 10.10.10.15
+        ipv4_address: 10.20.10.15
 
   z0-fuxa-hmi:
     image: frangoteam/fuxa:latest
@@ -39,7 +39,7 @@ services:
       - fuxa_db:/usr/src/app/FUXA/server/_db
     networks:
       zona0_campo:
-        ipv4_address: 10.10.10.20
+        ipv4_address: 10.20.10.20
 
   z0-atacante-ot:
     image: python:3.11-alpine
@@ -48,7 +48,7 @@ services:
     depends_on:
       - z0-plc-proceso
     ports:
-      - "8080:8080"
+      - "8085:8080"
     volumes:
       - ./simulador_ataques.py:/opt/simulador_ataques.py:ro
       - ./consola_visual_ot.py:/opt/consola_visual_ot.py:ro
@@ -57,7 +57,7 @@ services:
     command: ["python3", "/opt/consola_visual_ot.py"]
     networks:
       zona0_campo:
-        ipv4_address: 10.10.10.99
+        ipv4_address: 10.20.10.99
 
   z0-wireshark-web:
     image: lscr.io/linuxserver/wireshark:latest
@@ -112,4 +112,4 @@ networks:
     driver: bridge
     ipam:
       config:
-        - subnet: 10.10.10.0/24
+        - subnet: 10.20.10.0/24

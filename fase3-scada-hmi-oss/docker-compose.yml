@@ -7,7 +7,7 @@ services:
     extra_hosts:
       - "host.docker.internal:host-gateway"
     ports:
-      - "1881:1881"
+      - "1882:1881"
     volumes:
       - fuxa_appdata:/usr/src/app/FUXA/server/_appdata
       - fuxa_db:/usr/src/app/FUXA/server/_db
